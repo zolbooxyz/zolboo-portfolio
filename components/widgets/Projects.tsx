@@ -1,11 +1,12 @@
 "use client";
 
-import { FolderOpen } from "lucide-react";
+import Link from "next/link";
+import { ArrowUpRight, FolderOpen } from "lucide-react";
 import Widget, { WidgetTitle } from "@/components/Widget";
 import { useLang } from "@/lib/LanguageContext";
 import { site } from "@/lib/site";
 
-// selected work list; each row becomes a link once its /work/[slug] case study exists
+// selected work list; each row opens its /work/[slug] case study
 export default function Projects({ index, className = "" }: { index: number; className?: string }) {
   const { t } = useLang();
   return (
@@ -19,7 +20,8 @@ export default function Projects({ index, className = "" }: { index: number; cla
 
       <ul className="mt-4 flex-1 divide-y divide-line/[0.07]">
         {site.projects.items.map((p, i) => (
-          <li key={p.slug} className="group flex items-start gap-4 py-3.5">
+          <li key={p.slug}>
+            <Link href={`/work/${p.slug}`} className="group -mx-2 flex items-start gap-4 rounded-xl px-2 py-3.5 transition-colors hover:bg-inset/60">
             <span className="mt-0.5 font-mono text-[12px] text-muted">0{i + 1}</span>
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-baseline justify-between gap-x-3">
@@ -34,10 +36,11 @@ export default function Projects({ index, className = "" }: { index: number; cla
                 ))}
               </div>
             </div>
+            <ArrowUpRight size={17} className="mt-0.5 shrink-0 text-muted transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-signal-ink" />
+            </Link>
           </li>
         ))}
       </ul>
-      <div className="label pt-2">{t(site.projects.soon)}</div>
     </Widget>
   );
 }

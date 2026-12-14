@@ -105,7 +105,6 @@ export const site = {
 
   projects: {
     title: { mn: "Сонгосон ажлууд", en: "Selected work" },
-    soon: { mn: "Case study удахгүй", en: "Case study soon" },
     items: [
       {
         slug: "survey",

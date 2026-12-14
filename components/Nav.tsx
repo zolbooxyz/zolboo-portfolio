@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { Moon, Sun } from "lucide-react";
 import { useLang } from "@/lib/LanguageContext";
 import { site } from "@/lib/site";
@@ -9,7 +10,8 @@ import { site } from "@/lib/site";
 export default function Nav() {
   const { t, lang, toggle } = useLang();
   const [light, setLight] = useState(false);
-  const [active, setActive] = useState("top");
+  const home = usePathname() === "/";
+  const [active, setActive] = useState(home ? "top" : "work");
 
   useEffect(() => setLight(document.documentElement.classList.contains("light")), []);
 
@@ -46,7 +48,7 @@ export default function Nav() {
         {site.nav.map((n) => (
           <a
             key={n.id}
-            href={`#${n.id}`}
+            href={home ? `#${n.id}` : `/#${n.id}`}
             className={`rounded-full px-3 py-2 text-[13px] font-medium transition-colors md:px-4 ${
               active === n.id ? "bg-inset text-ink" : "text-ink-2 hover:text-ink"
             }`}
