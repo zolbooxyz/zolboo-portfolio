@@ -18,9 +18,9 @@ export default function Projects({ index, className = "" }: { index: number; cla
           <span className="grid h-8 w-8 place-items-center rounded-full bg-orange text-white">
             <List size={17} strokeWidth={2.6} />
           </span>
-          <div className="mt-2 text-[20px] font-bold text-orange">{t(site.projects.title)}</div>
+          <div className="mt-2 text-title-3 font-bold text-orange">{t(site.projects.title)}</div>
         </div>
-        <div className="text-[34px] font-bold leading-none tabular">{items.length}</div>
+        <div className="text-large-title font-bold leading-none tabular">{items.length}</div>
       </div>
 
       <ul className="mt-3">
@@ -30,8 +30,8 @@ export default function Projects({ index, className = "" }: { index: number; cla
               <span className="h-[22px] w-[22px] shrink-0 rounded-full border-[2px] border-orange/70 transition-colors group-hover:bg-orange/20" />
               <div className={`flex min-w-0 flex-1 items-center gap-2 py-2.5 ${i ? "border-t border-line/30" : ""}`}>
                 <div className="min-w-0 flex-1">
-                  <div className="truncate text-[16px]">{t(p.name)}</div>
-                  <div className="truncate text-[13px] text-ink-2">
+                  <div className="truncate text-callout">{t(p.name)}</div>
+                  <div className="truncate text-footnote text-ink-2">
                     {t(p.kind)} · {p.tags.join(", ")}
                   </div>
                 </div>

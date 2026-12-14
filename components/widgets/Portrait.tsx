@@ -20,8 +20,8 @@ export default function Portrait({ index, className = "" }: { index: number; cla
       />
       <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/60 to-transparent" />
       <div className="absolute bottom-4 left-5 text-white">
-        <div className="text-[12px] font-semibold uppercase tracking-wide opacity-80">{t(site.intro.photo)}</div>
-        <div className="text-[17px] font-semibold">Ulaanbaatar</div>
+        <div className="text-caption-1 font-semibold uppercase tracking-wide opacity-80">{t(site.intro.photo)}</div>
+        <div className="text-body font-semibold">Ulaanbaatar</div>
       </div>
     </Widget>
   );

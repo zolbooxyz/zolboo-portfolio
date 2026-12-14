@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { Activity } from "lucide-react";
 import Widget, { WidgetTitle } from "@/components/Widget";
+import { motionTokens } from "@/lib/motion";
 import { useLang } from "@/lib/LanguageContext";
 import { site } from "@/lib/site";
 
@@ -24,7 +25,7 @@ export default function Insight({ index, className = "" }: { index: number; clas
       <WidgetTitle tint="text-pink" icon={<Activity size={17} strokeWidth={2.4} />} right="n=100">
         {t(site.insight.title)}
       </WidgetTitle>
-      <p className="mt-1 text-[13px] leading-snug text-ink-2">{t(site.insight.subtitle)}</p>
+      <p className="mt-1 text-footnote leading-snug text-ink-2">{t(site.insight.subtitle)}</p>
 
       <div className="mt-4 flex flex-1 items-center justify-center gap-6">
         <svg viewBox="0 0 120 120" className="h-[150px] w-[150px] shrink-0 -rotate-90">
@@ -41,7 +42,7 @@ export default function Insight({ index, className = "" }: { index: number; clas
                   initial={{ strokeDashoffset: C }}
                   whileInView={{ strokeDashoffset: C * (1 - r.value) }}
                   viewport={{ once: true }}
-                  transition={{ duration: 1.4, ease: [0.32, 0.72, 0, 1], delay: 0.25 + i * 0.12 }}
+                  transition={{ ...motionTokens.reveal, delay: 0.25 + i * 0.12 }}
                 />
               </g>
             );
@@ -50,8 +51,8 @@ export default function Insight({ index, className = "" }: { index: number; clas
         <dl className="space-y-2.5">
           {rings.map((r, i) => (
             <div key={r.key}>
-              <dt className={`text-[13px] font-semibold ${COLORS[i].text}`}>{t(r.label)}</dt>
-              <dd className="text-[26px] font-semibold leading-none tracking-tight tabular">{r.shown}</dd>
+              <dt className={`text-footnote font-semibold ${COLORS[i].text}`}>{t(r.label)}</dt>
+              <dd className="text-title-1 font-semibold leading-none tracking-tight tabular">{r.shown}</dd>
             </div>
           ))}
         </dl>

@@ -80,12 +80,12 @@ export default function Flow() {
                 key={i}
                 onClick={() => setActive(i)}
                 aria-pressed={on}
-                className={`absolute -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-xl border px-3 py-2 text-[12px] font-semibold transition-all duration-300 ease-ios ${
+                className={`absolute -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-xl border px-3 py-2 text-caption-1 font-semibold transition-all duration-300 ease-ios ${
                   on ? "scale-110 border-tint bg-widget shadow-widget" : "border-line/10 bg-widget hover:border-line/30"
                 }`}
                 style={{ left: `${(X(i) / W) * 100}%`, top: `${(Y(s.lane) / H) * 100}%` }}
               >
-                <span className="mr-1 font-mono text-[10px] text-muted">{i + 1}</span>
+                <span className="mr-1 font-mono text-caption-2 text-muted">{i + 1}</span>
                 {t(s.name)}
               </button>
             );
@@ -100,14 +100,14 @@ export default function Flow() {
             <motion.span
               key={tb}
               animate={{ opacity: lit.has(tb) ? 1 : 0.35 }}
-              className={`rounded-md px-2 py-1 font-mono text-[11px] transition-colors ${
+              className={`rounded-md px-2 py-1 font-mono text-caption-2 transition-colors ${
                 lit.has(tb) ? "bg-tint text-white" : "bg-inset text-ink-2"
               }`}
             >
               {tb}
             </motion.span>
           ))}
-          <span className="rounded-md px-2 py-1 font-mono text-[11px] text-muted">+6</span>
+          <span className="rounded-md px-2 py-1 font-mono text-caption-2 text-muted">+6</span>
         </div>
       </div>
     </div>

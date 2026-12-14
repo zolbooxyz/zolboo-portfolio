@@ -23,15 +23,15 @@ export default function Contact({ index, className = "" }: { index: number; clas
   };
 
   const action =
-    "flex flex-col items-center gap-1 rounded-xl bg-inset py-2.5 text-[11px] font-medium text-tint transition-transform active:scale-95";
+    "flex flex-col items-center gap-1 rounded-xl bg-inset py-2.5 text-caption-2 font-medium text-tint transition-transform active:scale-95";
 
   return (
     <Widget id="contact" index={index} label={t(site.contact.title)} className={`flex flex-col items-center p-5 text-center ${className}`}>
       <div className="relative h-[72px] w-[72px] overflow-hidden rounded-full">
         <Image src="/portrait.png" alt="" fill sizes="72px" className="object-cover object-top" />
       </div>
-      <div className="mt-2.5 text-[22px] font-semibold tracking-tight">{site.name}</div>
-      <p className="mt-0.5 text-[13px] leading-snug text-ink-2">{t(site.contact.line)}</p>
+      <div className="mt-2.5 text-title-2 font-semibold tracking-tight">{site.name}</div>
+      <p className="mt-0.5 text-footnote leading-snug text-ink-2">{t(site.contact.line)}</p>
 
       <div className="mt-4 grid w-full grid-cols-4 gap-2">
         <a href={`mailto:${site.email}`} className={action}>
@@ -54,10 +54,10 @@ export default function Contact({ index, className = "" }: { index: number; clas
         className="mt-2 flex w-full items-center justify-between rounded-xl bg-inset px-3.5 py-2.5 text-left transition-transform active:scale-[0.98]"
       >
         <span className="min-w-0">
-          <span className="block text-[13px]">email</span>
-          <span className="block truncate text-[15px] text-tint">{site.email}</span>
+          <span className="block text-footnote">email</span>
+          <span className="block truncate text-subhead text-tint">{site.email}</span>
         </span>
-        <span className="shrink-0 text-[12px] font-medium text-tint">
+        <span className="shrink-0 text-caption-1 font-medium text-tint">
           {copied ? t(site.contact.copied) : <Copy size={17} aria-label={t(site.contact.copy)} />}
         </span>
       </button>

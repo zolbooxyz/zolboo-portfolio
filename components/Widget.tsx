@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { motionTokens, stagger } from "@/lib/motion";
 import type { ReactNode } from "react";
 
 // iOS-style widget surface: continuous-corner card, no border, spring entrance.
@@ -24,7 +25,7 @@ export default function Widget({
       initial={{ opacity: 0, y: 20, scale: 0.97 }}
       whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: true, margin: "-40px" }}
-      transition={{ type: "spring", stiffness: 260, damping: 28, delay: Math.min(index, 8) * 0.04 }}
+      transition={{ ...motionTokens.gentle, delay: stagger(index) }}
       className={`relative overflow-hidden rounded-widget bg-widget shadow-widget ${className}`}
     >
       {children}
@@ -47,11 +48,11 @@ export function WidgetTitle({
 }) {
   return (
     <div className="flex items-center justify-between gap-3">
-      <div className={`flex items-center gap-1.5 text-[15px] font-semibold ${tint}`}>
+      <div className={`flex items-center gap-1.5 text-subhead font-semibold ${tint}`}>
         {icon}
         {children}
       </div>
-      {right && <div className="text-[13px] text-muted">{right}</div>}
+      {right && <div className="text-footnote text-muted">{right}</div>}
     </div>
   );
 }

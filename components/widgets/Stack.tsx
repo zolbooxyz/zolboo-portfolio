@@ -36,13 +36,13 @@ export default function Stack({ index, className = "" }: { index: number; classN
                 return (
                   <div key={tool} className="flex flex-col items-center gap-1">
                     <AppIcon icon={glyph.icon} tone={glyph.tone} size={48} />
-                    <span className="max-w-full truncate text-[11px] text-ink-2">{tool}</span>
+                    <span className="max-w-full truncate text-caption-2 text-ink-2">{tool}</span>
                   </div>
                 );
               })}
             </div>
             </div>
-            <div className="mt-2 text-center text-[13px] font-medium text-ink-2">{t(g.name)}</div>
+            <div className="mt-2 text-center text-footnote font-medium text-ink-2">{t(g.name)}</div>
           </div>
         ))}
       </div>

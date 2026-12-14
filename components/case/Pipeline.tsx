@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Check } from "lucide-react";
+import { motionTokens } from "@/lib/motion";
 import { useLang } from "@/lib/LanguageContext";
 import type { Bi } from "@/lib/site";
 
@@ -41,12 +42,12 @@ export default function Pipeline() {
                     on ? "scale-105 border-tint bg-widget shadow-widget" : st.done ? "border-line/10 bg-widget/80 hover:border-line/30" : "border-dashed border-line/25 bg-transparent hover:border-line/40"
                   }`}
                 >
-                  <div className="flex items-center gap-1.5 font-mono text-[10px] text-muted">
+                  <div className="flex items-center gap-1.5 font-mono text-caption-2 text-muted">
                     {st.done ? <Check size={11} className="text-green" /> : <span className="h-1.5 w-1.5 rounded-full bg-muted" />}
                     {String(i + 1).padStart(2, "0")}
                   </div>
-                  <div className={`whitespace-nowrap text-[13px] font-semibold ${st.done ? "" : "text-ink-2"}`}>{t(st.name)}</div>
-                  {st.metric && <div className="font-mono text-[11px] text-tint">{st.metric}</div>}
+                  <div className={`whitespace-nowrap text-footnote font-semibold ${st.done ? "" : "text-ink-2"}`}>{t(st.name)}</div>
+                  {st.metric && <div className="font-mono text-caption-2 text-tint">{st.metric}</div>}
                 </button>
                 {i < STEPS.length - 1 && (
                   <span className={`mx-1 h-0.5 w-5 ${STEPS[i + 1].done ? "bg-tint/70" : "border-t-2 border-dashed border-line/25"}`} />
@@ -63,16 +64,16 @@ export default function Pipeline() {
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -8 }}
-          transition={{ duration: 0.22 }}
+          transition={motionTokens.fade}
           className="mt-4 grid gap-3 sm:grid-cols-2"
         >
           <div className="rounded-xl bg-widget/80 p-4">
             <div className="label">{t(L("Юу", "What"))}</div>
-            <p className="mt-1.5 text-[15px]">{t(s.what)}</p>
+            <p className="mt-1.5 text-subhead">{t(s.what)}</p>
           </div>
           <div className="rounded-xl bg-widget/80 p-4">
             <div className="label">{t(L("Яагаад", "Why"))}</div>
-            <p className="mt-1.5 text-[15px]">{t(s.why)}</p>
+            <p className="mt-1.5 text-subhead">{t(s.why)}</p>
           </div>
         </motion.div>
       </AnimatePresence>

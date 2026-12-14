@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { motionTokens } from "@/lib/motion";
 import { useLang } from "@/lib/LanguageContext";
 import type { Bi } from "@/lib/site";
 
@@ -30,7 +31,7 @@ export default function Sitemap() {
   const cur = active < 0 ? ROOT : PAGES[active];
 
   const node = (on: boolean) =>
-    `rounded-xl border px-3 py-2 text-[13px] font-semibold transition-all duration-300 ease-ios ${
+    `rounded-xl border px-3 py-2 text-footnote font-semibold transition-all duration-300 ease-ios ${
       on ? "scale-105 border-tint bg-widget shadow-widget" : "border-line/10 bg-widget hover:border-line/30"
     }`;
 
@@ -53,7 +54,7 @@ export default function Sitemap() {
                 <button onClick={() => setActive(i)} aria-pressed={active === i} className={`${node(active === i)} relative`}>
                   {t(p.name)}
                   {p.badge && (
-                    <span className="absolute -right-2 -top-2 rounded-full bg-tint px-1.5 font-mono text-[10px] text-white">{p.badge}</span>
+                    <span className="absolute -right-2 -top-2 rounded-full bg-tint px-1.5 font-mono text-caption-2 text-white">{p.badge}</span>
                   )}
                 </button>
               </div>
@@ -68,15 +69,15 @@ export default function Sitemap() {
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -8 }}
-          transition={{ duration: 0.22 }}
+          transition={motionTokens.fade}
           className="mt-5 rounded-xl bg-widget/80 p-4"
         >
           <div className="label">{t(L("Хариулах шаардлага", "Requirement it answers"))}</div>
-          <p className="mt-1.5 text-[15px]">{t(cur.need)}</p>
+          <p className="mt-1.5 text-subhead">{t(cur.need)}</p>
           {cur.chips && (
             <div className="mt-3 flex flex-wrap gap-1.5">
               {cur.chips.map((c) => (
-                <span key={c.en} className="rounded-md bg-inset px-2 py-1 text-[12px] text-ink-2">{t(c)}</span>
+                <span key={c.en} className="rounded-md bg-inset px-2 py-1 text-caption-1 text-ink-2">{t(c)}</span>
               ))}
             </div>
           )}

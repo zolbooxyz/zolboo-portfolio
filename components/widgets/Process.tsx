@@ -4,6 +4,7 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { BarChart3, Cpu, MessagesSquare, Network, type LucideIcon } from "lucide-react";
 import Widget, { WidgetTitle } from "@/components/Widget";
+import { motionTokens } from "@/lib/motion";
 import { useLang } from "@/lib/LanguageContext";
 import { site } from "@/lib/site";
 
@@ -44,7 +45,7 @@ export default function Process({ index, className = "" }: { index: number; clas
                 }`}
               >
                 <Icon size={20} strokeWidth={2.2} />
-                <span className="text-[14px] font-semibold leading-tight">{t(s.name)}</span>
+                <span className="text-subhead font-semibold leading-tight">{t(s.name)}</span>
               </motion.button>
             );
           })}
@@ -56,13 +57,13 @@ export default function Process({ index, className = "" }: { index: number; clas
             initial={{ opacity: 0, x: 8 }}
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -8 }}
-            transition={{ type: "spring", stiffness: 380, damping: 32 }}
+            transition={motionTokens.snappy}
             className="flex flex-col rounded-tile bg-inset p-4"
           >
-            <div className="text-[13px] font-semibold text-muted">0{active + 1}</div>
-            <div className="mt-0.5 text-[20px] font-bold tracking-tight">{t(step.name)}</div>
-            <p className="mt-2 text-[15px] leading-snug text-ink-2">{t(step.desc)}</p>
-            <p className="mt-auto pt-3 text-[13px] font-medium leading-snug text-tint">{t(step.example)}</p>
+            <div className="text-footnote font-semibold text-muted">0{active + 1}</div>
+            <div className="mt-0.5 text-title-3 font-bold tracking-tight">{t(step.name)}</div>
+            <p className="mt-2 text-subhead leading-snug text-ink-2">{t(step.desc)}</p>
+            <p className="mt-auto pt-3 text-footnote font-medium leading-snug text-tint">{t(step.example)}</p>
           </motion.div>
         </AnimatePresence>
       </div>

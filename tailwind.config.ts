@@ -40,6 +40,23 @@ const config: Config = {
         display: ["-apple-system", "BlinkMacSystemFont", '"SF Pro Display"', "var(--font-inter)", "system-ui", "sans-serif"],
         mono: ['"SF Mono"', "ui-monospace", "Menlo", "monospace"],
       },
+      // APPLE TEXT STYLES (HIG Dynamic Type, "Large" default). rem so the page
+      // follows the browser font-size setting. Use these, never text-[Npx].
+      fontSize: {
+        "large-title": "2.125rem", // 34
+        "title-1": "1.75rem", // 28
+        "title-2": "1.375rem", // 22
+        "title-3": "1.25rem", // 20
+        body: "1.0625rem", // 17 — also Headline (add font-semibold)
+        callout: "1rem", // 16
+        subhead: "0.9375rem", // 15
+        footnote: "0.8125rem", // 13
+        "caption-1": "0.75rem", // 12
+        "caption-2": "0.6875rem", // 11
+        numeral: "2.75rem", // 44 — Calendar-widget date only
+        // page hero headline (home intro, case-study title) — fluid
+        hero: ["clamp(2.4rem, 4.6vw, 3.9rem)", { lineHeight: "1.05", letterSpacing: "-0.022em" }],
+      },
       borderRadius: {
         widget: "26px", // iOS widget corner at web scale
         tile: "14px",

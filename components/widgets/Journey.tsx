@@ -22,13 +22,13 @@ export default function Journey({ index, className = "" }: { index: number; clas
         {items.map((it, i) => (
           <li key={it.date} className="flex gap-3 border-t border-line/30 py-3 first:border-t-0 sm:[&:nth-child(2)]:border-t-0">
             <div className="w-[68px] shrink-0">
-              <div className="text-[12px] font-semibold uppercase text-red">{t(it.month)}</div>
-              <div className="text-[13px] text-muted tabular">{it.date.slice(0, 4)}</div>
+              <div className="text-caption-1 font-semibold uppercase text-red">{t(it.month)}</div>
+              <div className="text-footnote text-muted tabular">{it.date.slice(0, 4)}</div>
             </div>
             <span className={`w-[3px] shrink-0 rounded-full ${BARS[i % BARS.length]}`} />
             <div className="min-w-0">
-              <div className="truncate text-[15px] font-semibold">{t(it.title)}</div>
-              <div className="truncate text-[13px] text-ink-2">{t(it.sub)}</div>
+              <div className="truncate text-subhead font-semibold">{t(it.title)}</div>
+              <div className="truncate text-footnote text-ink-2">{t(it.sub)}</div>
             </div>
           </li>
         ))}

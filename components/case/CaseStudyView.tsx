@@ -51,16 +51,16 @@ export default function CaseStudyView({ study }: { study: CaseStudy }) {
     <>
       <Nav />
       <main className="mx-auto max-w-[1100px] px-4 pb-12 md:px-6">
-        <Link href="/#work" className="-ml-1 flex w-fit items-center text-[17px] text-tint">
+        <Link href="/#work" className="-ml-1 flex w-fit items-center text-body text-tint">
           <ChevronLeft size={24} strokeWidth={2.4} /> {t(UI.back)}
         </Link>
 
         {/* large title */}
         <header className="mt-5 grid gap-8 md:grid-cols-[1.5fr_1fr] md:items-end">
           <div>
-            <div className="text-[15px] font-semibold text-tint">{t(study.kind)}</div>
-            <h1 className="mt-2 text-[clamp(2.3rem,5vw,3.6rem)] font-bold leading-[1.05] tracking-[-0.022em]">{t(study.title)}</h1>
-            <p className="mt-5 text-[19px] leading-[1.45] text-ink-2">{t(study.summary)}</p>
+            <div className="text-subhead font-semibold text-tint">{t(study.kind)}</div>
+            <h1 className="mt-2 text-hero font-bold">{t(study.title)}</h1>
+            <p className="mt-5 text-title-3 leading-[1.45] text-ink-2">{t(study.summary)}</p>
           </div>
 
           {/* Settings-style grouped list */}
@@ -70,17 +70,17 @@ export default function CaseStudyView({ study }: { study: CaseStudy }) {
               {rows.map(([k, v], i) => (
                 <div key={k.en} className="flex items-baseline justify-between gap-4 pl-4">
                   <div className={`flex w-full items-baseline justify-between gap-4 py-3 pr-4 ${i ? "border-t border-line/30" : ""}`}>
-                    <span className="text-[15px]">{t(k)}</span>
-                    <span className="text-right text-[15px] text-ink-2">{v}</span>
+                    <span className="text-subhead">{t(k)}</span>
+                    <span className="text-right text-subhead text-ink-2">{v}</span>
                   </div>
                 </div>
               ))}
               <div className="pl-4">
                 <div className="border-t border-line/30 py-3 pr-4">
-                  <div className="text-[15px]">{t(UI.tools)}</div>
+                  <div className="text-subhead">{t(UI.tools)}</div>
                   <div className="mt-2 flex flex-wrap gap-1.5">
                     {study.tools.map((tool) => (
-                      <span key={tool} className="rounded-full bg-fill/20 px-2.5 py-0.5 text-[13px] text-ink-2">{tool}</span>
+                      <span key={tool} className="rounded-full bg-fill/20 px-2.5 py-0.5 text-footnote text-ink-2">{tool}</span>
                     ))}
                   </div>
                 </div>
@@ -90,16 +90,16 @@ export default function CaseStudyView({ study }: { study: CaseStudy }) {
         </header>
 
         {/* Health summary cards */}
-        <h2 className="mb-3 mt-12 text-[22px] font-bold tracking-tight">{t(UI.summary)}</h2>
+        <h2 className="mb-3 mt-12 text-title-2 font-bold tracking-tight">{t(UI.summary)}</h2>
         <div className={`grid grid-cols-2 gap-3 ${study.stats.length === 4 ? "md:grid-cols-4" : "md:grid-cols-3"}`}>
           {study.stats.map((s, i) => {
             const { icon: Icon, text } = KPI[i % KPI.length];
             return (
               <Widget key={s.label.en} index={i} className="p-4">
-                <div className={`flex items-center gap-1.5 text-[15px] font-semibold ${text}`}>
+                <div className={`flex items-center gap-1.5 text-subhead font-semibold ${text}`}>
                   <Icon size={16} strokeWidth={2.6} /> <span className="block truncate first-letter:uppercase">{t(s.label)}</span>
                 </div>
-                <div className="mt-5 text-[34px] font-bold leading-none tracking-tight tabular">{s.value}</div>
+                <div className="mt-5 text-large-title font-bold leading-none tracking-tight tabular">{s.value}</div>
               </Widget>
             );
           })}
@@ -113,25 +113,25 @@ export default function CaseStudyView({ study }: { study: CaseStudy }) {
           <div className="canvas mt-4 rounded-tile bg-inset p-4 md:p-6">
             <Diagram />
           </div>
-          <p className="mt-3 text-[13px] text-muted sm:hidden">{t(study.diagram.hint)}</p>
+          <p className="mt-3 text-footnote text-muted sm:hidden">{t(study.diagram.hint)}</p>
         </Widget>
 
         {/* story */}
         <div className="mt-4 grid gap-4 md:grid-cols-2">
           {study.sections.map((sec, i) => (
             <Widget key={sec.id} index={5 + i} className={`p-6 md:p-7 ${study.sections.length === 3 && i === 2 ? "md:col-span-2" : ""}`}>
-              <h2 className="text-[22px] font-bold tracking-tight">{t(sec.heading)}</h2>
-              <div className="mt-3 space-y-3 text-[17px] leading-[1.5] text-ink-2">
+              <h2 className="text-title-2 font-bold tracking-tight">{t(sec.heading)}</h2>
+              <div className="mt-3 space-y-3 text-body leading-[1.5] text-ink-2">
                 {sec.body.map((p, k) => <p key={k}>{t(p)}</p>)}
               </div>
             </Widget>
           ))}
 
           <Widget index={8} className="p-6 md:p-7">
-            <h2 className="text-[22px] font-bold tracking-tight">{t(UI.outcome)}</h2>
+            <h2 className="text-title-2 font-bold tracking-tight">{t(UI.outcome)}</h2>
             <ul className="mt-4 space-y-3">
               {study.outcome.map((o) => (
-                <li key={o.en} className="flex gap-3 text-[16px] leading-snug">
+                <li key={o.en} className="flex gap-3 text-callout leading-snug">
                   <span className="mt-0.5 grid h-[20px] w-[20px] shrink-0 place-items-center rounded-full bg-green text-white">
                     <Check size={13} strokeWidth={3.4} />
                   </span>
@@ -141,10 +141,10 @@ export default function CaseStudyView({ study }: { study: CaseStudy }) {
             </ul>
           </Widget>
           <Widget index={9} className="p-6 md:p-7">
-            <h2 className="text-[22px] font-bold tracking-tight">{t(UI.next)}</h2>
+            <h2 className="text-title-2 font-bold tracking-tight">{t(UI.next)}</h2>
             <ul className="mt-4 space-y-3">
               {study.next.map((o) => (
-                <li key={o.en} className="flex gap-3 text-[16px] leading-snug text-ink-2">
+                <li key={o.en} className="flex gap-3 text-callout leading-snug text-ink-2">
                   <Circle size={20} strokeWidth={2} className="mt-0.5 shrink-0 text-muted/60" />
                   {t(o)}
                 </li>
@@ -160,12 +160,12 @@ export default function CaseStudyView({ study }: { study: CaseStudy }) {
         >
           <div>
             <div className="label">{t(UI.nextCase)}</div>
-            <div className="text-[17px] font-semibold">{t(nextStudy.title)}</div>
+            <div className="text-body font-semibold">{t(nextStudy.title)}</div>
           </div>
           <ChevronRight size={20} className="text-muted/70 transition-transform group-hover:translate-x-0.5" />
         </Link>
       </main>
-      <footer className="flex items-center justify-center gap-2 pb-10 text-[13px] text-muted">
+      <footer className="flex items-center justify-center gap-2 pb-10 text-footnote text-muted">
         <Logo className="text-ink" /> · © {new Date().getFullYear()}
       </footer>
     </>

@@ -12,8 +12,8 @@
     --inset: 44 44 46; /* #2C2C2E */
     --fill: 120 120 128;
     --ink: 255 255 255;
-    --ink-2: 152 152 159; /* secondaryLabel on #1C1C1E */
-    --muted: 142 142 147; /* systemGray */
+    --ink-2: 162 162 168; /* secondaryLabel — ≥5:1 on inset */
+    --muted: 152 152 158; /* caption text — ≥4.5:1 on inset (systemGray fails) */
     --line: 84 84 88;
     --red: 255 69 58;
     --orange: 255 159 10;
@@ -35,8 +35,8 @@
     --inset: 242 242 247;
     --fill: 120 120 128;
     --ink: 0 0 0;
-    --ink-2: 138 138 142; /* secondaryLabel on white */
-    --muted: 142 142 147;
+    --ink-2: 96 96 101; /* secondaryLabel — ≥5:1 on #F2F2F7 */
+    --muted: 108 108 113; /* ≥4.5:1 on #F2F2F7; decorative grey stays --gray */
     --line: 60 60 67;
     --red: 255 59 48;
     --orange: 255 149 0;
@@ -86,7 +86,7 @@
   }
   /* footnote-style label (sentence case, like iOS 17 section headers) */
   .label {
-    @apply text-[13px] font-medium text-muted;
+    @apply text-footnote font-medium text-muted;
   }
   /* frosted "material" — nav, overlays */
   .material {

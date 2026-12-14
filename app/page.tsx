@@ -32,7 +32,7 @@ export default function Home() {
         <Journey index={7} className="md:col-span-2" />
         <Stack index={8} className="md:col-span-2" />
       </main>
-      <footer className="flex items-center justify-center gap-2 pb-10 text-[13px] text-muted">
+      <footer className="flex items-center justify-center gap-2 pb-10 text-footnote text-muted">
         <Logo className="text-ink" /> · © {new Date().getFullYear()}
       </footer>
     </>

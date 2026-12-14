@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
 import { Moon, Sun } from "lucide-react";
+import { motionTokens } from "@/lib/motion";
 import { useLang } from "@/lib/LanguageContext";
 import { site } from "@/lib/site";
 
@@ -54,13 +55,13 @@ export default function Nav() {
                 key={n.id}
                 href={home ? `#${n.id}` : `/#${n.id}`}
                 onClick={() => setActive(n.id)}
-                className={`relative rounded-full px-3 py-1.5 text-[13px] font-semibold transition-colors md:px-5 ${on ? "text-ink" : "text-ink-2 hover:text-ink"}`}
+                className={`relative rounded-full px-3 py-1.5 text-footnote font-semibold transition-colors md:px-5 ${on ? "text-ink" : "text-ink-2 hover:text-ink"}`}
               >
                 {on && (
                   <motion.span
                     layoutId="seg-thumb"
                     className="absolute inset-0.5 rounded-full bg-thumb shadow-thumb"
-                    transition={{ type: "spring", stiffness: 400, damping: 34 }}
+                    transition={motionTokens.snappy}
                   />
                 )}
                 <span className="relative">{t(n.label)}</span>
@@ -70,7 +71,7 @@ export default function Nav() {
         </div>
       </nav>
 
-      <button onClick={toggle} className={`${round} text-[12px] font-semibold`} aria-label="Switch language">
+      <button onClick={toggle} className={`${round} text-caption-1 font-semibold`} aria-label="Switch language">
         {lang === "mn" ? "EN" : "MN"}
       </button>
     </header>
