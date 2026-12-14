@@ -2,260 +2,79 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --bg: #0a0e14;
-  --accent: #2de6e6;
-  --iris: #b44aff;
-  --halation: #9bfbf3;
+/* Theme tokens as "R G B" triplets so Tailwind can apply /opacity.
+   Dark is the default; .light on <html> swaps to the light set. */
+@layer base {
+  :root {
+    --bg: 14 15 18;
+    --widget: 26 27 31;
+    --inset: 36 37 42;
+    --ink: 245 245 247;
+    --ink-2: 142 142 150;
+    --muted: 120 120 128;
+    --line: 255 255 255;
+    --hi: 255 255 255;
+    --signal: 255 90 31;
+    --signal-ink: 255 122 72;
+    --positive: 48 209 88;
+    color-scheme: dark;
+  }
+  :root.light {
+    --bg: 236 236 240;
+    --widget: 255 255 255;
+    --inset: 244 244 246;
+    --ink: 29 29 31;
+    --ink-2: 128 128 134;
+    --muted: 112 112 118;
+    --line: 0 0 0;
+    --hi: 255 255 255;
+    --signal: 255 90 31;
+    --signal-ink: 194 65 12;
+    --positive: 31 138 76;
+    color-scheme: light;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 96px;
+  }
+  body {
+    @apply bg-bg font-sans text-ink antialiased;
+    overflow-x: hidden;
+    transition: background-color 0.3s ease;
+  }
+  ::selection {
+    @apply bg-signal text-white;
+  }
+  :focus-visible {
+    @apply rounded-md outline outline-2 outline-offset-2 outline-signal;
+  }
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
 }
 
-* {
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@layer components {
+  /* dotted modelling grid used inside canvas-type widgets */
+  .canvas {
+    background-image: radial-gradient(circle, rgb(var(--line) / 0.14) 1px, transparent 1.3px);
+    background-size: 18px 18px;
+  }
+  /* small label: widget titles, axis names */
+  .label {
+    @apply font-mono text-[11px] uppercase tracking-[0.12em] text-muted;
+  }
 }
 
-html {
-  scroll-padding-top: 80px;
-}
-
-/* Lenis smooth-scroll: html gets .lenis once initialised */
-html.lenis,
-html.lenis body {
-  height: auto;
-}
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
-}
-.lenis.lenis-stopped {
-  overflow: clip;
-}
-
-body {
-  background-color: var(--bg);
-  color: #edf2f7;
-  font-family: var(--font-sans), sans-serif;
-  overflow-x: hidden;
-}
-
-/* Selection — iris, the site's material colour (a small signature detail) */
-::selection {
-  background: rgba(180, 74, 255, 0.3);
-  color: #ffffff;
-}
-
-/* Keyboard focus — a visible accent ring for keyboard users only (never on
-   pointer/touch), so the cinematic UI stays clean for mouse visitors */
-:focus-visible {
-  outline: 2px solid rgba(45, 230, 230, 0.8);
-  outline-offset: 2px;
-  border-radius: 4px;
-}
-:focus:not(:focus-visible) {
-  outline: none;
-}
-
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 10px;
-}
-::-webkit-scrollbar-track {
-  background: #0a0e14;
-}
-::-webkit-scrollbar-thumb {
-  background: #1c2634;
-  border-radius: 8px;
-  border: 2px solid #0a0e14;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #2a3a48;
-}
-
-/* Subtle film grain overlay */
-.grain::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  opacity: 0.04;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-/* FUI scanlines — faint horizontal lines that drift slowly down the stage */
-.hud-scanlines {
-  background-image: repeating-linear-gradient(
-    0deg,
-    rgba(45, 230, 230, 0.045) 0px,
-    rgba(45, 230, 230, 0.045) 1px,
-    transparent 1px,
-    transparent 3px
-  );
-  background-size: 100% 3px;
-  animation: hudScan 8s linear infinite;
-  mix-blend-mode: screen;
-}
-@keyframes hudScan {
-  from { background-position: 0 0; }
-  to { background-position: 0 60px; }
-}
 @media (prefers-reduced-motion: reduce) {
-  .hud-scanlines { animation: none; }
-}
-
-/* Dotted grid background */
-.grid-bg {
-  background-image: radial-gradient(
-    rgba(255, 255, 255, 0.06) 1px,
-    transparent 1px
-  );
-  background-size: 38px 38px;
-}
-
-/* Hide native cursor once the custom one is active */
-html.custom-cursor,
-html.custom-cursor * {
-  cursor: none !important;
-}
-
-/* Infinite marquee */
-@keyframes marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-.animate-marquee {
-  animation: marquee 32s linear infinite;
-}
-@media (prefers-reduced-motion: reduce) {
-  .animate-marquee,
-  .caret,
-  .animate-bounce,
-  .animate-pulseGlow {
-    animation: none !important;
-  }
   html {
     scroll-behavior: auto;
   }
-}
-
-/* Terminal caret blink */
-@keyframes caretBlink {
-  0%, 50% { opacity: 1; }
-  50.01%, 100% { opacity: 0; }
-}
-.caret {
-  animation: caretBlink 1.05s steps(1, end) infinite;
-}
-
-/* One-time signature bloom when the finale finishes typing onto the wall */
-@keyframes finaleBloom {
-  0% { text-shadow: 0 0 40px rgba(45, 230, 230, 0.4); }
-  45% { text-shadow: 0 0 70px rgba(45, 230, 230, 0.95), 0 0 130px rgba(45, 230, 230, 0.45); }
-  100% { text-shadow: 0 0 40px rgba(45, 230, 230, 0.4); }
-}
-.finale-bloom { animation: finaleBloom 1.5s ease-out; }
-
-/* Wall cell ripple — a cyan pulse that radiates out once the sign-off lands */
-@keyframes wallPulse {
-  0% { opacity: 0; transform: scale(0.6); }
-  35% { opacity: 0.6; }
-  100% { opacity: 0; transform: scale(1.5); }
-}
-.wall-pulse { animation: wallPulse 1.6s ease-out forwards; }
-
-/* Error shake for the memory form */
-@keyframes shakeX {
-  0%, 100% { transform: translateX(0); }
-  20% { transform: translateX(-8px); }
-  40% { transform: translateX(7px); }
-  60% { transform: translateX(-5px); }
-  80% { transform: translateX(3px); }
-}
-.animate-shake { animation: shakeX 0.5s ease-in-out; }
-
-/* Success checkmark draw */
-@keyframes drawCheck { to { stroke-dashoffset: 0; } }
-.draw-check {
-  stroke-dasharray: 26;
-  stroke-dashoffset: 26;
-  animation: drawCheck 0.5s ease-out 0.05s forwards;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .finale-bloom,
-  .wall-pulse,
-  .animate-shake { animation: none !important; }
-  .draw-check { stroke-dashoffset: 0; animation: none !important; }
-}
-
-/* Loader atmosphere — a slow-twinkling starfield + a gentle upward drift, so
-   the entry veil breathes the same cosmos the 3D scene opens into */
-@keyframes loaderTwinkle {
-  0%, 100% { opacity: 0.12; }
-  50% { opacity: var(--peak, 0.85); }
-}
-@keyframes loaderDrift {
-  from { transform: translateY(6px); }
-  to { transform: translateY(-6px); }
-}
-.loader-star { animation: loaderTwinkle var(--tw, 3s) ease-in-out infinite; }
-.loader-drift { animation: loaderDrift var(--dr, 14s) ease-in-out infinite alternate; }
-
-/* Loader wireframe cube — tilts so the top face reads, then tumbles endlessly
-   like a lattice cell; each face fades in staggered so the cube "draws" itself */
-@keyframes loaderCubeSpin {
-  from { transform: rotateX(-22deg) rotateY(0deg); }
-  to   { transform: rotateX(-22deg) rotateY(360deg); }
-}
-@keyframes loaderCubeFace {
-  from { opacity: 0; }
-  to   { opacity: 1; }
-}
-.loader-cube-spin {
-  transform-style: preserve-3d;
-  animation: loaderCubeSpin 9s linear infinite;
-}
-.loader-cube-face {
-  opacity: 0;
-  animation: loaderCubeFace 0.5s ease-out forwards;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .loader-star, .loader-drift { animation: none !important; }
-  .loader-cube-spin { animation: none !important; transform: rotateX(-22deg) rotateY(-32deg); }
-  .loader-cube-face { animation: none !important; opacity: 1; }
-}
-
-/* Neon text accent — tiered: hot halation core inside a wider accent falloff */
-.text-glow {
-  text-shadow: 0 0 10px rgba(155, 251, 243, 0.5), 0 0 28px rgba(45, 230, 230, 0.45);
-}
-
-/* Gradient text */
-.text-grad {
-  background: linear-gradient(120deg, #ffffff 0%, #9bfbf3 55%, #2de6e6 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-/* Animated underline link — cyan into iris, the palette's material gradient */
-.link-underline {
-  position: relative;
-}
-.link-underline::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -3px;
-  height: 1px;
-  width: 0;
-  background: linear-gradient(90deg, #2de6e6, #b44aff);
-  transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.link-underline:hover::after {
-  width: 100%;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

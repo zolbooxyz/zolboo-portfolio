@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useContext, useEffect, useState, ReactNode } from "react";
-import type { Lang } from "./content";
+import type { Lang } from "./site";
 
 type LangCtx = {
   lang: Lang;
