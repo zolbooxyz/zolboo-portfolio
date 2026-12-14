@@ -12,6 +12,7 @@ import StatCard from "@/components/ui/StatCard";
 import Pipeline from "@/components/case/Pipeline";
 import Flow from "@/components/case/Flow";
 import Sitemap from "@/components/case/Sitemap";
+import SurveyStory from "@/components/case/SurveyStory";
 import { useLang } from "@/lib/LanguageContext";
 import { work, type CaseStudy, type DiagramKind } from "@/lib/work";
 
@@ -90,6 +91,9 @@ export default function CaseStudyView({ study }: { study: CaseStudy }) {
             return <StatCard key={s.label.en} index={i} icon={icon} tint={text} label={t(s.label)} value={s.value} />;
           })}
         </div>
+
+        {/* scrollytelling data story (survey only) */}
+        {study.slug === "survey" && <SurveyStory />}
 
         {/* interactive model */}
         <Widget index={4} className="mt-4 p-5">
