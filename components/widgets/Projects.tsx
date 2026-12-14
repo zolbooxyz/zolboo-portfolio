@@ -1,42 +1,42 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowUpRight, FolderOpen } from "lucide-react";
-import Widget, { WidgetTitle } from "@/components/Widget";
+import { ChevronRight, List } from "lucide-react";
+import Widget from "@/components/Widget";
 import { useLang } from "@/lib/LanguageContext";
 import { site } from "@/lib/site";
 
-// selected work list; each row opens its /work/[slug] case study
+// Reminders-style list: tinted list icon + title, big count, ring bullets,
+// inset separators, chevron rows that open each case study.
 export default function Projects({ index, className = "" }: { index: number; className?: string }) {
   const { t } = useLang();
+  const items = site.projects.items;
   return (
-    <Widget id="work" index={index} label={t(site.projects.title)} className={`flex flex-col p-6 ${className}`}>
-      <WidgetTitle
-        icon={<FolderOpen size={16} className="text-signal" />}
-        right={<span className="label">{site.projects.items.length}</span>}
-      >
-        {t(site.projects.title)}
-      </WidgetTitle>
+    <Widget id="work" index={index} label={t(site.projects.title)} className={`flex flex-col p-5 ${className}`}>
+      <div className="flex items-start justify-between">
+        <div>
+          <span className="grid h-8 w-8 place-items-center rounded-full bg-orange text-white">
+            <List size={17} strokeWidth={2.6} />
+          </span>
+          <div className="mt-2 text-[20px] font-bold text-orange">{t(site.projects.title)}</div>
+        </div>
+        <div className="text-[34px] font-bold leading-none tabular">{items.length}</div>
+      </div>
 
-      <ul className="mt-4 flex-1 divide-y divide-line/[0.07]">
-        {site.projects.items.map((p, i) => (
+      <ul className="mt-3">
+        {items.map((p, i) => (
           <li key={p.slug}>
-            <Link href={`/work/${p.slug}`} className="group -mx-2 flex items-start gap-4 rounded-xl px-2 py-3.5 transition-colors hover:bg-inset/60">
-            <span className="mt-0.5 font-mono text-[12px] text-muted">0{i + 1}</span>
-            <div className="min-w-0 flex-1">
-              <div className="flex flex-wrap items-baseline justify-between gap-x-3">
-                <span className="text-[15px] font-semibold transition-colors group-hover:text-signal-ink">{t(p.name)}</span>
-                <span className="text-[12px] text-muted">{t(p.kind)}</span>
+            <Link href={`/work/${p.slug}`} className="group flex items-center gap-3 rounded-lg py-0.5 transition-colors active:bg-inset">
+              <span className="h-[22px] w-[22px] shrink-0 rounded-full border-[2px] border-orange/70 transition-colors group-hover:bg-orange/20" />
+              <div className={`flex min-w-0 flex-1 items-center gap-2 py-2.5 ${i ? "border-t border-line/30" : ""}`}>
+                <div className="min-w-0 flex-1">
+                  <div className="truncate text-[16px]">{t(p.name)}</div>
+                  <div className="truncate text-[13px] text-ink-2">
+                    {t(p.kind)} · {p.tags.join(", ")}
+                  </div>
+                </div>
+                <ChevronRight size={18} className="shrink-0 text-muted/70 transition-transform group-hover:translate-x-0.5" />
               </div>
-              <div className="mt-2 flex flex-wrap gap-1.5">
-                {p.tags.map((tag) => (
-                  <span key={tag} className="rounded-md bg-inset px-2 py-0.5 text-[11px] font-medium text-ink-2">
-                    {tag}
-                  </span>
-                ))}
-              </div>
-            </div>
-            <ArrowUpRight size={17} className="mt-0.5 shrink-0 text-muted transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-signal-ink" />
             </Link>
           </li>
         ))}

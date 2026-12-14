@@ -2,22 +2,26 @@
 
 import Image from "next/image";
 import Widget from "@/components/Widget";
+import { useLang } from "@/lib/LanguageContext";
+import { site } from "@/lib/site";
 
-// portrait with a gentle zoom on hover and a live "available" badge
+// Photos "Featured" widget: full-bleed photo, caption on a soft bottom scrim
 export default function Portrait({ index, className = "" }: { index: number; className?: string }) {
+  const { t } = useLang();
   return (
-    <Widget index={index} label="Portrait" className={`group min-h-[260px] ${className}`}>
+    <Widget index={index} label="Portrait" className={`group min-h-[280px] ${className}`}>
       <Image
         src="/portrait.png"
         alt="Zolboo"
         fill
         priority
-        sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
-        className="object-cover object-top transition-transform duration-700 ease-reveal group-hover:scale-[1.04]"
+        sizes="(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw"
+        className="object-cover object-top transition-transform duration-700 ease-ios group-hover:scale-[1.03]"
       />
-      <div className="absolute bottom-4 left-4 flex items-center gap-2 rounded-full bg-black/55 px-3 py-1.5 text-[12px] font-medium text-white backdrop-blur-md">
-        <span className="h-2 w-2 animate-blink rounded-full bg-positive" />
-        Ulaanbaatar
+      <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/60 to-transparent" />
+      <div className="absolute bottom-4 left-5 text-white">
+        <div className="text-[12px] font-semibold uppercase tracking-wide opacity-80">{t(site.intro.photo)}</div>
+        <div className="text-[17px] font-semibold">Ulaanbaatar</div>
       </div>
     </Widget>
   );

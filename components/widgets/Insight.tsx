@@ -1,54 +1,60 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { BarChart3 } from "lucide-react";
+import { Activity } from "lucide-react";
 import Widget, { WidgetTitle } from "@/components/Widget";
 import { useLang } from "@/lib/LanguageContext";
 import { site } from "@/lib/site";
 
-// SPSS project at a glance: verified stats + an R² ring that fills on view
+// Activity-rings widget for the survey: three concentric rings, each a real
+// 0–1 proportion (KMO, R², analysis progress), legend in ring colours.
+const COLORS = [
+  { stroke: "stroke-green", track: "stroke-green/20", text: "text-green" },
+  { stroke: "stroke-pink", track: "stroke-pink/20", text: "text-pink" },
+  { stroke: "stroke-teal", track: "stroke-teal/20", text: "text-teal" },
+];
+
 export default function Insight({ index, className = "" }: { index: number; className?: string }) {
   const { t } = useLang();
-  const { r2 } = site.insight;
-  const R = 42;
-  const C = 2 * Math.PI * R;
+  const rings = site.insight.rings;
+  const W = 11;
 
   return (
-    <Widget index={index} label={t(site.insight.title)} className={`flex flex-col p-6 ${className}`}>
-      <WidgetTitle icon={<BarChart3 size={16} className="text-signal" />}>{t(site.insight.title)}</WidgetTitle>
-      <p className="mt-2 text-[13px] leading-snug text-muted">{t(site.insight.subtitle)}</p>
+    <Widget index={index} label={t(site.insight.title)} className={`flex flex-col p-5 ${className}`}>
+      <WidgetTitle tint="text-pink" icon={<Activity size={17} strokeWidth={2.4} />} right="n=100">
+        {t(site.insight.title)}
+      </WidgetTitle>
+      <p className="mt-1 text-[13px] leading-snug text-ink-2">{t(site.insight.subtitle)}</p>
 
-      <div className="mt-5 flex items-center gap-5">
-        <div className="relative h-28 w-28 shrink-0">
-          <svg viewBox="0 0 100 100" className="-rotate-90">
-            <circle cx="50" cy="50" r={R} fill="none" strokeWidth="9" className="stroke-inset" />
-            <motion.circle
-              cx="50" cy="50" r={R} fill="none" strokeWidth="9" strokeLinecap="round"
-              className="stroke-signal"
-              strokeDasharray={C}
-              initial={{ strokeDashoffset: C }}
-              whileInView={{ strokeDashoffset: C * (1 - r2) }}
-              viewport={{ once: true }}
-              transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1], delay: 0.3 }}
-            />
-          </svg>
-          <div className="absolute inset-0 grid place-items-center text-center">
-            <div>
-              <div className="font-mono text-xl font-semibold">.{String(Math.round(r2 * 1000))}</div>
-              <div className="text-[10px] text-muted">R²</div>
+      <div className="mt-4 flex flex-1 items-center justify-center gap-6">
+        <svg viewBox="0 0 120 120" className="h-[150px] w-[150px] shrink-0 -rotate-90">
+          {rings.map((r, i) => {
+            const R = 52 - i * (W + 2.5);
+            const C = 2 * Math.PI * R;
+            return (
+              <g key={r.key}>
+                <circle cx="60" cy="60" r={R} fill="none" strokeWidth={W} className={COLORS[i].track} />
+                <motion.circle
+                  cx="60" cy="60" r={R} fill="none" strokeWidth={W} strokeLinecap="round"
+                  className={COLORS[i].stroke}
+                  strokeDasharray={C}
+                  initial={{ strokeDashoffset: C }}
+                  whileInView={{ strokeDashoffset: C * (1 - r.value) }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 1.4, ease: [0.32, 0.72, 0, 1], delay: 0.25 + i * 0.12 }}
+                />
+              </g>
+            );
+          })}
+        </svg>
+        <dl className="space-y-2.5">
+          {rings.map((r, i) => (
+            <div key={r.key}>
+              <dt className={`text-[13px] font-semibold ${COLORS[i].text}`}>{t(r.label)}</dt>
+              <dd className="text-[26px] font-semibold leading-none tracking-tight tabular">{r.shown}</dd>
             </div>
-          </div>
-        </div>
-        <div className="text-[13px] leading-snug text-ink-2">{t(site.insight.r2Label)}</div>
-      </div>
-
-      <div className="mt-auto grid grid-cols-3 gap-2 pt-5">
-        {site.insight.stats.map((s) => (
-          <div key={s.value + s.label.en} className="rounded-xl bg-inset px-2 py-2.5 text-center">
-            <div className="font-mono text-lg font-semibold">{s.value}</div>
-            <div className="text-[11px] text-muted">{t(s.label)}</div>
-          </div>
-        ))}
+          ))}
+        </dl>
       </div>
     </Widget>
   );

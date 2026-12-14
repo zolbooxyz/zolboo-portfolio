@@ -66,7 +66,7 @@ export default function Flow() {
                   strokeWidth={2}
                   strokeDasharray={passed ? undefined : "4 4"}
                   vectorEffect="non-scaling-stroke"
-                  className={passed ? "stroke-signal" : "stroke-line/25"}
+                  className={passed ? "stroke-tint" : "stroke-line/25"}
                 />
               );
             })}
@@ -80,8 +80,8 @@ export default function Flow() {
                 key={i}
                 onClick={() => setActive(i)}
                 aria-pressed={on}
-                className={`absolute -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-xl border px-3 py-2 text-[12px] font-semibold transition-all duration-300 ease-snap ${
-                  on ? "scale-110 border-signal bg-widget shadow-widget" : "border-line/10 bg-widget hover:border-line/30"
+                className={`absolute -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-xl border px-3 py-2 text-[12px] font-semibold transition-all duration-300 ease-ios ${
+                  on ? "scale-110 border-tint bg-widget shadow-widget" : "border-line/10 bg-widget hover:border-line/30"
                 }`}
                 style={{ left: `${(X(i) / W) * 100}%`, top: `${(Y(s.lane) / H) * 100}%` }}
               >
@@ -101,7 +101,7 @@ export default function Flow() {
               key={tb}
               animate={{ opacity: lit.has(tb) ? 1 : 0.35 }}
               className={`rounded-md px-2 py-1 font-mono text-[11px] transition-colors ${
-                lit.has(tb) ? "bg-signal text-white" : "bg-inset text-ink-2"
+                lit.has(tb) ? "bg-tint text-white" : "bg-inset text-ink-2"
               }`}
             >
               {tb}

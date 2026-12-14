@@ -2,13 +2,20 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Workflow } from "lucide-react";
+import { BarChart3, Cpu, MessagesSquare, Network, type LucideIcon } from "lucide-react";
 import Widget, { WidgetTitle } from "@/components/Widget";
 import { useLang } from "@/lib/LanguageContext";
 import { site } from "@/lib/site";
 
-// interactive process map: click a node to see what that step means and a
-// real project where it happened. Connectors animate toward the active node.
+// Shortcuts-style widget: four gradient tiles (one per step of how I work);
+// tapping a tile shows what the step means and where it happened for real.
+const TILES: { icon: LucideIcon; bg: string }[] = [
+  { icon: MessagesSquare, bg: "from-teal to-blue" },
+  { icon: BarChart3, bg: "from-yellow to-orange" },
+  { icon: Network, bg: "from-purple to-indigo" },
+  { icon: Cpu, bg: "from-green to-teal" },
+];
+
 export default function Process({ index, className = "" }: { index: number; className?: string }) {
   const { t } = useLang();
   const steps = site.process.steps;
@@ -16,57 +23,46 @@ export default function Process({ index, className = "" }: { index: number; clas
   const step = steps[active];
 
   return (
-    <Widget index={index} label={t(site.process.title)} className={`flex flex-col p-6 ${className}`}>
-      <WidgetTitle icon={<Workflow size={16} className="text-signal" />}>{t(site.process.title)}</WidgetTitle>
+    <Widget index={index} label={t(site.process.title)} className={`flex flex-col p-5 ${className}`}>
+      <WidgetTitle tint="text-indigo" right={`${active + 1}/${steps.length}`}>
+        {t(site.process.title)}
+      </WidgetTitle>
 
-      <div className="canvas mt-5 flex-1 rounded-tile bg-inset p-4 md:p-5">
-        <ol className="grid grid-cols-2 gap-3 sm:flex sm:items-center sm:gap-0">
+      <div className="mt-4 grid flex-1 gap-3 sm:grid-cols-[1.25fr_1fr]">
+        <div className="grid grid-cols-2 gap-2.5">
           {steps.map((s, i) => {
+            const { icon: Icon, bg } = TILES[i];
             const on = i === active;
-            const passed = i < active;
             return (
-              <li key={s.id} className="flex items-center sm:flex-1 sm:last:flex-none">
-                <button
-                  onClick={() => setActive(i)}
-                  aria-pressed={on}
-                  className={`w-full rounded-xl border px-3 py-2.5 text-left transition-all duration-300 ease-snap sm:w-auto ${
-                    on
-                      ? "scale-[1.04] border-signal bg-widget shadow-widget"
-                      : "border-line/10 bg-widget/70 hover:border-line/25"
-                  }`}
-                >
-                  <div className={`font-mono text-[10px] ${on || passed ? "text-signal-ink" : "text-muted"}`}>0{i + 1}</div>
-                  <div className="whitespace-nowrap text-[14px] font-semibold">{t(s.name)}</div>
-                </button>
-                {i < steps.length - 1 && (
-                  <svg className="mx-1 hidden h-2 flex-1 sm:block" preserveAspectRatio="none" viewBox="0 0 40 8" aria-hidden>
-                    <line
-                      x1="0" y1="4" x2="40" y2="4"
-                      strokeWidth="2" strokeDasharray="4 4"
-                      className={i < active ? "animate-dash stroke-signal" : "stroke-line/25"}
-                      vectorEffect="non-scaling-stroke"
-                    />
-                  </svg>
-                )}
-              </li>
+              <motion.button
+                key={s.id}
+                onClick={() => setActive(i)}
+                aria-pressed={on}
+                whileTap={{ scale: 0.95 }}
+                className={`flex min-h-[84px] flex-col justify-between rounded-tile bg-gradient-to-b p-3 text-left text-white transition-[box-shadow,opacity] ${bg} ${
+                  on ? "opacity-100 ring-[3px] ring-ink/80 ring-offset-2 ring-offset-widget" : "opacity-80 hover:opacity-100"
+                }`}
+              >
+                <Icon size={20} strokeWidth={2.2} />
+                <span className="text-[14px] font-semibold leading-tight">{t(s.name)}</span>
+              </motion.button>
             );
           })}
-        </ol>
+        </div>
 
         <AnimatePresence mode="wait">
           <motion.div
             key={step.id}
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.25 }}
-            className="mt-5 rounded-xl bg-widget/80 p-4"
+            initial={{ opacity: 0, x: 8 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: -8 }}
+            transition={{ type: "spring", stiffness: 380, damping: 32 }}
+            className="flex flex-col rounded-tile bg-inset p-4"
           >
-            <p className="text-[15px] font-medium">{t(step.desc)}</p>
-            <p className="mt-2 text-[13px] text-muted">
-              <span className="text-signal-ink">↳ </span>
-              {t(step.example)}
-            </p>
+            <div className="text-[13px] font-semibold text-muted">0{active + 1}</div>
+            <div className="mt-0.5 text-[20px] font-bold tracking-tight">{t(step.name)}</div>
+            <p className="mt-2 text-[15px] leading-snug text-ink-2">{t(step.desc)}</p>
+            <p className="mt-auto pt-3 text-[13px] font-medium leading-snug text-tint">{t(step.example)}</p>
           </motion.div>
         </AnimatePresence>
       </div>

@@ -30,8 +30,8 @@ export default function Sitemap() {
   const cur = active < 0 ? ROOT : PAGES[active];
 
   const node = (on: boolean) =>
-    `rounded-xl border px-3 py-2 text-[13px] font-semibold transition-all duration-300 ease-snap ${
-      on ? "scale-105 border-signal bg-widget shadow-widget" : "border-line/10 bg-widget hover:border-line/30"
+    `rounded-xl border px-3 py-2 text-[13px] font-semibold transition-all duration-300 ease-ios ${
+      on ? "scale-105 border-tint bg-widget shadow-widget" : "border-line/10 bg-widget hover:border-line/30"
     }`;
 
   return (
@@ -44,16 +44,16 @@ export default function Sitemap() {
             </button>
           </div>
           {/* trunk + branches */}
-          <div className="mx-auto h-5 w-0.5 bg-signal/70" />
+          <div className="mx-auto h-5 w-0.5 bg-tint/70" />
           <div className="relative grid grid-cols-5 gap-3">
-            <div className="absolute left-[10%] right-[10%] top-0 h-0.5 bg-signal/70" />
+            <div className="absolute left-[10%] right-[10%] top-0 h-0.5 bg-tint/70" />
             {PAGES.map((p, i) => (
               <div key={i} className="flex flex-col items-center">
-                <div className="h-5 w-0.5 bg-signal/70" />
+                <div className="h-5 w-0.5 bg-tint/70" />
                 <button onClick={() => setActive(i)} aria-pressed={active === i} className={`${node(active === i)} relative`}>
                   {t(p.name)}
                   {p.badge && (
-                    <span className="absolute -right-2 -top-2 rounded-full bg-signal px-1.5 font-mono text-[10px] text-white">{p.badge}</span>
+                    <span className="absolute -right-2 -top-2 rounded-full bg-tint px-1.5 font-mono text-[10px] text-white">{p.badge}</span>
                   )}
                 </button>
               </div>

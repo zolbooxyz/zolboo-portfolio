@@ -1,22 +1,15 @@
 import type { Metadata } from "next";
-import { Onest, JetBrains_Mono } from "next/font/google";
+import { Inter } from "next/font/google";
 import "./globals.css";
 import { LanguageProvider } from "@/lib/LanguageContext";
 import { Analytics } from "@vercel/analytics/next";
 
-// Onest — display + body (full Cyrillic, sturdy at poster sizes)
-const sans = Onest({
+// Apple devices render the real system font (SF Pro) via the -apple-system
+// stack in tailwind.config.ts; Inter is the closest fallback everywhere else.
+const inter = Inter({
   subsets: ["latin", "cyrillic"],
   weight: ["400", "500", "600", "700", "800"],
-  variable: "--font-sans",
-  display: "swap",
-});
-
-// JetBrains Mono — labels, node ids, numbers
-const mono = JetBrains_Mono({
-  subsets: ["latin", "cyrillic"],
-  weight: ["400", "500", "600"],
-  variable: "--font-mono",
+  variable: "--font-inter",
   display: "swap",
 });
 
@@ -114,7 +107,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="mn" suppressHydrationWarning className={`${sans.variable} ${mono.variable}`}>
+    <html lang="mn" suppressHydrationWarning className={`${inter.variable}`}>
       <head>
         {/* apply saved theme before paint so light-mode visitors never see a dark flash */}
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />

@@ -1,54 +1,38 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { Route } from "lucide-react";
+import { CalendarDays } from "lucide-react";
 import Widget, { WidgetTitle } from "@/components/Widget";
 import { useLang } from "@/lib/LanguageContext";
 import { site } from "@/lib/site";
 
-// timeline drawn on the modelling canvas: nodes hang off one baseline,
-// horizontally scrollable on small screens
+// Calendar "Up Next" / agenda list: red month + year column, colour-barred events
+const BARS = ["bg-orange", "bg-purple", "bg-green", "bg-blue"];
+
 export default function Journey({ index, className = "" }: { index: number; className?: string }) {
   const { t } = useLang();
-  const items = site.journey.items;
+  const items = [...site.journey.items].reverse(); // newest first, like an agenda
 
   return (
-    <Widget id="journey" index={index} label={t(site.journey.title)} className={`flex flex-col p-6 ${className}`}>
-      <WidgetTitle icon={<Route size={16} className="text-signal" />}>{t(site.journey.title)}</WidgetTitle>
+    <Widget id="journey" index={index} label={t(site.journey.title)} className={`flex flex-col p-5 ${className}`}>
+      <WidgetTitle tint="text-red" icon={<CalendarDays size={17} strokeWidth={2.4} />} right="2026">
+        {t(site.journey.title)}
+      </WidgetTitle>
 
-      <div className="canvas mt-5 flex-1 overflow-x-auto rounded-tile bg-inset">
-        <div className="relative min-w-[560px] px-5 pb-6 pt-5">
-          <ol className="grid grid-cols-4 gap-3">
-            {items.map((it, i) => (
-              <motion.li
-                key={it.date}
-                initial={{ opacity: 0, y: 10 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.15 + i * 0.1, duration: 0.5 }}
-                className="flex flex-col"
-              >
-                <div className="rounded-xl border border-line/10 bg-widget p-3 shadow-widget">
-                  <div className="text-[13px] font-semibold leading-tight">{t(it.title)}</div>
-                  <div className="mt-1 text-[11px] leading-snug text-muted">{t(it.sub)}</div>
-                </div>
-                <div className="mx-auto h-5 w-px bg-line/20" />
-              </motion.li>
-            ))}
-          </ol>
-
-          {/* baseline with a dot + date under each node */}
-          <div className="relative grid grid-cols-4 gap-3">
-            <div className="absolute left-0 right-0 top-[5px] h-0.5 rounded bg-signal/70" />
-            {items.map((it) => (
-              <div key={it.date} className="relative flex flex-col items-center">
-                <span className="h-3 w-3 rounded-full border-2 border-signal bg-widget" />
-                <span className="mt-2 font-mono text-[11px] text-muted">{it.date}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
+      <ol className="mt-3 grid gap-x-6 sm:grid-cols-2">
+        {items.map((it, i) => (
+          <li key={it.date} className="flex gap-3 border-t border-line/30 py-3 first:border-t-0 sm:[&:nth-child(2)]:border-t-0">
+            <div className="w-[68px] shrink-0">
+              <div className="text-[12px] font-semibold uppercase text-red">{t(it.month)}</div>
+              <div className="text-[13px] text-muted tabular">{it.date.slice(0, 4)}</div>
+            </div>
+            <span className={`w-[3px] shrink-0 rounded-full ${BARS[i % BARS.length]}`} />
+            <div className="min-w-0">
+              <div className="truncate text-[15px] font-semibold">{t(it.title)}</div>
+              <div className="truncate text-[13px] text-ink-2">{t(it.sub)}</div>
+            </div>
+          </li>
+        ))}
+      </ol>
     </Widget>
   );
 }

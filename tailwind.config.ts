@@ -1,8 +1,8 @@
 import type { Config } from "tailwindcss";
 
-// WIDGET BENTO palette. Every colour is a CSS variable (see app/globals.css)
-// so dark (default) and light themes swap without touching JSX.
-// Never hardcode hex in JSX — add a token here instead.
+// APPLE SYSTEM palette (Human Interface Guidelines semantic + system colours).
+// Every colour is a CSS variable in app/globals.css so dark (default) and
+// light swap exactly like iOS. Never hardcode hex in JSX — add a token here.
 const v = (name: string) => `rgb(var(--${name}) / <alpha-value>)`;
 
 const config: Config = {
@@ -13,38 +13,48 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        bg: v("bg"), // page
-        widget: v("widget"), // widget surface
-        inset: v("inset"), // wells inside a widget (rows, chips, canvas)
-        ink: v("ink"), // primary text
-        "ink-2": v("ink-2"), // secondary text (the grey half of the headline)
-        muted: v("muted"), // captions
-        line: v("line"), // hairlines (use with /opacity)
-        signal: v("signal"), // the one accent: connectors, live dots, CTAs
-        "signal-ink": v("signal-ink"), // signal as text (AA on widget)
-        positive: v("positive"), // "available", "done", KPI up
+        bg: v("bg"), // systemBackground (grouped)
+        widget: v("widget"), // secondarySystemBackground — widget surface
+        inset: v("inset"), // tertiarySystemBackground — rows/tiles inside a widget
+        fill: v("fill"), // systemFill (use with /opacity) — segmented track, chips
+        thumb: v("thumb"), // segmented-control thumb
+        ink: v("ink"), // label
+        "ink-2": v("ink-2"), // secondaryLabel
+        muted: v("muted"), // systemGray — captions
+        line: v("line"), // separator (use with /opacity)
+        tint: v("blue"), // app tint: links, buttons, selection
+        // system colours — one per widget, like each Apple app owns a colour
+        red: v("red"),
+        orange: v("orange"),
+        yellow: v("yellow"),
+        green: v("green"),
+        teal: v("teal"),
+        blue: v("blue"),
+        indigo: v("indigo"),
+        purple: v("purple"),
+        pink: v("pink"),
+        gray: v("gray"),
       },
       fontFamily: {
-        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
-        mono: ["var(--font-mono)", "ui-monospace", "monospace"],
+        sans: ["-apple-system", "BlinkMacSystemFont", '"SF Pro Text"', "var(--font-inter)", "system-ui", "sans-serif"],
+        display: ["-apple-system", "BlinkMacSystemFont", '"SF Pro Display"', "var(--font-inter)", "system-ui", "sans-serif"],
+        mono: ['"SF Mono"', "ui-monospace", "Menlo", "monospace"],
       },
       borderRadius: {
-        widget: "28px",
-        tile: "16px",
-      },
-      transitionTimingFunction: {
-        reveal: "cubic-bezier(0.16, 1, 0.3, 1)",
-        snap: "cubic-bezier(0.34, 1.56, 0.64, 1)",
+        widget: "26px", // iOS widget corner at web scale
+        tile: "14px",
       },
       boxShadow: {
-        widget: "0 1px 0 rgb(var(--hi) / 0.06) inset, 0 12px 32px -20px rgb(0 0 0 / 0.45)",
+        widget: "var(--widget-shadow)",
+        thumb: "0 3px 8px rgb(0 0 0 / 0.12), 0 3px 1px rgb(0 0 0 / 0.04)",
+      },
+      transitionTimingFunction: {
+        ios: "cubic-bezier(0.32, 0.72, 0, 1)", // the iOS sheet / spring-ish curve
       },
       keyframes: {
-        dash: { to: { strokeDashoffset: "-16" } },
-        blink: { "0%,100%": { opacity: "1" }, "50%": { opacity: "0.3" } },
+        blink: { "0%,100%": { opacity: "1" }, "50%": { opacity: "0.35" } },
       },
       animation: {
-        dash: "dash 0.9s linear infinite",
         blink: "blink 1.8s ease-in-out infinite",
       },
     },

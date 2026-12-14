@@ -21,6 +21,8 @@ export const site = {
   ],
 
   intro: {
+    eyebrow: { mn: "IT · Бизнес шинжилгээ · Загварчлал", en: "IT · Business analysis · Modelling" },
+    photo: { mn: "Онцлох зураг", en: "Featured photo" },
     ctaWork: { mn: "Ажлуудыг үзэх", en: "See my work" },
     ctaContact: { mn: "Холбоо барих", en: "Get in touch" },
     // headline is split so the name + key words render bright, the rest grey
@@ -141,16 +143,22 @@ export const site = {
     ],
     r2: 0.443,
     r2Label: { mn: "Регрессийн R²", en: "Regression R²" },
+    // Activity-style rings — every value is a true 0–1 proportion
+    rings: [
+      { key: "kmo", value: 0.917, shown: ".917", label: { mn: "KMO", en: "KMO" } },
+      { key: "r2", value: 0.443, shown: ".443", label: { mn: "R²", en: "R²" } },
+      { key: "progress", value: 7 / 9, shown: "7/9", label: { mn: "Явц", en: "Progress" } },
+    ],
   },
 
   journey: {
     title: { mn: "Замнал", en: "Journey" },
     // TODO: add education (school, start year) once Zolboo sends it
     items: [
-      { date: "2026-05", title: { mn: "UAE Motivation", en: "UAE Motivation" }, sub: { mn: "Зөвлөх компанийн вэб", en: "Advisory firm website" } },
-      { date: "2026-06", title: { mn: "zolboo.xyz v1", en: "zolboo.xyz v1" }, sub: { mn: "3D WebGL портфолио", en: "3D WebGL portfolio" } },
-      { date: "2026-09", title: { mn: "Эмнэлгийн систем", en: "Clinic system" }, sub: { mn: "Захиалга, төлбөр, тайлан", en: "Bookings, payments, reports" } },
-      { date: "2026-12", title: { mn: "SPSS судалгаа", en: "SPSS survey" }, sub: { mn: "Фактор, регресс", en: "Factor & regression" } },
+      { date: "2026-05", month: { mn: "5-р сар", en: "May" }, title: { mn: "UAE Motivation", en: "UAE Motivation" }, sub: { mn: "Зөвлөх компанийн вэб", en: "Advisory firm website" } },
+      { date: "2026-06", month: { mn: "6-р сар", en: "Jun" }, title: { mn: "zolboo.xyz v1", en: "zolboo.xyz v1" }, sub: { mn: "3D WebGL портфолио", en: "3D WebGL portfolio" } },
+      { date: "2026-09", month: { mn: "9-р сар", en: "Sep" }, title: { mn: "Эмнэлгийн систем", en: "Clinic system" }, sub: { mn: "Захиалга, төлбөр, тайлан", en: "Bookings, payments, reports" } },
+      { date: "2026-12", month: { mn: "12-р сар", en: "Dec" }, title: { mn: "SPSS судалгаа", en: "SPSS survey" }, sub: { mn: "Фактор, регресс", en: "Factor & regression" } },
     ],
   },
 

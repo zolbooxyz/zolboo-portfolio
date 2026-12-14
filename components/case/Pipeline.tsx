@@ -37,19 +37,19 @@ export default function Pipeline() {
                 <button
                   onClick={() => setActive(i)}
                   aria-pressed={on}
-                  className={`relative rounded-xl border px-3 py-2 text-left transition-all duration-300 ease-snap ${
-                    on ? "scale-105 border-signal bg-widget shadow-widget" : st.done ? "border-line/10 bg-widget/80 hover:border-line/30" : "border-dashed border-line/25 bg-transparent hover:border-line/40"
+                  className={`relative rounded-xl border px-3 py-2 text-left transition-all duration-300 ease-ios ${
+                    on ? "scale-105 border-tint bg-widget shadow-widget" : st.done ? "border-line/10 bg-widget/80 hover:border-line/30" : "border-dashed border-line/25 bg-transparent hover:border-line/40"
                   }`}
                 >
                   <div className="flex items-center gap-1.5 font-mono text-[10px] text-muted">
-                    {st.done ? <Check size={11} className="text-positive" /> : <span className="h-1.5 w-1.5 rounded-full bg-muted" />}
+                    {st.done ? <Check size={11} className="text-green" /> : <span className="h-1.5 w-1.5 rounded-full bg-muted" />}
                     {String(i + 1).padStart(2, "0")}
                   </div>
                   <div className={`whitespace-nowrap text-[13px] font-semibold ${st.done ? "" : "text-ink-2"}`}>{t(st.name)}</div>
-                  {st.metric && <div className="font-mono text-[11px] text-signal-ink">{st.metric}</div>}
+                  {st.metric && <div className="font-mono text-[11px] text-tint">{st.metric}</div>}
                 </button>
                 {i < STEPS.length - 1 && (
-                  <span className={`mx-1 h-0.5 w-5 ${STEPS[i + 1].done ? "bg-signal/70" : "border-t-2 border-dashed border-line/25"}`} />
+                  <span className={`mx-1 h-0.5 w-5 ${STEPS[i + 1].done ? "bg-tint/70" : "border-t-2 border-dashed border-line/25"}`} />
                 )}
               </li>
             );

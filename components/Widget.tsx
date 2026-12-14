@@ -3,8 +3,7 @@
 import { motion } from "framer-motion";
 import type { ReactNode } from "react";
 
-// The one surface every bento tile is built on: rounded widget, hairline
-// edge, soft lift. `span` sets the grid footprint; `index` staggers the entrance.
+// iOS-style widget surface: continuous-corner card, no border, spring entrance.
 export default function Widget({
   children,
   className = "",
@@ -16,33 +15,43 @@ export default function Widget({
   className?: string;
   index?: number;
   id?: string;
-  /** accessible name for the region */
   label?: string;
 }) {
   return (
     <motion.section
       id={id}
       aria-label={label}
-      initial={{ opacity: 0, y: 24, scale: 0.98 }}
+      initial={{ opacity: 0, y: 20, scale: 0.97 }}
       whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: true, margin: "-40px" }}
-      transition={{ duration: 0.7, delay: Math.min(index, 6) * 0.06, ease: [0.16, 1, 0.3, 1] }}
-      className={`relative overflow-hidden rounded-widget border border-line/[0.07] bg-widget shadow-widget ${className}`}
+      transition={{ type: "spring", stiffness: 260, damping: 28, delay: Math.min(index, 8) * 0.04 }}
+      className={`relative overflow-hidden rounded-widget bg-widget shadow-widget ${className}`}
     >
       {children}
     </motion.section>
   );
 }
 
-// small title row used at the top of most widgets
-export function WidgetTitle({ icon, children, right }: { icon?: ReactNode; children: ReactNode; right?: ReactNode }) {
+// Health/Reminders-style header: tinted glyph + tinted title, grey caption right.
+// `tint` is a Tailwind text colour class, e.g. "text-red".
+export function WidgetTitle({
+  icon,
+  children,
+  right,
+  tint = "text-tint",
+}: {
+  icon?: ReactNode;
+  children: ReactNode;
+  right?: ReactNode;
+  tint?: string;
+}) {
   return (
     <div className="flex items-center justify-between gap-3">
-      <div className="flex items-center gap-2 text-[13px] font-semibold text-ink-2">
+      <div className={`flex items-center gap-1.5 text-[15px] font-semibold ${tint}`}>
         {icon}
         {children}
       </div>
-      {right}
+      {right && <div className="text-[13px] text-muted">{right}</div>}
     </div>
   );
 }
