@@ -13,6 +13,7 @@ import Pipeline from "@/components/case/Pipeline";
 import Flow from "@/components/case/Flow";
 import Sitemap from "@/components/case/Sitemap";
 import SurveyStory from "@/components/case/SurveyStory";
+import ClinicSim from "@/components/case/ClinicSim";
 import { useLang } from "@/lib/LanguageContext";
 import { work, type CaseStudy, type DiagramKind } from "@/lib/work";
 
@@ -94,6 +95,7 @@ export default function CaseStudyView({ study }: { study: CaseStudy }) {
 
         {/* scrollytelling data story (survey only) */}
         {study.slug === "survey" && <SurveyStory />}
+        {study.slug === "clinic" && <ClinicSim />}
 
         {/* interactive model */}
         <Widget index={4} className="mt-4 p-5">
