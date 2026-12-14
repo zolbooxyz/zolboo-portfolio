@@ -114,7 +114,22 @@
   }
 }
 
+/* canvas: the token walks the main sequence flow (offset-path set inline) */
+.token {
+  offset-rotate: 0deg;
+  animation: token-walk 32s linear infinite;
+}
+@keyframes token-walk {
+  from { offset-distance: 0%; }
+  to { offset-distance: 100%; }
+}
+/* on the canvas the hero is sized in world px, not viewport units */
+@media (min-width: 1024px) {
+  .world .text-hero { font-size: 3.5rem; }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .token { animation: none; offset-distance: 0%; }
   html {
     scroll-behavior: auto;
   }

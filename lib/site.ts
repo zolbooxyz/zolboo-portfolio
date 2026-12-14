@@ -54,8 +54,8 @@ export const site = {
         en: "My favourite work: listen to the requirements, analyse the data, map the process — then ship it as a system that actually runs.",
       },
       {
-        mn: "Энэ хуудасны widget бүр нэг төсөл эсвэл чадварыг харуулна. Дарж үзээрэй.",
-        en: "Every widget on this page is a project or a skill. Go ahead, click around.",
+        mn: "Энэ хуудас бол миний ажлын процессын загвар. Урсгалыг дагаад үзээрэй.",
+        en: "This page is a process model of how I work. Follow the flow.",
       },
     ] as Bi[],
   },
