@@ -10,7 +10,7 @@ import { site } from "@/lib/site";
 export default function Intro({ index, className = "" }: { index: number; className?: string }) {
   const { t, lang } = useLang();
   return (
-    <Widget id="top" index={index} label="Intro" className={`flex flex-col p-7 md:p-10 ${className}`}>
+    <Widget id="top" index={index} label="Intro" className={`flex flex-col justify-center p-7 md:p-10 ${className}`}>
       <div className="text-subhead font-semibold text-tint">{t(site.intro.eyebrow)}</div>
       <h1 className="mt-3 text-hero font-bold">
         {site.intro.headline[lang].map((part, i) => (
@@ -24,7 +24,7 @@ export default function Intro({ index, className = "" }: { index: number; classN
           <p key={i}>{t(p)}</p>
         ))}
       </div>
-      <div className="mt-auto flex flex-wrap items-center gap-5 pt-9">
+      <div className="mt-9 flex flex-wrap items-center gap-5">
         <Button href="#work">{t(site.intro.ctaWork)}</Button>
         <Button href="#contact" variant="plain">
           {t(site.intro.ctaContact)}

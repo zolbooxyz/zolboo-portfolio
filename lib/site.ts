@@ -25,37 +25,23 @@ export const site = {
     photo: { mn: "Онцлох зураг", en: "Featured photo" },
     ctaWork: { mn: "Ажлуудыг үзэх", en: "See my work" },
     ctaContact: { mn: "Холбоо барих", en: "Get in touch" },
-    // headline is split so the name + key words render bright, the rest grey
+    // headline is split so the name renders bright, the rest grey
     headline: {
       mn: [
+        { t: "Сайн уу, би ", hi: false },
         { t: "Золбоо", hi: true },
-        { t: " — асуудлыг ", hi: false },
-        { t: "загварчилж", hi: true },
-        { t: ", ", hi: false },
-        { t: "систем", hi: true },
-        { t: " болгодог.", hi: false },
+        { t: ".", hi: false },
       ],
       en: [
+        { t: "Hi, I'm ", hi: false },
         { t: "Zolboo", hi: true },
-        { t: " turns messy problems into ", hi: false },
-        { t: "models", hi: true },
-        { t: " and ", hi: false },
-        { t: "systems", hi: true },
         { t: ".", hi: false },
       ],
     },
     body: [
       {
-        mn: "Сайн уу! Би IT, бизнесийн шинжилгээ, загварчлалын чиглэлээр суралцаж байна.",
-        en: "Hi! I study IT, business analysis and modelling.",
-      },
-      {
-        mn: "Шаардлагыг сонсож, өгөгдлийг шинжилж, процессыг зурж, эцэст нь ажилладаг систем болгон хүргэх нь миний хамгийн дуртай ажил.",
-        en: "My favourite work: listen to the requirements, analyse the data, map the process — then ship it as a system that actually runs.",
-      },
-      {
-        mn: "Энэ хуудас бол миний ажлын процессын загвар. Урсгалыг дагаад үзээрэй.",
-        en: "This page is a process model of how I work. Follow the flow.",
+        mn: "IT, бизнесийн шинжилгээ, загварчлалын чиглэлээр суралцдаг. Өгөгдөл шинжлэх, процесс зурах, вэб систем хийх дуртай.",
+        en: "I study IT, business analysis and modelling. I like analysing data, mapping processes and building web systems.",
       },
     ] as Bi[],
   },
