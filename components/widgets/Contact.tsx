@@ -23,7 +23,7 @@ export default function Contact({ index, className = "" }: { index: number; clas
   };
 
   const action =
-    "flex flex-col items-center gap-1 rounded-xl bg-inset py-2.5 text-caption-2 font-medium text-tint transition-transform active:scale-95";
+    "flex flex-col items-center gap-1 rounded-xl bg-inset py-2.5 text-caption-2 font-medium text-tint press";
 
   return (
     <Widget id="contact" index={index} label={t(site.contact.title)} className={`flex flex-col items-center p-5 text-center ${className}`}>
@@ -51,7 +51,7 @@ export default function Contact({ index, className = "" }: { index: number; clas
 
       <button
         onClick={copy}
-        className="mt-2 flex w-full items-center justify-between rounded-xl bg-inset px-3.5 py-2.5 text-left transition-transform active:scale-[0.98]"
+        className="mt-2 flex w-full items-center justify-between rounded-xl bg-inset px-3.5 py-2.5 text-left press-row"
       >
         <span className="min-w-0">
           <span className="block text-footnote">email</span>

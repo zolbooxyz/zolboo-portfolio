@@ -1,10 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { Check, ChevronLeft, ChevronRight, Circle, Flame, Gauge, Sigma, Target, type LucideIcon } from "lucide-react";
+import { Check, ChevronLeft, Circle, Flame, Gauge, Sigma, Target, type LucideIcon } from "lucide-react";
 import Nav from "@/components/Nav";
 import Widget, { WidgetTitle } from "@/components/Widget";
 import Logo from "@/components/Logo";
+import Chip from "@/components/ui/Chip";
+import GroupedList, { ListRow } from "@/components/ui/GroupedList";
+import SectionHeading from "@/components/ui/SectionHeading";
+import StatCard from "@/components/ui/StatCard";
 import Pipeline from "@/components/case/Pipeline";
 import Flow from "@/components/case/Flow";
 import Sitemap from "@/components/case/Sitemap";
@@ -64,44 +68,26 @@ export default function CaseStudyView({ study }: { study: CaseStudy }) {
           </div>
 
           {/* Settings-style grouped list */}
-          <div>
-            <div className="label mb-1.5 pl-4">{t(UI.about)}</div>
-            <div className="overflow-hidden rounded-tile bg-widget shadow-widget">
-              {rows.map(([k, v], i) => (
-                <div key={k.en} className="flex items-baseline justify-between gap-4 pl-4">
-                  <div className={`flex w-full items-baseline justify-between gap-4 py-3 pr-4 ${i ? "border-t border-line/30" : ""}`}>
-                    <span className="text-subhead">{t(k)}</span>
-                    <span className="text-right text-subhead text-ink-2">{v}</span>
-                  </div>
-                </div>
-              ))}
-              <div className="pl-4">
-                <div className="border-t border-line/30 py-3 pr-4">
-                  <div className="text-subhead">{t(UI.tools)}</div>
-                  <div className="mt-2 flex flex-wrap gap-1.5">
-                    {study.tools.map((tool) => (
-                      <span key={tool} className="rounded-full bg-fill/20 px-2.5 py-0.5 text-footnote text-ink-2">{tool}</span>
-                    ))}
-                  </div>
-                </div>
+          <GroupedList header={t(UI.about)}>
+            {rows.map(([k, v]) => (
+              <ListRow key={k.en} label={t(k)} value={v} />
+            ))}
+            <ListRow label={t(UI.tools)}>
+              <div className="mt-2 flex flex-wrap gap-1.5">
+                {study.tools.map((tool) => (
+                  <Chip key={tool}>{tool}</Chip>
+                ))}
               </div>
-            </div>
-          </div>
+            </ListRow>
+          </GroupedList>
         </header>
 
         {/* Health summary cards */}
-        <h2 className="mb-3 mt-12 text-title-2 font-bold tracking-tight">{t(UI.summary)}</h2>
+        <SectionHeading className="mb-3 mt-12">{t(UI.summary)}</SectionHeading>
         <div className={`grid grid-cols-2 gap-3 ${study.stats.length === 4 ? "md:grid-cols-4" : "md:grid-cols-3"}`}>
           {study.stats.map((s, i) => {
-            const { icon: Icon, text } = KPI[i % KPI.length];
-            return (
-              <Widget key={s.label.en} index={i} className="p-4">
-                <div className={`flex items-center gap-1.5 text-subhead font-semibold ${text}`}>
-                  <Icon size={16} strokeWidth={2.6} /> <span className="block truncate first-letter:uppercase">{t(s.label)}</span>
-                </div>
-                <div className="mt-5 text-large-title font-bold leading-none tracking-tight tabular">{s.value}</div>
-              </Widget>
-            );
+            const { icon, text } = KPI[i % KPI.length];
+            return <StatCard key={s.label.en} index={i} icon={icon} tint={text} label={t(s.label)} value={s.value} />;
           })}
         </div>
 
@@ -120,7 +106,7 @@ export default function CaseStudyView({ study }: { study: CaseStudy }) {
         <div className="mt-4 grid gap-4 md:grid-cols-2">
           {study.sections.map((sec, i) => (
             <Widget key={sec.id} index={5 + i} className={`p-6 md:p-7 ${study.sections.length === 3 && i === 2 ? "md:col-span-2" : ""}`}>
-              <h2 className="text-title-2 font-bold tracking-tight">{t(sec.heading)}</h2>
+              <SectionHeading>{t(sec.heading)}</SectionHeading>
               <div className="mt-3 space-y-3 text-body leading-[1.5] text-ink-2">
                 {sec.body.map((p, k) => <p key={k}>{t(p)}</p>)}
               </div>
@@ -128,7 +114,7 @@ export default function CaseStudyView({ study }: { study: CaseStudy }) {
           ))}
 
           <Widget index={8} className="p-6 md:p-7">
-            <h2 className="text-title-2 font-bold tracking-tight">{t(UI.outcome)}</h2>
+            <SectionHeading>{t(UI.outcome)}</SectionHeading>
             <ul className="mt-4 space-y-3">
               {study.outcome.map((o) => (
                 <li key={o.en} className="flex gap-3 text-callout leading-snug">
@@ -141,7 +127,7 @@ export default function CaseStudyView({ study }: { study: CaseStudy }) {
             </ul>
           </Widget>
           <Widget index={9} className="p-6 md:p-7">
-            <h2 className="text-title-2 font-bold tracking-tight">{t(UI.next)}</h2>
+            <SectionHeading>{t(UI.next)}</SectionHeading>
             <ul className="mt-4 space-y-3">
               {study.next.map((o) => (
                 <li key={o.en} className="flex gap-3 text-callout leading-snug text-ink-2">
@@ -154,16 +140,12 @@ export default function CaseStudyView({ study }: { study: CaseStudy }) {
         </div>
 
         {/* next project — grouped row with chevron */}
-        <Link
-          href={`/work/${nextStudy.slug}`}
-          className="group mt-4 flex items-center justify-between rounded-tile bg-widget px-5 py-4 shadow-widget transition-transform active:scale-[0.99]"
-        >
-          <div>
+        <GroupedList className="mt-4">
+          <ListRow href={`/work/${nextStudy.slug}`}>
             <div className="label">{t(UI.nextCase)}</div>
             <div className="text-body font-semibold">{t(nextStudy.title)}</div>
-          </div>
-          <ChevronRight size={20} className="text-muted/70 transition-transform group-hover:translate-x-0.5" />
-        </Link>
+          </ListRow>
+        </GroupedList>
       </main>
       <footer className="flex items-center justify-center gap-2 pb-10 text-footnote text-muted">
         <Logo className="text-ink" /> · © {new Date().getFullYear()}

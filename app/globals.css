@@ -27,6 +27,8 @@
     --gray: 142 142 147;
     --widget-shadow: none;
     --thumb: 99 99 102; /* segmented-control thumb #636366 */
+    --overlay: 58 58 60; /* elevated surface: popover, sheet, toast (#3A3A3C) */
+    --overlay-shadow: 0 8px 32px rgb(0 0 0 / 0.5);
     color-scheme: dark;
   }
   :root.light {
@@ -49,6 +51,8 @@
     --pink: 255 45 85;
     --gray: 142 142 147;
     --thumb: 255 255 255;
+    --overlay: 255 255 255;
+    --overlay-shadow: 0 8px 32px rgb(0 0 0 / 0.12), 0 1px 3px rgb(0 0 0 / 0.06);
     --widget-shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 4px 16px rgb(0 0 0 / 0.04);
     color-scheme: light;
   }
@@ -91,6 +95,19 @@
   /* frosted "material" — nav, overlays */
   .material {
     @apply bg-widget/70 backdrop-blur-2xl backdrop-saturate-[1.8];
+  }
+  /* INTERACTION STATES — one vocabulary for every control.
+     press: buttons/tiles shrink on tap; press-row: big rows barely move.
+     disabled: dims and blocks input (use with aria-disabled). */
+  .press {
+    @apply transition-transform duration-150 ease-ios active:scale-95;
+  }
+  .press-row {
+    @apply transition-transform duration-150 ease-ios active:scale-[0.99];
+  }
+  .disabled,
+  [aria-disabled="true"] {
+    @apply pointer-events-none opacity-40;
   }
   .tabular {
     font-variant-numeric: tabular-nums;

@@ -38,7 +38,7 @@ export default function Nav() {
     } catch {}
   };
 
-  const round = "material grid h-10 w-10 place-items-center rounded-full text-ink transition-transform active:scale-90";
+  const round = "material grid h-10 w-10 place-items-center rounded-full text-ink press";
 
   return (
     <header className="sticky top-0 z-50 flex items-center justify-between gap-3 px-4 py-4 md:px-6">

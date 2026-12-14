@@ -1,7 +1,7 @@
 "use client";
 
-import { ChevronRight } from "lucide-react";
 import Widget from "@/components/Widget";
+import Button from "@/components/ui/Button";
 import { useLang } from "@/lib/LanguageContext";
 import { site } from "@/lib/site";
 
@@ -25,16 +25,10 @@ export default function Intro({ index, className = "" }: { index: number; classN
         ))}
       </div>
       <div className="mt-auto flex flex-wrap items-center gap-5 pt-9">
-        <a
-          href="#work"
-          className="rounded-full bg-tint px-6 py-3 text-body font-medium text-white transition-[filter,transform] hover:brightness-110 active:scale-95"
-        >
-          {t(site.intro.ctaWork)}
-        </a>
-        <a href="#contact" className="group flex items-center text-body font-medium text-tint">
+        <Button href="#work">{t(site.intro.ctaWork)}</Button>
+        <Button href="#contact" variant="plain">
           {t(site.intro.ctaContact)}
-          <ChevronRight size={19} className="transition-transform group-hover:translate-x-0.5" />
-        </a>
+        </Button>
       </div>
     </Widget>
   );

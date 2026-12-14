@@ -18,6 +18,7 @@ const config: Config = {
         inset: v("inset"), // tertiarySystemBackground — rows/tiles inside a widget
         fill: v("fill"), // systemFill (use with /opacity) — segmented track, chips
         thumb: v("thumb"), // segmented-control thumb
+        overlay: v("overlay"), // elevated surface (popover/sheet/toast)
         ink: v("ink"), // label
         "ink-2": v("ink-2"), // secondaryLabel
         muted: v("muted"), // systemGray — captions
@@ -57,12 +58,14 @@ const config: Config = {
         // page hero headline (home intro, case-study title) — fluid
         hero: ["clamp(2.4rem, 4.6vw, 3.9rem)", { lineHeight: "1.05", letterSpacing: "-0.022em" }],
       },
+      // ELEVATION: bg (0) → widget (1) → inset (inside widget) → overlay (2, floats)
       borderRadius: {
         widget: "26px", // iOS widget corner at web scale
         tile: "14px",
       },
       boxShadow: {
         widget: "var(--widget-shadow)",
+        overlay: "var(--overlay-shadow)",
         thumb: "0 3px 8px rgb(0 0 0 / 0.12), 0 3px 1px rgb(0 0 0 / 0.04)",
       },
       transitionTimingFunction: {
