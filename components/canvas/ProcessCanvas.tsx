@@ -8,7 +8,6 @@ import Logo from "@/components/Logo";
 import Intro from "@/components/widgets/Intro";
 import Portrait from "@/components/widgets/Portrait";
 import Now from "@/components/widgets/Now";
-import Insight from "@/components/widgets/Insight";
 import Journey from "@/components/widgets/Journey";
 import Contact from "@/components/widgets/Contact";
 import Stack from "@/components/widgets/Stack";
@@ -189,16 +188,13 @@ export default function ProcessCanvas() {
           {/* 03 · Work */}
           <section id="work" className="grid scroll-mt-24 gap-4 md:grid-cols-2 lg:block">
             <LaneHeading index={2} />
-            {(["survey", "clinic", "uae"] as const).map((id, i) => (
-              <Node key={id} id={id} className={id === "uae" ? "md:col-span-2" : ""}>
+            {(["clinic", "uae"] as const).map((id, i) => (
+              <Node key={id} id={id}>
                 <ProjectNode slug={id} index={i} />
               </Node>
             ))}
-            <Node id="insight">
-              <Insight index={3} className="h-full" />
-            </Node>
-            <Node id="journey">
-              <Journey index={4} className="h-full" />
+            <Node id="journey" className="md:col-span-2">
+              <Journey index={3} className="h-full" />
             </Node>
           </section>
 

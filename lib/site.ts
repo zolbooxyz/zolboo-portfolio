@@ -54,7 +54,6 @@ export const site = {
     },
     title: { mn: "Одоо", en: "Now" },
     items: [
-      { mn: "Судалгааны дүгнэлт бичиж байна", en: "Writing up survey findings", sub: { mn: "SPSS · багийн бие даалт", en: "SPSS · team project" } },
       { mn: "Портфолио v2 бүтээж байна", en: "Building portfolio v2", sub: { mn: "Энэ хуудас", en: "This page" } },
     ],
     open: { mn: "Шинэ төсөлд нээлттэй", en: "Open to new projects" },
@@ -74,7 +73,6 @@ export const site = {
         id: "ana",
         name: { mn: "Шинжилгээ", en: "Analysis" },
         desc: { mn: "Өгөгдөл цуглуулж, статистикаар баталгаажуулна.", en: "Collect data, test it with statistics." },
-        example: { mn: "Судалгаа — 100 хариулагч, SPSS", en: "Survey — 100 respondents, SPSS" },
       },
       {
         id: "mod",
@@ -144,7 +142,6 @@ export const site = {
       { date: "2026-05", month: { mn: "5-р сар", en: "May" }, title: { mn: "UAE Motivation", en: "UAE Motivation" }, sub: { mn: "Зөвлөх компанийн вэб", en: "Advisory firm website" } },
       { date: "2026-06", month: { mn: "6-р сар", en: "Jun" }, title: { mn: "zolboo.xyz v1", en: "zolboo.xyz v1" }, sub: { mn: "3D WebGL портфолио", en: "3D WebGL portfolio" } },
       { date: "2026-09", month: { mn: "9-р сар", en: "Sep" }, title: { mn: "Эмнэлгийн систем", en: "Clinic system" }, sub: { mn: "Захиалга, төлбөр, тайлан", en: "Bookings, payments, reports" } },
-      { date: "2026-12", month: { mn: "12-р сар", en: "Dec" }, title: { mn: "SPSS судалгаа", en: "SPSS survey" }, sub: { mn: "Фактор, регресс", en: "Factor & regression" } },
     ],
   },
 

@@ -30,11 +30,11 @@ export const NODES = {
   stack: { x: 2080, y: 820, w: 400, h: 340 },
   gateway: { x: 260, y: 1620, w: 80, h: 80 },
   survey: { x: 460, y: 1300, w: 560, h: 220 },
-  clinic: { x: 460, y: 1550, w: 560, h: 220 },
-  uae: { x: 460, y: 1800, w: 560, h: 220 },
+  clinic: { x: 460, y: 1420, w: 560, h: 220 },
+  uae: { x: 460, y: 1680, w: 560, h: 220 },
   merge: { x: 1100, y: 1620, w: 80, h: 80 },
   insight: { x: 1300, y: 1300, w: 420, h: 460 },
-  journey: { x: 1800, y: 1300, w: 600, h: 380 },
+  journey: { x: 1600, y: 1470, w: 600, h: 380 },
   contact: { x: 930, y: 2140, w: 420, h: 400 },
   end: { x: 1452, y: 2312, w: 56, h: 56 },
 } satisfies Record<string, Rect>;
@@ -75,7 +75,7 @@ export const bounds = (ids: NodeId[]): Rect => {
 // where in-page anchors (#top, #work…) send the camera
 export const ANCHORS: Record<string, Rect> = {
   top: bounds(["intro", "intake", "portrait", "now"]),
-  work: bounds(["gateway", "survey", "uae", "merge", "insight"]),
+  work: bounds(["gateway", "clinic", "uae", "merge"]),
   journey: NODES.journey,
   contact: bounds(["merge", "contact", "end"]),
 };
@@ -89,12 +89,10 @@ export const FLOWS: string[] = [
   "M1080 990 H1160",
   "M1540 990 H1620",
   "M1810 1160 V1220 H300 V1620",
-  "M340 1660 H400 V1410 H460",
-  "M340 1660 H460",
-  "M340 1660 H400 V1910 H460",
-  "M1020 1410 H1060 V1660 H1100",
-  "M1020 1660 H1100",
-  "M1020 1910 H1060 V1660 H1100",
+  "M340 1660 H400 V1530 H460",
+  "M340 1660 H400 V1790 H460",
+  "M1020 1530 H1060 V1660 H1100",
+  "M1020 1790 H1060 V1660 H1100",
   "M1140 1700 V2140",
   "M1350 2340 H1452",
 ];
@@ -102,7 +100,6 @@ export const ASSOCIATIONS: string[] = [
   "M1480 210 H1540",
   "M1480 530 H1540",
   "M2000 990 H2080",
-  "M1020 1330 H1300",
 ];
 
 // the token's loop: through the middle of each task on the main path
@@ -185,9 +182,9 @@ export const INTAKE = {
   },
 } as const;
 
-const PROJECT: Record<Want, NodeId> = { data: "survey", systems: "clinic", web: "uae" };
+const PROJECT: Record<Want, NodeId> = { data: "ana", systems: "clinic", web: "uae" };
 const STEP: Record<Want, NodeId> = { data: "ana", systems: "mod", web: "req" };
-const EVIDENCE: Record<Want, NodeId> = { data: "insight", systems: "sys", web: "journey" };
+const EVIDENCE: Record<Want, NodeId> = { data: "stack", systems: "sys", web: "journey" };
 
 export function routeFor(a: Required<Answers>): NodeId[] {
   const project = PROJECT[a.want];

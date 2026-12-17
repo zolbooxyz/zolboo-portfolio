@@ -114,10 +114,12 @@ export function StepNode({ i, index }: { i: number; index: number }) {
       </div>
       <h3 className="mt-5 text-title-2 font-bold tracking-tight">{t(s.name)}</h3>
       <p className="mt-1.5 text-callout leading-snug text-ink-2">{t(s.desc)}</p>
-      <div className="mt-auto rounded-tile bg-inset px-3.5 py-3 max-lg:mt-5">
-        <div className="text-caption-1 font-medium text-muted">{lang === "mn" ? "Бодит жишээ" : "For real"}</div>
-        <div className="mt-0.5 text-subhead leading-snug">{t(s.example)}</div>
-      </div>
+      {"example" in s && (
+        <div className="mt-auto rounded-tile bg-inset px-3.5 py-3 max-lg:mt-5">
+          <div className="text-caption-1 font-medium text-muted">{lang === "mn" ? "Бодит жишээ" : "For real"}</div>
+          <div className="mt-0.5 text-subhead leading-snug">{t(s.example)}</div>
+        </div>
+      )}
     </Widget>
   );
 }
