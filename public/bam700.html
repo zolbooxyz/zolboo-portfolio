@@ -132,7 +132,7 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .plan:before{content:"";position:absolute;left:15px;top:8px;bottom:8px;width:6px;border-radius:3px;background:var(--c);transform:scaleY(0);transform-origin:top;transition:transform 1.4s .3s}
 .on .plan:before{transform:scaleY(1)}
 .plan .p{position:relative;background:var(--card);border-radius:16px;padding:10px 14px}
-.plan .p:before{content:attr(data-n);position:absolute;left:-46px;top:8px;width:36px;height:36px;border-radius:50%;border:5px solid var(--c);background:var(--card);display:grid;place-items:center;font-weight:700;font-size:14px}
+.plan .p:before{content:attr(data-s);position:absolute;left:-46px;top:8px;width:36px;height:36px;border-radius:50%;border:5px solid var(--c);background:var(--card);display:grid;place-items:center;font-weight:700;font-size:14px}
 .plan .meta{font-size:14px;color:var(--mute)}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.a{opacity:1}}
 </style>
@@ -449,8 +449,8 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 
 <!-- 19 2050 -->
 <section class="sc" data-sec="3"><div class="in">
-  <div class="k a">Бүлэг 3 · Алсын хараа 2050, ТХЗ</div>
-  <h2 class="a">Стратегиуд Алсын хараа 2050 болон Тогтвортой хөгжлийн зорилттой уялдаж байна <span class="an">(Бодлогын баримт бичигтэй уялдуулах)</span></h2>
+  <div class="k a">Бүлэг 3 · Хөгжлийн бодлоготой уялдаа</div>
+  <h2 class="a">Стратегиуд эрүүл мэнд, эх хүүхэд, жижиг бизнесийг дэмжих хөгжлийн зорилтуудтай уялдаж байна <span class="an">(Алсын хараа 2050, Тогтвортой хөгжлийн зорилгын зорилтуудтай харьцуулсан)</span></h2>
   <div id="links"></div>
   <p class="a mute" style="margin-top:14px">Компанийн үйл ажиллагаа эхийн эндэгдлийг шууд бууруулахгүй. Харин бичил тэжээлийн зөв мэдээлэл, чанартай бүтээгдэхүүнийг хүртээмжтэй болгосноор эдгээр зорилтод хувь нэмэр оруулна.</p>
   <div class="src a">Эх сурвалж: Монгол Улсын Их Хурал (2020), United Nations (2015)</div>
@@ -526,18 +526,18 @@ $('#dots').innerHTML=Array.from({length:100},(_,i)=>`<i style="--d:${i};--dc:${i
 const chip=(el,a,cl)=>{$(el).innerHTML=a.map((t,i)=>`<span class="chip ${cl}" style="--i:${i};--x:${cl?'-60':'60'}px;--y:${(i%3-1)*30}px">${t}</span>`).join('')};
 chip('#f1',['Аюулгүй байдал .908','Орц, найрлага .894','Чанарын баталгаажуулалт .884','Шинжлэх ухааны нотолгоо .869','Эмчийн зөвлөгөө .759','Үйлдвэрлэсэн улс .638','Бусдын сэтгэгдэл .621'],'');
 chip('#f2',['Сав баглаа боодол .865','Худалдан авах боломж .804','Хэрэглэхэд хялбар .761','Амт, үнэр .721','Брэндийн нэр хүнд .689','Үнэ .589'],'b2');
-const ln=[['Алсын хараа 2050, зорилт 2.2','Эрүүл дадлыг төлөвшүүлж, эрүүл мэндийн чанар, хүртээмжийг сайжруулах',['SO1','SO2','WO1','WO3']],
-['Алсын хараа 2050, зорилт 2.2, I үе шат','Эх, хүүхдийн эндэгдэлд нөлөөлөх хүчин зүйлийг багасгах',['SO3','ST1']],
-['Алсын хараа 2050, зорилт 4.5','Өрсөлдөх чадвартай жижиг, дунд бизнесийг хөгжүүлэх',['WO2','WT1','WT3']],
-['ТХЗ 2, зорилт 2.2','Жирэмсэн, хөхүүл эмэгтэйчүүдийн хоол тэжээлийн хэрэгцээг хангах',['SO3','WO2']],
-['ТХЗ 3, зорилт 3.1','Эхийн эндэгдлийг 100,000 амьд төрөлтөд 70-аас доош бууруулах',['SO1','ST1','WO1']]];
-$('#links').innerHTML=ln.map((l,i)=>`<div class="link a"><div class="card" style="padding:10px 14px"><b>${l[0]}</b><div class="mute" style="font-size:14px">${l[1]}</div></div><div class="l" style="--i:${i}"></div><div class="codes">${l[2].map(c=>`<span>${c}</span>`).join('')}</div></div>`).join('');
+const ln=[['Эрүүл мэндийн чанар, хүртээмжийг сайжруулах','Эрүүл дадал хэвшлийг төлөвшүүлж, эрүүл мэндийн тусламжийн чанар, хүртээмжийг дээшлүүлэх','Алсын хараа 2050, зорилт 2.2',['SO1','SO2','WO1','WO3']],
+['Эх, хүүхдийн эрүүл мэндийг хамгаалах','Сэргийлж болох эх, хүүхдийн эндэгдэлд нөлөөлөх хүчин зүйлийг багасгах','Алсын хараа 2050, зорилт 2.2, I үе шат',['SO3','ST1']],
+['Жижиг, дунд бизнесийн өрсөлдөх чадвар','Олон улсад өрсөлдөх чадвартай жижиг, дунд бизнесийг хөгжүүлэх','Алсын хараа 2050, зорилт 4.5',['WO2','WT1','WT3']],
+['Жирэмсэн, хөхүүл эхийн хоол тэжээл','Жирэмсэн болон хөхүүл эмэгтэйчүүдийн хоол тэжээлийн хэрэгцээг хангах','ТХЗ 2, зорилт 2.2',['SO3','WO2']],
+['Эхийн эндэгдлийг бууруулах','2030 он гэхэд эхийн эндэгдлийг 100,000 амьд төрөлтөд 70-аас доош бууруулах','ТХЗ 3, зорилт 3.1',['SO1','ST1','WO1']]];
+$('#links').innerHTML=ln.map((l,i)=>`<div class="link a"><div class="card" style="padding:10px 14px"><b>${l[0]}</b><div class="mute" style="font-size:14px">${l[1]}</div><div style="font-size:12.5px;color:var(--c);margin-top:3px">${l[2]}</div></div><div class="l" style="--i:${i}"></div><div class="codes">${l[3].map(c=>`<span>${c}</span>`).join('')}</div></div>`).join('');
 const pl=[['Эмч, эх барихын мэргэжилтэнтэй хамтарч Mama цувралын контент бэлтгэх','SO1, SO2, WO1','Маркетингийн менежер','Mama цувралыг мэддэг хүний хувь (одоо 28%)'],
 ['Сурталчилгааг хуульд нийцүүлэх хяналтын хуудас гаргаж мөрдөх','ST1, WT3','Маркетингийн менежер','Хяналтын хуудсаар шалгасан контентын хувь'],
 ['Эмийн сангийн шинэ сүлжээтэй хамтарч цувралыг байршуулах','WO2','Захирал','Борлуулдаг эмийн сангийн сүлжээний тоо (одоо 1)'],
 ['Үе шат бүрийн багц, анхны худалдан авалтын урамшууллыг турших','SO3, ST3, WT2','Захирал, маркетингийн менежер','Mama цувралыг худалдан авч байсан хүний хувь (одоо 16%)'],
 ['Хэрэглэгчдийн сэтгэгдлийг хуваалцаж, сошиал сувгаас ирсэн худалдан авалтыг бүртгэх','WO3, WT1','Маркетингийн менежер, харилцагчийн үйлчилгээний ажилтан','Сошиалаас ирж худалдан авсан хүний тоо (одоо хэмждэггүй)']];
-$('#plan').innerHTML=pl.map((p,i)=>`<div class="p a" data-n="${i+1}"><b>${p[0]}</b><div class="meta">Стратеги: ${p[1]} · Хариуцах: ${p[2]} · Хэмжих үзүүлэлт: ${p[3]}</div></div>`).join('');
+$('#plan').innerHTML=pl.map((p,i)=>`<div class="p a" data-s="${i+1}"><b>${p[0]}</b><div class="meta">Стратеги: ${p[1]} · Хариуцах: ${p[2]} · Хэмжих үзүүлэлт: ${p[3]}</div></div>`).join('');
 
 const pp=[['Цуглуулалт','n = 100'],['Цэвэрлэгээ','Excel, кодын ном'],['Давтамж',''],['Multiple Response',''],['Cronbach α','4 бүлэг'],['Spearman','ρ'],['Фактор','KMO .917'],['Регресс','R² .361']];
 $('#pipe').innerHTML=pp.map((x,i)=>`${i?'<span class="ln"></span>':''}<span class="st" style="--i:${i}"><em>✓</em>${x[0]}${x[1]?`<small>${x[1]}</small>`:''}</span>`).join('');
