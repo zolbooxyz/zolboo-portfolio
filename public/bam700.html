@@ -74,6 +74,7 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .concl span{font-weight:700;color:var(--amber)}
 .concl p{margin:0;font-size:15.5px}
 @media(max-width:600px){.concl .card{grid-template-columns:minmax(0,1fr);gap:2px}}
+.an{display:block;margin-top:8px;font-size:.5em;font-weight:500;letter-spacing:0;color:var(--c)}
 /* cover */
 .route{position:relative;margin-top:clamp(20px,5vh,56px);height:120px}
 .route .ln{position:absolute;left:0;top:40px;height:10px;width:0;border-radius:5px;background:linear-gradient(90deg,var(--green) 0 33%,var(--blue) 33% 66%,var(--amber) 66%);transition:width 1.6s cubic-bezier(.6,0,.2,1) .4s}
@@ -150,9 +151,9 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
   <h1 class="a" style="max-width:20ch">Тод Зада ХХК-ийн BHK’s Mama цувралын хэрэглэгчийн худалдан авах зан төлөв</h1>
   <div class="route">
     <div class="ln"></div>
-    <div class="stop" style="left:4%;--sc:var(--green);transition-delay:.5s"><span>Алхам 1<small>Орчны шинжилгээ</small></span></div>
-    <div class="stop" style="left:50%;--sc:var(--blue);transition-delay:1s"><span>Алхам 2<small>Асуулга судалгаа</small></span></div>
-    <div class="stop" style="left:96%;--sc:var(--amber);transition-delay:1.6s"><span>Алхам 3<small>Стратегийн шинжилгээ</small></span></div>
+    <div class="stop" style="left:4%;--sc:var(--green);transition-delay:.5s"><span>Бүлэг 1<small>Нөхцөл байдлын шинжилгээ</small></span></div>
+    <div class="stop" style="left:50%;--sc:var(--blue);transition-delay:1s"><span>Бүлэг 2<small>Асуулга судалгаа</small></span></div>
+    <div class="stop" style="left:96%;--sc:var(--amber);transition-delay:1.6s"><span>Бүлэг 3<small>Стратегийн шинжилгээ</small></span></div>
   </div>
   <div class="team a"><b>Багийн гишүүд:</b><span>М. Дөлгөөн</span><span>Г. Баянжаргал</span><span>Н. Энхзаяа</span><span>Э. Цэрэнжав</span><span>Х. Ундрам</span><span>У. Золбоо</span></div>
   <p class="a mute" style="margin-top:10px">Шалгасан багш: Б. Оюунтунгалаг (Профессор, PhD) · Улаанбаатар, 2026</p>
@@ -185,16 +186,16 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
       <li>Mama цувралын танигдалт, худалдан авах сонирхолд нөлөөлөх хүчин зүйлийг SOR загвараар шалгах</li>
       <li>SWOT, TOWS шинжилгээгээр стратеги боловсруулж, Алсын хараа 2050-тай уялдуулах</li></ol></div>
     <div style="display:grid;gap:12px">
-      <div class="card a" style="border-left:8px solid var(--green)"><div class="k" style="color:var(--green)">Алхам 1 · Зорилт 1</div><p><b>Гадаад, дотоод орчны шинжилгээ</b></p><p class="mute">PESTEL шинжилгээ (дэлхий, Монгол), компанийн дотоод орчны шинжилгээ</p></div>
-      <div class="card a" style="border-left:8px solid var(--blue)"><div class="k" style="color:var(--blue)">Алхам 2 · Зорилт 2–4</div><p><b>Асуулга судалгаа, SPSS шинжилгээ</b></p><p class="mute">100 оролцогч. Давтамж, Cronbach’s alpha, Spearman корреляц, хүчин зүйлийн болон регрессийн шинжилгээ</p></div>
-      <div class="card a" style="border-left:8px solid var(--amber)"><div class="k" style="color:var(--amber)">Алхам 3 · Зорилт 5</div><p><b>Стратегийн шинжилгээ</b></p><p class="mute">SWOT, TOWS, Алсын хараа 2050, ТХЗ, хэрэгжүүлэх төлөвлөгөө</p></div>
+      <div class="card a" style="border-left:8px solid var(--green)"><div class="k" style="color:var(--green)">Бүлэг 1 · Зорилт 1</div><p><b>Гадаад, дотоод орчны шинжилгээ</b></p><p class="mute">PESTEL шинжилгээ (дэлхий, Монгол), компанийн дотоод орчны шинжилгээ</p></div>
+      <div class="card a" style="border-left:8px solid var(--blue)"><div class="k" style="color:var(--blue)">Бүлэг 2 · Зорилт 2–4</div><p><b>Асуулга судалгаа, SPSS шинжилгээ</b></p><p class="mute">100 оролцогч. Давтамж, Cronbach’s alpha, Spearman корреляц, хүчин зүйлийн болон регрессийн шинжилгээ</p></div>
+      <div class="card a" style="border-left:8px solid var(--amber)"><div class="k" style="color:var(--amber)">Бүлэг 3 · Зорилт 5</div><p><b>Стратегийн шинжилгээ</b></p><p class="mute">SWOT, TOWS, Алсын хараа 2050, ТХЗ, хэрэгжүүлэх төлөвлөгөө</p></div>
     </div>
   </div>
 </div></section>
 
 <!-- 4 Компани -->
 <section class="sc" data-sec="1"><div class="in">
-  <div class="k a">Алхам 1 · Компанийн танилцуулга</div>
+  <div class="k a">Бүлэг 1 · Компанийн танилцуулга</div>
   <h2 class="a">Тод Зада ХХК нь Тайваний BHK’s брэндийн Монгол дахь албан ёсны дистрибьютер</h2>
   <div class="g2">
     <div>
@@ -215,8 +216,8 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 
 <!-- 5 Салбар -->
 <section class="sc" data-sec="1"><div class="in">
-  <div class="k a">Алхам 1 · Салбарын байдал</div>
-  <h2 class="a">Жирэмсний үеийн нэмэлт бүтээгдэхүүний зах зээл нийт зах зээлээс хоёр дахин илүү хурдацтай өсөх төлөвтэй</h2>
+  <div class="k a">Бүлэг 1 · Салбарын байдал</div>
+  <h2 class="a">Жирэмсний үеийн нэмэлт бүтээгдэхүүний зах зээл нийт зах зээлээс хоёр дахин илүү хурдацтай өсөх төлөвтэй <span class="an">(Хоёрдогч мэдээллийн шинжилгээ)</span></h2>
   <div class="g2">
     <div class="card a">
       <p><b>Дэлхийн хүнсний нэмэлтийн зах зээл</b>, тэрбум $</p>
@@ -241,16 +242,16 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 
 <!-- 6 PESTEL -->
 <section class="sc" data-sec="1"><div class="in">
-  <div class="k a">Алхам 1 · PESTEL шинжилгээ</div>
-  <h2 class="a">Гадаад орчинд эрэлт хэрэгцээ хадгалагдаж байгаа ч инфляц, төрөлтийн бууралт эрсдэл үүсгэж байна</h2>
+  <div class="k a">Бүлэг 1 · PESTEL шинжилгээ</div>
+  <h2 class="a">Гадаад орчинд эрэлт хэрэгцээ хадгалагдаж байгаа ч инфляц, төрөлтийн бууралт эрсдэл үүсгэж байна <span class="an">(PESTEL шинжилгээ)</span></h2>
   <div class="g3" id="pestel"></div>
   <div class="src a">Эх сурвалж: UNICEF Mongolia (2025), Монголбанк (2026), ikon.mn (2026), DataReportal (2025), World Bank, Эрүүл мэндийн сайд (2025)</div>
 </div></section>
 
 <!-- 7 Дотоод -->
 <section class="sc" data-sec="1"><div class="in">
-  <div class="k a">Алхам 1 · Дотоод орчин</div>
-  <h2 class="a">Албан ёсны эрх, онлайн суваг давуу тал болж, эмийн сангийн хүртээмж, гүйцэтгэлийн хэмжилт сул тал болж байна</h2>
+  <div class="k a">Бүлэг 1 · Дотоод орчин</div>
+  <h2 class="a">Албан ёсны эрх, онлайн суваг давуу тал болж, эмийн сангийн хүртээмж, гүйцэтгэлийн хэмжилт сул тал болж байна <span class="an">(Дотоод орчны шинжилгээ)</span></h2>
   <div class="g2">
     <div class="card a" style="border-top:6px solid var(--blue)"><div class="k" style="color:var(--blue)">Давуу тал</div>
       <ul class="list"><li>Албан ёсны дистрибьютер, гарал үүсэл баталгаатай</li><li>24 нэр төрлийн бүтээгдэхүүнийг зөвшөөрөлтэйгөөр борлуулдаг</li><li>Mama цуврал жирэмслэлтэд бэлтгэх, жирэмсэн, хөхүүл үеийг бүрэн хамардаг</li><li>Эмийн сан, онлайн сувагт ижил үнэтэй, 2022 оноос хойш үнэ тогтвортой</li><li>Сошиал хүрээ өргөн: Facebook 69,712, Instagram 3,587 дагагч</li><li>Бүтэц цомхон тул шийдвэр шуурхай гардаг</li></ul></div>
@@ -262,8 +263,8 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 
 <!-- 8 Арга зүй -->
 <section class="sc" data-sec="2"><div class="in">
-  <div class="k a">Алхам 2 · Судалгааны арга зүй</div>
-  <h2 class="a">Анхдагч мэдээллийг 100 оролцогчоос Google Forms асуулгаар цуглуулсан</h2>
+  <div class="k a">Бүлэг 2 · Судалгааны арга зүй</div>
+  <h2 class="a">Анхдагч мэдээллийг 100 оролцогчоос Google Forms асуулгаар цуглуулсан <span class="an">(Асуулга судалгаа, Кокраны томьёо)</span></h2>
   <div class="g2">
     <div class="card a"><div class="k" style="color:var(--red)">Цэг бүр нэг оролцогч</div><div class="dots" id="dots" style="margin-top:14px"></div><p style="margin-top:12px;font-size:14px;display:flex;gap:14px;flex-wrap:wrap"><span><span style="color:var(--red)">●</span> Жирэмсэн 34</span><span><span style="color:var(--purple)">●</span> Хөхүүл 40</span><span><span style="color:#8e8e93">●</span> Төлөвлөж буй 26</span></p><p class="mute" style="margin-top:6px">Хугацаа: 2026 оны 12-р сарын 3–8. Түүвэр: магадлалын бус, зорилгот түүвэр.</p></div>
     <div>
@@ -281,8 +282,8 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 
 <!-- 9 Оролцогчид -->
 <section class="sc" data-sec="2"><div class="in">
-  <div class="k a">Алхам 2 · Үр дүн · Оролцогчид</div>
-  <h2 class="a">Оролцогчдын 74% нь жирэмсэн буюу хөхүүл эх байна</h2>
+  <div class="k a">Бүлэг 2 · Үр дүн · Оролцогчид</div>
+  <h2 class="a">Оролцогчдын 74% нь жирэмсэн буюу хөхүүл эх байна <span class="an">(Давтамжийн шинжилгээ)</span></h2>
   <div class="a">
     <div class="stackbar"><i style="--w:34%;background:var(--red)">Жирэмсэн 34%</i><i style="--w:40%;background:var(--purple)">Хөхүүл 40%</i><i style="--w:26%;background:#8e8e93">Төлөвлөж буй 26%</i></div>
     <p class="mute" style="font-size:13px">«Аль нь ч биш» гэсэн 26%-ийг жирэмслэхээр төлөвлөж буй гэж үзсэн.</p>
@@ -301,8 +302,8 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 
 <!-- 10 Хэрэгцээ -->
 <section class="sc" data-sec="2"><div class="in">
-  <div class="k a">Алхам 2 · Үр дүн · Шим тэжээлийн хэрэгцээ</div>
-  <h2 class="a">Оролцогчдын 78% нь ядрах, сульдах асуудалтай тулгардаг</h2>
+  <div class="k a">Бүлэг 2 · Үр дүн · Шим тэжээлийн хэрэгцээ</div>
+  <h2 class="a">Оролцогчдын 78% нь ядрах, сульдах асуудалтай тулгардаг <span class="an">(Multiple Response функц, давтамжийн шинжилгээ)</span></h2>
   <div class="g2">
     <div class="a"><p><b>Тулгарч буй асуудал</b>, оролцогчдын % (олон сонголттой)</p><div class="rows" id="prob" style="margin-top:10px"></div></div>
     <div class="g2" style="gap:14px;align-content:start">
@@ -317,8 +318,8 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 
 <!-- 11 Худалдан авалт -->
 <section class="sc" data-sec="2"><div class="in">
-  <div class="k a">Алхам 2 · Үр дүн · Худалдан авах зан төлөв</div>
-  <h2 class="a">Хэрэглэгчид витамины мэдээллийг голчлон эмчээс авч, эмийн сангаас худалдан авдаг</h2>
+  <div class="k a">Бүлэг 2 · Үр дүн · Худалдан авах зан төлөв</div>
+  <h2 class="a">Хэрэглэгчид витамины мэдээллийг голчлон эмчээс авч, эмийн сангаас худалдан авдаг <span class="an">(Multiple Response функц, давтамжийн шинжилгээ)</span></h2>
   <div class="g2">
     <div class="a"><p><b>Мэдээлэл авдаг эх сурвалж</b>, %</p><div class="rows" id="info" style="margin-top:10px"></div></div>
     <div class="a"><p><b>Худалдан авах газар</b>, %</p><div class="rows" id="place" style="margin-top:10px"></div></div>
@@ -333,8 +334,8 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 
 <!-- 12 13 шалгуур -->
 <section class="sc" data-sec="2"><div class="in">
-  <div class="k a">Алхам 2 · Үр дүн · 13 шалгуурын үнэлгээ</div>
-  <h2 class="a">Хэрэглэгчид бүтээгдэхүүн сонгохдоо үнээс илүү чанар, баталгааг чухалчилдаг</h2>
+  <div class="k a">Бүлэг 2 · Үр дүн · 13 шалгуурын үнэлгээ</div>
+  <h2 class="a">Хэрэглэгчид бүтээгдэхүүн сонгохдоо үнээс илүү чанар, баталгааг чухалчилдаг <span class="an">(Дескриптив шинжилгээ: дундаж, стандарт хазайлт)</span></h2>
   <p class="a mute">Ликертийн 5 онооны хуваарийн дундаж (1 = огт чухал биш, 5 = маш чухал), N = 100</p>
   <div class="rows a" id="crit" style="margin-top:12px"></div>
   <div class="src a">Эх сурвалж: Судалгааны асуулга, SPSS Descriptives (2026)</div>
@@ -342,8 +343,8 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 
 <!-- 13 Funnel -->
 <section class="sc" data-sec="2"><div class="in">
-  <div class="k a">Алхам 2 · Үр дүн · BHK’s брэндийн танигдалт</div>
-  <h2 class="a">Брэндийн танигдалт бага: Mama цувралыг худалдан авч байсан нь 16%</h2>
+  <div class="k a">Бүлэг 2 · Үр дүн · BHK’s брэндийн танигдалт</div>
+  <h2 class="a">Брэндийн танигдалт бага: Mama цувралыг худалдан авч байсан нь 16% <span class="an">(Давтамжийн шинжилгээ, дундаж)</span></h2>
   <div class="g2">
     <div class="fun a">
       <div style="--i:0;--w:100%">100 оролцогч</div>
@@ -364,8 +365,8 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 
 <!-- 14 SOR -->
 <section class="sc" data-sec="2"><div class="in">
-  <div class="k a">Алхам 2 · Арга зүй · Судалгааны загвар</div>
-  <h2 class="a">Судалгааны загварыг SOR (өдөөгч, организм, хариу үйлдэл) загварт үндэслэн боловсруулсан</h2>
+  <div class="k a">Бүлэг 2 · Арга зүй · Судалгааны загвар</div>
+  <h2 class="a">Судалгааны загварыг SOR (өдөөгч, организм, хариу үйлдэл) загварт үндэслэн боловсруулсан <span class="an">(Найдвартай байдлын шинжилгээ: Cronbach’s alpha)</span></h2>
   <div class="sor a">
     <div class="col"><div class="k">Өдөөгч (S): 13 шалгуур</div>
       <div class="box"><b>α = 0.949</b>Бүтээгдэхүүний чанар (5)</div>
@@ -382,8 +383,8 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 
 <!-- 15 Factor -->
 <section class="sc" data-sec="2"><div class="in">
-  <div class="k a">Алхам 2 · Үр дүн · Хүчин зүйлийн шинжилгээ</div>
-  <h2 class="a">Хүчин зүйлийн шинжилгээгээр 13 шалгуур хоёр хүчин зүйлд нэгдсэн</h2>
+  <div class="k a">Бүлэг 2 · Үр дүн · Хүчин зүйлийн шинжилгээ</div>
+  <h2 class="a">Хүчин зүйлийн шинжилгээгээр 13 шалгуур хоёр хүчин зүйлд нэгдсэн <span class="an">(Spearman корреляц, хүчин зүйлийн шинжилгээ: KMO, Bartlett, Varimax)</span></h2>
   <p class="a mute">Spearman корреляцаар өдөөгчийн гурван бүлэг хоорондоо хүчтэй холбоотой гарсан (rho 0.584–0.770). Тиймээс бүлгүүдийн бүтцийг Principal components, Varimax эргүүлэлттэй хүчин зүйлийн шинжилгээгээр шалгасан.</p>
   <div class="g2" style="margin-top:18px">
     <div class="card a"><p><span class="mid"><span data-n="41.9" data-d="1">0</span>%</span></p><p style="margin:6px 0 10px"><b>Хүчин зүйл 1: Чанар ба итгэл</b></p><div class="chips" id="f1"></div></div>
@@ -399,8 +400,8 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 
 <!-- 16 Регресс -->
 <section class="sc" data-sec="2"><div class="in">
-  <div class="k a">Алхам 2 · Үр дүн · Регрессийн шинжилгээ</div>
-  <h2 class="a">Хариу үйлдэлд зөвхөн мэдээлэл авах сонирхол статистикийн хувьд ач холбогдолтой нөлөөлсөн</h2>
+  <div class="k a">Бүлэг 2 · Үр дүн · Регрессийн шинжилгээ</div>
+  <h2 class="a">Хариу үйлдэлд зөвхөн мэдээлэл авах сонирхол статистикийн хувьд ач холбогдолтой нөлөөлсөн <span class="an">(Олон хүчин зүйлийн шугаман регресс, Enter арга)</span></h2>
   <div class="card a">
     <div class="k" style="color:var(--green)">Хариу үйлдэлд үзүүлэх нөлөө (стандартчилсан β)</div>
     <p class="mute" style="font-size:14px;margin:6px 0 16px">Хариу үйлдэл: худалдан авах, санал болгох сонирхол (Асуулт 27, 28-ын дундаж)</p>
@@ -421,8 +422,8 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 
 <!-- 17 SWOT -->
 <section class="sc" data-sec="3"><div class="in">
-  <div class="k a">Алхам 3 · SWOT шинжилгээ</div>
-  <h2 class="a">Чанарын баталгаа гол давуу тал, брэндийн танигдалт бага байгаа нь гол сул тал</h2>
+  <div class="k a">Бүлэг 3 · SWOT шинжилгээ</div>
+  <h2 class="a">Чанарын баталгаа гол давуу тал, брэндийн танигдалт бага байгаа нь гол сул тал <span class="an">(SWOT шинжилгээ)</span></h2>
   <div class="sw">
     <div class="card a" style="--q:var(--blue)"><div class="k" style="color:var(--blue)">S · Давуу тал</div><ul><li>S1. Албан ёсны дистрибьютер, бүртгэлтэй бүтээгдэхүүн</li><li>S2. Mama цуврал зорилтот бүлгийн бүх үеийг хамардаг</li><li>S3. Онлайн суваг, сошиал хүрээ бэлэн</li></ul></div>
     <div class="card a" style="--q:var(--amber)"><div class="k" style="color:var(--amber)">W · Сул тал</div><ul><li>W1. Брэнд, цувралын танигдалт бага (36%, 28%, 16%)</li><li>W2. Эмийн сангийн суваг 1 сүлжээгээр хязгаарлагдсан, харин хэрэглэгчдийн 52% эмийн сангаас авдаг</li><li>W3. Хүний нөөц цөөн, гүйцэтгэлийн хэмжилт сул</li></ul></div>
@@ -434,8 +435,8 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 
 <!-- 18 TOWS -->
 <section class="sc" data-sec="3"><div class="in">
-  <div class="k a">Алхам 3 · TOWS матриц</div>
-  <h2 class="a">TOWS матрицаар 12 стратеги боловсруулсан, тэргүүлэх чиглэл нь эмчтэй хамтрах, эмийн сангийн сувгийг өргөжүүлэх</h2>
+  <div class="k a">Бүлэг 3 · TOWS матриц</div>
+  <h2 class="a">TOWS матрицаар 12 стратеги боловсруулсан, тэргүүлэх чиглэл нь эмчтэй хамтрах, эмийн сангийн сувгийг өргөжүүлэх <span class="an">(TOWS матриц)</span></h2>
   <p class="a mute" style="margin:-8px 0 14px">Улаанаар тодруулсан нь тэргүүлэх стратеги.</p>
   <div class="g2" style="gap:12px">
     <div class="card a"><div class="k">SO · давуу талаар боломжийг ашиглах</div><div class="strat"><div class="key">SO1. Чанарын баталгааг эмчээр дамжуулан хүргэх</div><div>SO2. Сошиал сувгаар найрлага, хэрэглэх үеийн мэдээллийг тогтмол хүргэх</div><div>SO3. Жирэмслэлтэд бэлтгэхээс хөхүүл үе хүртэлх бүтээгдэхүүнийг багцаар санал болгох</div></div></div>
@@ -448,8 +449,8 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 
 <!-- 19 2050 -->
 <section class="sc" data-sec="3"><div class="in">
-  <div class="k a">Алхам 3 · Алсын хараа 2050, ТХЗ</div>
-  <h2 class="a">Стратегиуд Алсын хараа 2050 болон Тогтвортой хөгжлийн зорилттой уялдаж байна</h2>
+  <div class="k a">Бүлэг 3 · Алсын хараа 2050, ТХЗ</div>
+  <h2 class="a">Стратегиуд Алсын хараа 2050 болон Тогтвортой хөгжлийн зорилттой уялдаж байна <span class="an">(Бодлогын баримт бичигтэй уялдуулах)</span></h2>
   <div id="links"></div>
   <p class="a mute" style="margin-top:14px">Компанийн үйл ажиллагаа эхийн эндэгдлийг шууд бууруулахгүй. Харин бичил тэжээлийн зөв мэдээлэл, чанартай бүтээгдэхүүнийг хүртээмжтэй болгосноор эдгээр зорилтод хувь нэмэр оруулна.</p>
   <div class="src a">Эх сурвалж: Монгол Улсын Их Хурал (2020), United Nations (2015)</div>
@@ -457,7 +458,7 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 
 <!-- 20 Төлөвлөгөө -->
 <section class="sc" data-sec="3"><div class="in">
-  <div class="k a">Алхам 3 · Хэрэгжүүлэх төлөвлөгөө</div>
+  <div class="k a">Бүлэг 3 · Хэрэгжүүлэх төлөвлөгөө</div>
   <h2 class="a">Регрессийн үр дүнд үндэслэн мэдээлэл хүргэх арга хэмжээг нэгдүгээрт тавьсан</h2>
   <div class="plan" id="plan"></div>
   <p class="a mute" style="margin-top:14px">Хугацаа, зорилтот түвшин, төсвийг компанийн удирдлагатай тохирч тогтооно.</p>
@@ -543,7 +544,7 @@ $('#pipe').innerHTML=pp.map((x,i)=>`${i?'<span class="ln"></span>':''}<span clas
 const sc=[...document.querySelectorAll('.sc')];
 sc.forEach(s=>s.querySelectorAll('.a').forEach((e,i)=>e.style.setProperty('--i',i)));
 const secC=['var(--ink)','var(--green)','var(--blue)','var(--amber)'];
-const secN=['Оршил','Алхам 1','Алхам 2','Алхам 3'];
+const secN=['Оршил','Бүлэг 1','Бүлэг 2','Бүлэг 3'];
 const first=[0,3,7,16];
 const seg=$('#seg');
 seg.innerHTML=first.map((f,k)=>`<button type="button" data-k="${k}" data-f="${f}">${secN[k]}</button>`).join('');
