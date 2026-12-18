@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Төслийн эрсдэлийн удирдлага</title>
+<meta name="claude:search" content="Төслийн эрсдэлийн удирдлагын семинарын зүүнээс баруун гүйдэг слайд маягийн веб танилцуулга. Сургуулийн дээвэр дээр нарны станц байгуулах жишээгээр онол, кейс, дасгал, хэлэлцүүлгийг энгийнээр тайлбарлана. Онолын 10 сэдэв, 8 асуулттай тест, тооцооны дасгалтай бөгөөд 100 оноогоор дүн гаргана. Project risk management seminar, interactive lesson with a solar school illustration.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10181f);--ink:light-dark(#14202b,#eef3f6);--soft:light-dark(#edf1f3,#1c2831);--line:light-dark(#c3ccd2,#3c4b56);--sky:light-dark(#86cdf3,#17415f);--blue:light-dark(#1b4a9c,#9cc2ff);--red:light-dark(#c5301a,#ff917a);--ok:light-dark(#1c7444,#7fd6a3);--sun:#ffcb2e;--deep:#153a7c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 Onest,system-ui,sans-serif;overflow-x:clip}
+section{padding:clamp(40px,6vw,80px) max(5vw,16px,(100% - 1160px)/2)}
+h1,h2,h3,h4,p{margin:0;text-wrap:balance}h1{font-size:clamp(34px,5.4vw,56px);line-height:1.05;font-weight:800}h2{font-size:clamp(32px,4.4vw,46px);line-height:1.08;font-weight:800;margin-bottom:14px}h3{font-size:clamp(22px,2.6vw,28px);line-height:1.2;font-weight:800;margin-top:56px;margin-bottom:14px}
+p{max-width:64ch}b{font-weight:800}.lead{font-size:clamp(18px,2vw,22px)}small{font-size:14px}a{color:inherit}
+.g{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}.box{background:var(--soft);padding:20px;border-radius:10px}.box b{display:block;font-size:20px;margin-bottom:4px}
+button,input{font:inherit;min-height:46px;border-radius:8px}button{border:2px solid currentColor;background:none;color:inherit;padding:8px 20px;font-weight:600;cursor:pointer}button:hover{text-decoration:underline}button.on{background:var(--sun);color:#14202b;border-color:var(--sun)}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.yel{background:var(--sun);color:#14202b}.dp{background:var(--deep);color:#fff}.yel :focus-visible,.dp :focus-visible{outline-color:currentColor}
+table{width:100%;border-collapse:collapse}th,td{text-align:start;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:middle}th{font-size:15px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:700px){.stack thead{display:none}.stack tr{display:grid;padding-block:14px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:5px 0 5px 10em}.stack td::before{content:attr(data-l);float:left;width:9.5em;margin-left:-10em;font-size:15px}.stack td:first-child{padding-left:0;font-size:20px}.stack td:first-child::before{display:none}}
+
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:4px max(5vw - 12px,4px,(100% - 1184px)/2)}
+nav a{flex:none;padding:10px 12px;text-decoration:none;font-size:16px;font-weight:600;border-radius:8px}nav a.on{background:var(--sun);color:#14202b}
+.nuur{background:var(--sky);padding-bottom:0}.nuur .lead{margin-top:16px;max-width:46ch}
+.nuur{overflow:clip}.nuur svg{display:block;position:relative;left:50%;translate:-50% 0;width:auto;max-width:none;margin:18px 0 0;height:clamp(270px,54vh,600px);aspect-ratio:12/5;overflow:visible}
+
+
+.aguulga ol{list-style:none;padding:0;margin:20px 0 0}.aguulga li a{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) auto;gap:4px 20px;padding:15px 0;border-bottom:1px solid var(--line);text-decoration:none;align-items:baseline}.aguulga li a:hover b{text-decoration:underline}.aguulga b{font-size:22px}
+@media(max-width:600px){.aguulga li a{grid-template-columns:minmax(0,1fr) auto}.aguulga li span:nth-child(2){grid-row:2;grid-column:1/-1}}
+
+
+.onol h3{scroll-margin-top:70px}.st{list-style:none;padding:0;display:grid;gap:3px;grid-template-columns:repeat(6,minmax(0,1fr));counter-reset:s}.st li{background:var(--deep);color:#fff;padding:16px 14px;counter-increment:s;font-size:17px}.st li::before{content:counter(s);display:block;font-size:34px;font-weight:800;color:var(--sun);line-height:1.1}
+@media(max-width:860px){.st{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:480px){.st{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}.ch .box{position:relative}.ch .box+.box::before{content:"→";position:absolute;left:-26px;top:50%;translate:0 -50%;font-size:22px;font-weight:800}
+@media(max-width:700px){.ch{grid-template-columns:1fr}.ch .box+.box::before{content:"↓";left:20px;top:-15px}}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px 56px;align-items:center}
+label{display:block;font-weight:600;margin-bottom:14px}input[type=range]{width:100%;accent-color:var(--blue);display:block}
+.big{font-size:clamp(28px,4vw,40px);font-weight:800;line-height:1.15}
+#mx{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;max-width:430px}#mx i{font-style:normal;font-weight:600;display:grid;place-items:center;height:54px;color:#14202b}#mx .a{background:#b9e0c4}#mx .b{background:#ffdc74}#mx .c{background:#f6a08d}#mx .now{outline:5px solid var(--ink);outline-offset:-3px;font-weight:800;font-size:24px}
+#dots{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;margin:14px 0}#dots i{aspect-ratio:1;background:var(--soft);border:2px solid var(--line);border-radius:5px}#dots .h{background:var(--red);border-color:var(--red)}
+.onol ul{margin:0 0 14px;padding-left:22px}.onol p+p{margin-top:8px}.onol table{margin-top:14px}.onol .g{margin-top:14px}.tp{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}.tp a{background:var(--soft);padding:9px 14px;border-radius:8px;text-decoration:none;font-size:16px;font-weight:600}.tp a:hover{text-decoration:underline}
+.onol .nt{margin-top:18px;background:var(--sun);color:#14202b;padding:14px 18px;border-radius:8px;max-width:none}.tw{align-items:start}.tw .big{margin-bottom:8px}
+.bd{margin:18px 0}.bd div{display:flex;gap:2px;align-items:center;margin-bottom:26px;position:relative}.bd i{font-style:normal;background:var(--deep);color:#fff;height:46px;display:flex;align-items:center;padding-left:10px;font-weight:600;white-space:nowrap}.bd .r{background:#b63a1e;padding:0;justify-content:center}.bd .m{background:var(--sun);color:#14202b;padding:0;justify-content:center}.bd span{position:absolute;right:0;top:48px;font-size:14px}
+
+
+#bar{display:flex;gap:3px;margin:12px 0}#bar i{height:64px;background:#14202b}#bar i:nth-child(2){background:var(--deep)}#bar i:nth-child(3){background:#b63a1e}#bar i:nth-child(4){background:#fff}
+.keis ul{list-style:none;padding:0;margin:0 0;display:grid;gap:8px 28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}.keis ul li{padding:0}.keis ul b{white-space:nowrap}.keis ul span{display:inline-block;width:14px;height:14px;margin-right:8px}
+.keis .box{background:#fff;color:#14202b}.box strong{display:block;font-size:34px;font-weight:800;line-height:1.15}.ex{border-top:3px solid #14202b;padding-top:20px;margin-top:40px}
+
+
+.dasgal input{width:100%;max-width:110px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 10px;font-size:18px;display:block}.dasgal input.y{border-color:var(--ok)}.dasgal input.n{border-color:var(--red)}
+.dasgal em{font-style:normal;font-size:14px;font-weight:600;display:block}.dasgal em.y{color:var(--ok)}.dasgal em.n{color:var(--red)}
+.bt{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.sum{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:end}.sum label{margin:0}.sum .box{flex:1 1 200px;max-width:270px}
+.dasgal .nm{max-width:360px}h4{font-size:21px;font-weight:800;margin:36px 0 8px}.qz{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));margin-top:18px}fieldset{border:2px solid var(--line);border-radius:10px;padding:8px 18px 14px;margin:0}fieldset.y{border-color:var(--ok)}fieldset.n{border-color:var(--red)}legend{font-weight:600;padding:0 6px;float:left;width:100%;margin:6px 0 8px -6px}fieldset label{clear:both;display:flex;gap:12px;align-items:center;min-height:44px;font-weight:400;margin:0;cursor:pointer}.dasgal fieldset input{width:22px;height:22px;min-height:0;flex:none;margin:0;accent-color:var(--blue)}
+#res{background:var(--sun);color:#14202b;border-radius:10px;padding:24px;margin-top:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px;align-items:center}#res[hidden]{display:none}#res span{display:block;font-weight:600;font-size:20px;overflow-wrap:anywhere}#rs{font-size:72px;line-height:1.05;font-weight:800}button:disabled{opacity:.5;cursor:default}
+#sol{margin-top:24px}#sol[hidden]{display:none}.sc td,.sc th{padding:8px 10px}
+
+
+.ck{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));margin-top:28px}.ck button{text-align:start;padding:20px 24px;font-weight:400}.ck button:hover{text-decoration:none;outline:3px solid #fff}.ck b{display:block;font-size:24px}
+#ans{margin-top:36px}.rw{margin:18px 0}.rw div{display:flex;margin-top:6px}.rw i{height:52px;font-style:normal;color:#14202b;background:var(--sun);display:flex;align-items:center;padding-left:12px;font-weight:600;white-space:nowrap}.rw i+i{background:#fff;margin-left:3px}
+
+.dugnelt ol{padding:0;margin:0 0;list-style:none;display:grid;gap:28px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr))}.dugnelt ol li{border-top:4px solid #14202b;padding-top:14px}.dugnelt ol li b{display:block;font-size:23px;line-height:1.2;margin-bottom:8px}.dugnelt .box{background:#fff;color:#14202b}.fl{margin:0 0;padding-left:22px;font-size:20px}.fl li{padding:5px 0}.dugnelt footer{margin-top:56px;font-size:15px}
+html,body{height:100%}body{display:flex;flex-direction:column;overflow:hidden}nav{flex:none;position:static}
+#deck{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;overscroll-behavior-x:contain}#deck::-webkit-scrollbar{display:none}
+.s{flex:0 0 100%;height:100%;overflow:hidden auto;scroll-snap-align:start;scroll-snap-stop:always;padding:clamp(22px,4.5vh,52px) max(5vw,16px)}.in{max-width:1160px;margin-inline:auto}.in>h3:first-child{margin-top:0;font-size:clamp(26px,3.2vw,38px)}.in h3{margin-top:34px}
+.nuur{padding-bottom:0;overflow:hidden}.nuur .in{height:100%;display:flex;flex-direction:column}.nuur svg{margin-top:auto;flex:none;align-self:flex-start;height:clamp(250px,56vh,680px)}
+.aguulga li a{padding:13px 0}.st,.ch,.g{align-items:stretch}.sc th{font-size:15px}
+#ft{flex:none;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:7px max(5vw - 12px,8px);border-top:1px solid var(--line);background:var(--bg)}#ft button:disabled{opacity:.35}#ft p{max-width:none;text-align:center;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#pg{height:5px;background:var(--line);margin-top:5px;border-radius:3px;overflow:hidden}#pg i{display:block;height:100%;background:var(--blue)}
+@media(min-width:1600px) and (min-height:850px){.s:not(.nuur) .in{zoom:1.22}}
+@media(max-width:600px){.sc{font-size:13px}.sc td,.sc th{padding:6px 4px;font-size:13px}#ft button{padding:8px 14px}}
+@media(prefers-reduced-motion:reduce){#deck{scroll-behavior:auto}}
+</style></head><body>
+<nav aria-label="Хэсгүүд"><a href="#nuur">Нүүр</a><a href="#aguulga">Агуулга</a><a href="#onol">Онол</a><a href="#keis">Кейс</a><a href="#dasgal">Дасгал</a><a href="#heleltsuuleg">Хэлэлцүүлэг</a><a href="#dugnelt">Дүгнэлт</a></nav>
+<main id="deck" tabindex="-1">
+<section class="s nuur" id="nuur" data-g="0"><div class="in">
+<h1>Төслийн эрсдэлийн удирдлага</h1>
+<p class="lead">Сургуулийн дээвэр дээр нарны станц байгуулах төслөөр эрсдэлийг олж, тооцож, шийдэж сурцгаая.</p>
+<svg viewBox="0 0 1200 500" role="img" aria-label="Дээвэр дээрээ нарны хавтантай сургууль">
+<defs><g id="pn"><path d="M22 0H112L90 62H0Z" fill="#1b4a9c"/><path d="M22 0H67L45 62H0Z" fill="#2a62c0"/><path d="M15 20H105M7 41H97M52 0L30 62M82 0L60 62" stroke="#a9cdf7" stroke-width="2"/><path d="M22 0H112L90 62H0Z" fill="none" stroke="#e8eef2" stroke-width="4"/><path d="M78 62V76M14 62V76" stroke="#4b5962" stroke-width="5"/></g>
+<g id="wn"><path d="M0 0H62V58H0Z" fill="#fff"/><path d="M5 5H57V53H5Z" fill="#35688f"/><path d="M5 5H40L14 53H5Z" fill="#6fa6cb"/><path d="M31 5V53" stroke="#fff" stroke-width="4"/><path d="M-4 58H66V64H-4Z" fill="#b3512f"/></g></defs>
+<circle cx="1085" cy="70" r="64" fill="#ffcb2e"/><circle cx="1085" cy="70" r="86" fill="#ffcb2e" opacity=".3"/>
+<path d="M-3000 330H0C150 230 260 300 380 250S640 180 800 250 1050 210 1200 280H4200V500H-3000Z" fill="light-dark(#5f9fbf,#12354d)"/>
+<path d="M-3000 400H0C260 350 900 350 1200 400H4200V500H-3000Z" fill="light-dark(#6f9b57,#2c4c35)"/>
+<path d="M230 190H970V440H230Z" fill="#e8754a"/><path d="M810 190H970V440H810Z" fill="#cb5b34"/><path d="M215 172H985V194H215Z" fill="#fff"/><path d="M215 188H985V196H215Z" fill="#c9d3d9"/>
+<use href="#pn" x="262" y="97"/><use href="#pn" x="374" y="97"/><use href="#pn" x="486" y="97"/><use href="#pn" x="598" y="97"/><use href="#pn" x="710" y="97"/><use href="#pn" x="822" y="97"/>
+<use href="#wn" x="268" y="222"/><use href="#wn" x="362" y="222"/><use href="#wn" x="456" y="222"/><use href="#wn" x="682" y="222"/><use href="#wn" x="776" y="222"/><use href="#wn" x="870" y="222"/>
+<use href="#wn" x="268" y="330"/><use href="#wn" x="362" y="330"/><use href="#wn" x="456" y="330"/><use href="#wn" x="682" y="330"/><use href="#wn" x="776" y="330"/><use href="#wn" x="870" y="330"/>
+<path d="M545 216H655V440H545Z" fill="#fff"/><path d="M545 216H655V256H545Z" fill="#153a7c"/><text x="600" y="243" text-anchor="middle" font-size="17" font-weight="800" fill="#fff" font-family="Onest,sans-serif">СУРГУУЛЬ</text>
+<circle cx="600" cy="292" r="23" fill="#153a7c"/><circle cx="600" cy="292" r="18" fill="#fff"/><path d="M600 292V279M600 292L609 297" stroke="#153a7c" stroke-width="3"/>
+<path d="M562 340H638V440H562Z" fill="#153a7c"/><path d="M568 347H597V440H568ZM603 347H632V440H603Z" fill="#6fa6cb"/><path d="M530 440H670V450H530Z" fill="#c9d3d9"/><path d="M515 450H685V462H515Z" fill="#fff"/>
+<path d="M515 462H685L760 500H440Z" fill="#d9c9a5"/>
+<path d="M120 452V350" stroke="#6a4a35" stroke-width="12"/><circle cx="120" cy="322" r="54" fill="#4f8a45"/><circle cx="104" cy="308" r="32" fill="#70a95c"/><path d="M1080 452V360" stroke="#6a4a35" stroke-width="12"/><circle cx="1080" cy="334" r="48" fill="#4f8a45"/><circle cx="1066" cy="320" r="28" fill="#70a95c"/>
+</svg>
+</div></section>
+<section class="s aguulga" id="aguulga" data-g="1"><div class="in">
+<h2>Агуулга</h2><p class="lead">Нийт 40 минут. Эхлээд онолоо судалж, дараа нь нэг төсөл дээр хэрэглэж, эцэст нь дүнгээ гаргана.</p>
+<ol>
+<li><a href="#onol"><b>Онол</b><span>Эрсдэлийг олох, үнэлэх, төсөвлөх, хариу авах 10 сэдэв</span><span>14 мин</span></a></li>
+<li><a href="#keis"><b>Кейс</b><span>Нарны станцын төсөл, юу буруугаар эргэж магадгүй вэ?</span><span>3 мин</span></a></li>
+<li><a href="#dasgal"><b>Дасгал</b><span>Онолын тест, кейсийн тооцоо, 100 оноогоор дүн</span><span>13 мин</span></a></li>
+<li><a href="#heleltsuuleg"><b>Хэлэлцүүлэг</b><span>Та менежер бол яах вэ?</span><span>5 мин</span></a></li>
+<li><a href="#dugnelt"><b>Дүгнэлт</b><span>Гол санаанууд, түгээмэл алдаа, шалгах хуудас</span><span>3 мин</span></a></li>
+</ol><p style="margin-top:14px"><small>Үлдсэн 2 минут нь нээлт, танилцуулга.</small></p>
+</div></section>
+<section class="s onol" id="onol" data-g="2"><div class="in">
+<h2>Онол</h2><p class="lead">Төсөл бүр тодорхойгүй зүйлтэй. Эрсдэлийн удирдлага нь тэр тодорхойгүй зүйлийг эрт олж, хэр чухлыг нь тооцож, яахаа урьдчилан шийдэх ажил юм.</p>
+<div class="tp"><a href="#onol-1">1. Эрсдэл гэж юу вэ?</a><a href="#onol-2">2. Эрсдэлийн төрөл</a><a href="#onol-3">3. ISO 31000 ба PMBOK 8</a><a href="#onol-4">4. 6 процесс</a><a href="#onol-5">5. Эрсдэлийг олох, бичих</a><a href="#onol-6">6. Оноогоор үнэлэх</a><a href="#onol-7">7. Мөнгөөр тооцох (EMV)</a><a href="#onol-8">8. Нөөц төсөв</a><a href="#onol-9">9. Хариу арга хэмжээ</a><a href="#onol-10">10. Хянах</a></div>
+</div></section>
+<section class="s onol" id="onol-1" data-g="2"><div class="in">
+<h3>1. Эрсдэл гэж юу вэ?</h3><p>ISO 31000 стандартын санаагаар эрсдэл гэдэг нь <b>тодорхойгүй байдал зорилгод нөлөөлөхийг</b> хэлнэ. Энд хоёр шинж бий: болох эсэх нь мэдэгдэхгүй, болвол төслийн хугацаа, мөнгө, чанарт нөлөөлнө. Нөлөө нь муу ч, сайн ч байж болно.</p><div class="g"><div class="box"><b>Аюул (threat)</b>Болж магадгүй муу зүйл. «Бараа хоцорч магадгүй.» Магадлал, хохирлыг нь багасгахыг зорино.</div><div class="box"><b>Боломж (opportunity)</b>Болж магадгүй сайн зүйл. «Тэтгэлэг авч магадгүй.» Магадлал, ашгийг нь нэмэхийг зорино.</div><div class="box"><b>Асуудал (issue)</b>Аль хэдийн болчихсон зүйл. «Бараа хоцорчихлоо.» Төлөвлөх биш, одоо шийдэх хэрэгтэй.</div></div><p class="nt"><b>Ялгах арга:</b> «болж магадгүй» гэж хэлж болж байвал эрсдэл, «болсон» гэж хэлж байвал асуудал.</p>
+</div></section>
+<section class="s onol" id="onol-2" data-g="2"><div class="in">
+<h3>2. Эрсдэлийн төрөл</h3><p>Төрлөөр нь ангилбал аль нэг талыг орхигдуулахгүй. Нарны станцын төсөл дээр ингэж харагдана.</p><table class="stack"><thead><tr><th>Төрөл</th><th>Юунаас үүсдэг вэ?</th><th>Нарны станцын жишээ</th></tr></thead><tbody><tr><td data-l="Төрөл"><b>Техникийн</b></td><td data-l="Юунаас үүсдэг вэ?">Шийдэл, тоног төхөөрөмж, барилгын байдал</td><td data-l="Нарны станцын жишээ">Дээвэр хавтангийн жинг даахгүй байх</td></tr><tr><td data-l="Төрөл"><b>Хугацааны</b></td><td data-l="Юунаас үүсдэг вэ?">Ажлууд бие биеэ хүлээх, хуваарь шахуу байх</td><td data-l="Нарны станцын жишээ">Угсралт хичээлийн үетэй давхцах</td></tr><tr><td data-l="Төрөл"><b>Санхүүгийн</b></td><td data-l="Юунаас үүсдэг вэ?">Үнэ, ханш, санхүүжилт өөрчлөгдөх</td><td data-l="Нарны станцын жишээ">Хавтангийн үнэ өсөх</td></tr><tr><td data-l="Төрөл"><b>Нийлүүлэлтийн</b></td><td data-l="Юунаас үүсдэг вэ?">Нийлүүлэгч, тээвэр, гааль</td><td data-l="Нарны станцын жишээ">Бараа хилээр удах</td></tr><tr><td data-l="Төрөл"><b>Хууль, зөвшөөрлийн</b></td><td data-l="Юунаас үүсдэг вэ?">Техникийн нөхцөл, зөвшөөрөл, гэрээ</td><td data-l="Нарны станцын жишээ">Сүлжээнд холбох зөвшөөрөл удаашрах</td></tr><tr><td data-l="Төрөл"><b>Хүний</b></td><td data-l="Юунаас үүсдэг вэ?">Ур чадвар, аюулгүй байдал, ажилтан солигдох</td><td data-l="Нарны станцын жишээ">Өндөрт ажиллаж байгаад осолдох</td></tr></tbody></table>
+</div></section>
+<section class="s onol" id="onol-3" data-g="2"><div class="in">
+<h3>3. ISO 31000 ба PMBOK 8 юугаараа ялгаатай вэ?</h3><div class="two tw"><div><p class="big">ISO 31000:2018</p><p><b>Байгууллагын түвшин.</b> Бүх төрлийн байгууллагад зориулсан удирдамж. Гэрчилгээ олгох шаардлага биш.</p><p><b>8 зарчим:</b></p><ul><li>бүх ажилтай нэгтгэх</li><li>бүтэцтэй, цогц байх</li><li>байгууллагадаа тохируулах</li><li>холбогдох хүмүүсийг оролцуулах</li><li>өөрчлөлтөд хурдан хариулах</li><li>байгаа хамгийн сайн мэдээлэлд тулгуурлах</li><li>хүн, соёлын нөлөөг тооцох</li><li>тасралтгүй сайжруулах</li></ul><p>Эдгээрийн зорилго нь үнэ цэнэ бий болгож, хамгаалах.</p></div>
+<div><p class="big">PMBOK Guide 8</p><p><b>Төслийн түвшин.</b> Нэг төслийг эхлэхээс дуусгах хүртэл удирдах практик. Төсөлдөө тохируулж хэрэглэнэ.</p><p><b>7 чиглэл:</b></p><ul><li>засаглал</li><li>хамрах хүрээ</li><li>хугацаа</li><li>санхүү</li><li>оролцогч талууд</li><li>нөөц</li><li><b>эрсдэл</b></li></ul><p>Эрсдэл нь бусад зургаан чиглэлтэй холбоотой. Бараа хоцроход хугацаа, мөнгө, хүмүүсийн ажил бүгд өөрчлөгдөнө.</p></div></div><p class="nt"><b>Хамтад нь:</b> сургууль ISO 31000-аар ямар эрсдэлийг хүлээж болохоо тогтооно. Төслийн баг PMBOK-оор тэр хүрээнд эрсдэлээ өдөр тутам удирдана.</p>
+</div></section>
+<section class="s onol" id="onol-4" data-g="2"><div class="in">
+<h3>4. Эрсдэлийг 6 процессоор удирдана</h3><p>Нэг удаа хийгээд орхидоггүй. Хяналтын үеэр шинэ эрсдэл гарвал 2-р алхам руу буцна.</p><table class="stack"><thead><tr><th>Процесс</th><th>Юу хийх вэ?</th><th>Юу гарах вэ?</th></tr></thead><tbody><tr><td data-l="Процесс"><b>1. Төлөвлөх</b></td><td data-l="Юу хийх вэ?">Хэн, хэзээ, ямар шалгуураар үнэлэхээ тохирно</td><td data-l="Юу гарах вэ?">Эрсдэлийн удирдлагын төлөвлөгөө</td></tr><tr><td data-l="Процесс"><b>2. Тодорхойлох</b></td><td data-l="Юу хийх вэ?">Юу болж магадгүйг бүх талаас нь бичнэ</td><td data-l="Юу гарах вэ?">Эрсдэлийн бүртгэл</td></tr><tr><td data-l="Процесс"><b>3. Шинжлэх</b></td><td data-l="Юу хийх вэ?">Оноо өгч эрэмбэлнэ, чухлыг нь мөнгөөр тооцно</td><td data-l="Юу гарах вэ?">Эрэмбэ, дундаж алдагдал</td></tr><tr><td data-l="Процесс"><b>4. Хариу төлөвлөх</b></td><td data-l="Юу хийх вэ?">Арга, эзэн, хугацаа, зардлыг сонгоно</td><td data-l="Юу гарах вэ?">Хариу арга хэмжээний төлөвлөгөө</td></tr><tr><td data-l="Процесс"><b>5. Хэрэгжүүлэх</b></td><td data-l="Юу хийх вэ?">Төлөвлөсөн арга хэмжээгээ авна</td><td data-l="Юу гарах вэ?">Багассан эрсдэл</td></tr><tr><td data-l="Процесс"><b>6. Хянах</b></td><td data-l="Юу хийх вэ?">Үр дүн, нөөц, шинэ эрсдэлийг шалгана</td><td data-l="Юу гарах вэ?">Шинэчилсэн бүртгэл</td></tr></tbody></table>
+</div></section>
+<section class="s onol" id="onol-5" data-g="2"><div class="in">
+<h3>5. Эрсдэлийг олж, зөв бичих</h3><p>Ганц хүн бүгдийг харж чадахгүй. Хэд хэдэн аргыг хослуулна.</p><div class="g"><div class="box"><b>Санаа цуглуулах</b>Багаараа «юу буруугаар эргэж болох вэ?» гэж асууж, шүүлгүй бичнэ.</div><div class="box"><b>Мэргэжилтнээс асуух</b>Инженер, цахилгаанчин, нягтлан өөр өөр эрсдэл хардаг.</div><div class="box"><b>Өмнөх төслөө харах</b>Ижил төсөл дээр юу тохиолдсоныг шалгана.</div><div class="box"><b>Шалгах хуудас</b>Дээрх 6 төрлөөр нэг бүрчлэн гүйлгэж асууна.</div></div>
+</div></section>
+<section class="s onol" id="onol-5b" data-g="2"><div class="in">
+<h3>5. Эрсдэлийг зөв бичиж, бүртгэх</h3><p style="margin-bottom:14px">Олсон эрсдэлээ <b>шалтгаан, эрсдэл, үр дагавар</b> гэж салгаж бичнэ. Шалтгааныг нь мэдвэл яаж урьдчилан сэргийлэх нь харагдана.</p>
+<div class="ch"><div class="box"><b>Шалтгаан</b>Гаалийн бичиг баримт дутуу учраас</div><div class="box"><b>Эрсдэл</b>бараа хоцорч,</div><div class="box"><b>Үр дагавар</b>угсралт хичээлийн үетэй давхцаж магадгүй</div></div>
+<p style="margin:26px 0 6px">Дараа нь <b>эрсдэлийн бүртгэлд</b> оруулна. Нэг мөр нь ийм байна:</p><table class="stack"><thead><tr><th>Эрсдэл</th><th>Магадлал × хохирол</th><th>Хариу арга хэмжээ</th><th>Эзэн</th><th>Хугацаа</th></tr></thead><tbody><tr><td data-l="Эрсдэл"><b>Бараа хоцрох</b></td><td data-l="Магадлал × хохирол">3 × 2 = 6, дунд</td><td data-l="Хариу арга хэмжээ">Бичиг баримтыг ачихаас өмнө шалгах</td><td data-l="Эзэн">Худалдан авалтын ахлах</td><td data-l="Хугацаа">5-р сарын 15</td></tr></tbody></table><p class="nt"><b>Эзэн нь нэг хүн байна.</b> Бүгд хариуцна гэвэл хэн ч хариуцахгүй.</p>
+</div></section>
+<section class="s onol" id="onol-6" data-g="2"><div class="in">
+<h3>6. Чанарын үнэлгээ: оноо өгч эрэмбэлэх</h3><p style="margin-bottom:20px">Олон эрсдэлээс алийг түрүүлж анхаарахаа мэдэхийн тулд магадлал, хохирлыг 1–5 оноогоор үнэлж, үржүүлнэ. Гулсуулаад үзээрэй.</p><div class="two"><div><label for="rp">Болох магадлал: <span id="vp">3</span><input id="rp" type="range" min="1" max="5" value="3"></label><label for="ri">Болвол гарах хохирол: <span id="vi">2</span><input id="ri" type="range" min="1" max="5" value="2"></label><p class="big" id="sc" aria-live="polite">3 × 2 = 6, дунд</p><p>1 бол маш бага, 5 бол маш их. 1–4 оноо бага, 5–9 дунд, 10–25 өндөр эрсдэл.</p></div>
+<div><div id="mx" aria-hidden="true"></div><p style="margin-top:8px"><small>Доошоо: магадлал багасна. Баруун тийш: хохирол ихэснэ.</small></p></div></div><div style="height:22px"></div><div class="g"><div class="box"><b>Бага, 1–4</b>Бүртгэлд үлдээж, үе үе ажиглана.</div><div class="box"><b>Дунд, 5–9</b>Эзэн томилж, хариу арга хэмжээг нь төлөвлөнө.</div><div class="box"><b>Өндөр, 10–25</b>Ажил эхлэхээс өмнө арга хэмжээ авна. Удирдлагад мэдэгдэнэ.</div></div>
+</div></section>
+<section class="s onol" id="onol-7" data-g="2"><div class="in">
+<h3>7. Тоон үнэлгээ: дундаж алдагдал (EMV)</h3><p style="margin-bottom:20px">Оноо нь эрэмбэ гаргадаг ч хэдэн төгрөг бэлдэхийг хэлдэггүй. Үүний тулд магадлалыг мөнгөн дүнгээр үржүүлнэ. Англиар Expected Monetary Value, товчоор EMV.</p><div class="two"><div><label for="ep">Болох магадлал: <span id="wp">20</span>%<input id="ep" type="range" min="10" max="100" step="10" value="20"></label><label for="el">Болвол алдах мөнгө: <span id="wl">10</span> сая ₮<input id="el" type="range" min="5" max="50" step="5" value="10"></label></div>
+<div><p class="big" id="em" aria-live="polite">20% × 10 = 2 сая ₮</p><div id="dots" aria-hidden="true"></div><p id="et">Ижил 10 төсөл хийвэл дунджаар 2-т нь тохиолдоно. Нийт 20 сая ₮ алдана, нэг төсөлд 2 сая ₮ ногдоно.</p></div></div><div class="g" style="margin-top:22px"><div class="box"><b>Аюул бол хасна</b>20% магадлалтай, 10 сая ₮ алдах бол дундаж нь −2 сая ₮.</div><div class="box"><b>Боломж бол нэмнэ</b>50% магадлалтай, 6 сая ₮ олох бол дундаж нь +3 сая ₮.</div></div><p class="nt"><b>Болгоомжлох зүйл:</b> EMV бол дундаж тоо, бодит алдагдал биш. Дээрх эрсдэл үнэхээр тохиолдвол 2 биш, 10 сая ₮ алдана. Тиймээс магадлал бага ч хохирол ихтэй эрсдэлийг тусад нь авч үзнэ.</p>
+</div></section>
+<section class="s onol" id="onol-8" data-g="2"><div class="in">
+<h3>8. Нөөц төсөв: хоёр төрлийн нөөц</h3><p>Эрсдэлд зориулсан мөнгийг төсөвтөө хоёр янзаар оруулна. Жишээ нь, 100 сая ₮-⁠ийн ажилд:</p>
+<div class="bd"><div><i style="width:88.5%">Ажлын зардал 100</i></div><div><i style="width:88.5%">100</i><i class="r" style="width:7.1%">8</i><span>Эрсдэлийн нөөц</span></div><div><i style="width:95.6%">Зардлын суурь 108</i><i class="m" style="width:4.4%">5</i><span>Удирдлагын нөөц</span></div></div>
+<p><b>Нийт төсөв: 100 + 8 + 5 = 113 сая ₮</b></p><div class="g" style="margin-top:22px"><div class="box"><b>Эрсдэлийн нөөц (contingency reserve)</b>Бидний <u>мэдэж байгаа</u> эрсдэлд зориулна. Дундаж алдагдлын нийлбэрээр тооцож болно. Зардлын суурьт багтана, төслийн менежер зарцуулна.</div><div class="box"><b>Удирдлагын нөөц (management reserve)</b>Хэн ч <u>урьдчилан мэдээгүй</u> зүйлд зориулна. Зардлын суурьт багтахгүй. Удирдлагын зөвшөөрлөөр зарцуулна.</div></div>
+</div></section>
+<section class="s onol" id="onol-9" data-g="2"><div class="in">
+<h3>9. Хариу арга хэмжээ: аюул</h3><p>Аюул, боломж тус бүрд 5 стратеги бий. Сонгохдоо арга хэмжээний зардал нь буурах алдагдлаас бага байх ёстой.</p><table class="stack"><thead><tr><th>Аюулын үед</th><th>Утга</th><th>Жишээ</th></tr></thead><tbody><tr><td data-l="Аюулын үед"><b>Зайлсхийх (avoid)</b></td><td data-l="Утга">Эрсдэлтэй ажлыг хийхгүй, төлөвлөгөөгөө өөрчлөх</td><td data-l="Жишээ">Салхи ихтэй хэсэгт хавтан тавихгүй</td></tr><tr><td data-l="Аюулын үед"><b>Бууруулах (mitigate)</b></td><td data-l="Утга">Магадлал эсвэл хохирлыг нь багасгах</td><td data-l="Жишээ">Гаалийн бичиг баримтаа эрт бэлдэх</td></tr><tr><td data-l="Аюулын үед"><b>Шилжүүлэх (transfer)</b></td><td data-l="Утга">Мөнгөн хохирлыг өөр талд үүрүүлэх</td><td data-l="Жишээ">Угсралтын ажлыг даатгуулах</td></tr><tr><td data-l="Аюулын үед"><b>Хүлээн зөвшөөрөх (accept)</b></td><td data-l="Утга">Ухамсартайгаар хүлээж, нөөц мөнгө бэлдэх</td><td data-l="Жишээ">Бага зэргийн үнийн өсөлтийг нөөцөөс төлөх</td></tr><tr><td data-l="Аюулын үед"><b>Дээш уламжлах (escalate)</b></td><td data-l="Утга">Багийн эрхээс хэтэрвэл дээд түвшинд гаргах</td><td data-l="Жишээ">Дүүргийн шийдвэр хүсэх</td></tr></tbody></table>
+</div></section>
+<section class="s onol" id="onol-9b" data-g="2"><div class="in">
+<h3>9. Хариу арга хэмжээ: боломж</h3><p>Сайн зүйл өөрөө болохыг хүлээхгүй. Магадлал, ашгийг нь нэмэхээр ажиллана.</p><table class="stack"><thead><tr><th>Боломжийн үед</th><th>Утга</th><th>Жишээ</th></tr></thead><tbody><tr><td data-l="Боломжийн үед"><b>Бүрэн ашиглах (exploit)</b></td><td data-l="Утга">Заавал биелүүлэхээр ажиллах</td><td data-l="Жишээ">Баталгаатай хямдралын үеэр захиалах</td></tr><tr><td data-l="Боломжийн үед"><b>Нэмэгдүүлэх (enhance)</b></td><td data-l="Утга">Магадлал эсвэл ашгийг нь өсгөх</td><td data-l="Жишээ">Тэтгэлгийн өргөдлөө сайжруулах</td></tr><tr><td data-l="Боломжийн үед"><b>Хуваалцах (share)</b></td><td data-l="Утга">Чадах түнштэй хамтрах</td><td data-l="Жишээ">Туршлагатай байгууллагатай хамт өргөдөл өгөх</td></tr><tr><td data-l="Боломжийн үед"><b>Хүлээн зөвшөөрөх (accept)</b></td><td data-l="Утга">Тусгай ажил хийхгүй, гарвал ашиглах</td><td data-l="Жишээ">Үнэ буувал хэмнэлтийг нь авах</td></tr><tr><td data-l="Боломжийн үед"><b>Дээш уламжлах (escalate)</b></td><td data-l="Утга">Багийн эрхээс том боломжийг дээш гаргах</td><td data-l="Жишээ">Дүүргийн бусад сургуульд санал болгох</td></tr></tbody></table>
+</div></section>
+<section class="s onol" id="onol-10" data-g="2"><div class="in">
+<h3>10. Хариу авсны дараа: хянах</h3><p>Арга хэмжээ авснаар эрсдэл алга болдоггүй. Үргэлж хоёр зүйлийг дахин шалгана.</p><div class="g"><div class="box"><b>Үлдэгдэл эрсдэл (residual)</b>Арга хэмжээ авсны дараа үлдсэн хэсэг. Бичиг баримтаа бэлдсэн ч тээвэр саатаж болно.</div><div class="box"><b>Хоёрдогч эрсдэл (secondary)</b>Арга хэмжээнээс өөрөөс нь үүссэн шинэ эрсдэл. Нийлүүлэгчээ солиход чанар нь өөр байж болно.</div></div><p style="margin:26px 0 8px"><b>Долоо хоног бүр асуух 4 асуулт:</b></p><ul><li>Бүртгэлд байгаа эрсдэлийн магадлал, хохирол өөрчлөгдсөн үү?</li><li>Анхааруулах шинж тэмдэг илэрсэн үү? Жишээ нь, нийлүүлэгч хариу өгөхгүй удах.</li><li>Эзэд нь төлөвлөсөн ажлаа хийсэн үү?</li><li>Нөөц мөнгө үлдсэн эрсдэлд хүрэх үү?</li></ul>
+</div></section>
+<section class="s keis yel" id="keis" data-g="3"><div class="in">
+<h2>Кейс: дээвэр дээрх нарны станц</h2>
+<p class="lead">Сургууль цахилгааны зардлаа бууруулахаар 50 кВт-ын нарны станц байгуулна. 4-р сард эхэлж, 9-р сард дуусгана. Угсралтыг зуны амралтаар хийнэ.</p>
+<h3>Ажлын зардал 200 сая ₮</h3>
+<div id="bar" aria-hidden="true"><i style="width:10%"></i><i style="width:55%"></i><i style="width:30%"></i><i style="width:5%"></i></div>
+<ul><li><span style="background:#14202b"></span>Бэлтгэл, зөвшөөрөл: <b>20 сая</b></li><li><span style="background:#153a7c"></span>Хавтан, тоног төхөөрөмж: <b>110 сая</b></li><li><span style="background:#b63a1e"></span>Угсралт, холболт: <b>60 сая</b></li><li><span style="background:#fff"></span>Туршилт, сургалт: <b>10 сая</b></li></ul>
+</div></section>
+<section class="s keis yel" id="keis-ersdel" data-g="3"><div class="in">
+<h2>Юу болж магадгүй вэ?</h2><p class="lead" style="margin-bottom:24px">Гурван аюул, нэг боломж олсон. Хувь нь болох магадлал.</p>
+<div class="g"><div class="box"><b>Дээвэр жинг даахгүй байх</b><strong>20%</strong>болвол 40 сая ₮ алдана</div><div class="box"><b>Бараа хоцрох</b><strong>40%</strong>болвол 10 сая ₮ алдана</div><div class="box"><b>Барааны үнэ өсөх</b><strong>50%</strong>болвол 8 сая ₮ алдана</div><div class="box"><b>Тэтгэлэг авах (боломж)</b><strong>40%</strong>болвол 15 сая ₮ олно</div></div>
+<p style="margin-top:16px"><small>Төслийн бүх тоо зохиомол. Харин Улаанбаатарын 49-р сургууль дээвэр дээрээ 72 нарны хавтантай нь бодит жишээ (<a href="https://ikon.mn/n/3kcp">ikon.mn, 2025.12.25</a>).</small></p>
+</div></section>
+<section class="s dasgal" id="dasgal" data-g="4"><div class="in">
+<h2>Дасгал: онолоо хэрэглэж, дүнгээ гарга</h2><p class="lead">Нийт 100 оноо. Онолын тест 40, кейсийн тооцоо 60 оноотой. Багаараа хариулаад төгсгөлд нь «Дүн гаргах» товчийг дарна.</p>
+<label for="q-team" style="margin-top:24px">Багийн нэр<input id="q-team" class="nm" autocomplete="off" maxlength="40"></label>
+<div class="g" style="margin-top:30px"><div class="box"><b>А хэсэг, 40 оноо</b>Онолын 8 асуулт. Тус бүр 5 оноо.</div><div class="box"><b>Б хэсэг, 60 оноо</b>Нарны станцын кейсийн тооцоо, 14 нүд.</div><div class="box"><b>Дүн</b>Оноо, үнэлгээ, дахин унших сэдэв гарна.</div></div>
+</div></section>
+<section class="s dasgal" id="test-1" data-g="4"><div class="in">
+<h3>А хэсэг. Онолын тест, 40 оноо</h3><p>8 асуулт, тус бүр 5 оноо. Нэг хариулт сонгоно.</p><div class="qz"></div>
+</div></section>
+<section class="s dasgal" id="test-2" data-g="4"><div class="in">
+<h3>А хэсэг. Онолын тест, үргэлжлэл</h3><div class="qz"></div>
+</div></section>
+<section class="s dasgal" id="tootsoo" data-g="4"><div class="in">
+<h3>Б хэсэг. Кейсийн тооцоо, 60 оноо</h3><p style="margin-bottom:14px">Эхлээд магадлал, мөнгөн дүнд ямар оноо өгөхийг эндээс харна.</p>
+<table class="sc"><thead><tr><th>Оноо</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead><tbody><tr><th>Магадлал, %</th><td>10 хүртэл</td><td>11–25</td><td>26–40</td><td>41–60</td><td>60-аас их</td></tr><tr><th>Мөнгө, сая ₮</th><td>5 хүртэл</td><td>10 хүртэл</td><td>20 хүртэл</td><td>35 хүртэл</td><td>35-аас их</td></tr></tbody></table>
+<h4>Оноо ба дундаж дүнг бод</h4><p>Эхний мөрийг жишээ болгож бөглөсөн. Үлдсэн нүд тус бүр 4 оноо.</p>
+<table class="stack"><thead><tr><th>Юу болж магадгүй вэ?</th><th>Өгөгдөл</th><th>Магадлалын оноо</th><th>Мөнгөний оноо</th><th>Үржвэр</th><th>Дундаж дүн, сая ₮</th></tr></thead><tbody id="tb"></tbody></table>
+</div></section>
+<section class="s dasgal" id="dun" data-g="4"><div class="in">
+<h3>Төсвөө гаргаж, дүнгээ үзээрэй</h3><p>Нүд тус бүр 6 оноо.</p>
+<p style="margin-bottom:16px">Гурван дундаж алдагдлыг нэмээд, тэтгэлгийн дундаж ашгийг хасна. Гарсан тоо бол <b>эрсдэлийн нөөц</b>. Дээр нь огт санаанд ороогүй зүйлд зориулж <b>10 сая ₮</b> нэмнэ.</p>
+<div class="sum"><div class="box"><label for="q-res">Эрсдэлийн нөөц, сая ₮<input id="q-res" inputmode="decimal" data-a="10"></label><em></em></div><div class="box"><label for="q-tot">Нийт төсөв, сая ₮<input id="q-tot" inputmode="decimal" data-a="220"></label><em></em></div></div>
+<div class="bt"><button id="chk" class="on">Дүн гаргах</button><button id="shw" aria-expanded="false" aria-controls="sol">Бодолтыг харах</button><button id="clr">Дахин эхлэх</button></div>
+<p id="msg" role="status" style="margin-top:14px;font-weight:600"></p>
+<div id="res" hidden><div><span id="rt"></span><strong id="rs"></strong><span id="rl"></span></div><div><p id="ra"></p><p id="rb"></p><p id="rw" style="margin-top:12px"></p></div></div>
+<p style="margin-top:14px"><small>Үнэлгээ: A 90–100, B 80–89, C 70–79, D 60–69, F 60-аас доош. Дүн зөвхөн энэ дэлгэцэд гарна, хаашаа ч илгээгдэхгүй.</small></p>
+<div id="sol" class="box" hidden><b>Бодолт</b>
+<p>Дээвэр: 2 × 5 = 10, өндөр. 20% × 40 = 8 сая ₮ алдана.</p><p>Бараа хоцрох: 3 × 2 = 6, дунд. 40% × 10 = 4 сая ₮ алдана.</p><p>Үнэ өсөх: 4 × 2 = 8, дунд. 50% × 8 = 4 сая ₮ алдана.</p><p>Тэтгэлэг: 3 × 3 = 9, сайн боломж. 40% × 15 = 6 сая ₮ олно.</p><p style="margin-top:10px">Эрсдэлийн нөөц: 8 + 4 + 4 − 6 = <span style="font-weight:800">10 сая ₮</span></p><p>Нийт төсөв: 200 + 10 + 10 = <span style="font-weight:800">220 сая ₮</span></p></div>
+</div></section>
+<section class="s heleltsuuleg dp" id="heleltsuuleg" data-g="5"><div class="in">
+<h2>Хэлэлцүүлэг: та менежер бол яах вэ?</h2>
+<p class="lead">Дээврийг инженерээр урьдчилан шалгуулж болно, зардал нь 3 сая ₮. Асуудлыг угсралтын үед мэдвэл 40 сая ₮ алдана. Эрт мэдвэл зургаа өөрчилж, алдагдлыг 10 сая ₮ болгож чадна. Магадлал нь 20% хэвээр.</p>
+<h3>Багаараа ярилцаарай</h3>
+<ul><li>Шалгуулах нь ашигтай юу? Тоогоор батал.</li><li>40 сая ₮ алдвал 10 сая ₮-⁠ийн нөөц хүрэх үү?</li><li>Энэ нь аюулын 5 стратегийн аль нь вэ, хэн хариуцах вэ?</li></ul>
+</div></section>
+<section class="s heleltsuuleg dp" id="songolt" data-g="5"><div class="in">
+<h2>Танай баг алийг сонгох вэ?</h2><p>Ярилцаж дууссаны дараа сонголтоо дарна. Тооцоо нь доор гарна.</p><div class="ck"><button id="no"><b>Шалгуулахгүй</b>3 сая ₮ хэмнээд, эрсдэлийг нь хүлээнэ.</button><button id="yes"><b>Шалгуулна</b>3 сая ₮ төлөөд, асуудлыг эрт мэднэ.</button></div>
+<div id="ans" role="status" hidden><p class="big" id="vt"></p>
+<div class="rw">Шалгуулахгүй: 20% × 40 = <b>8 сая ₮</b><div><i style="width:100%">8 алдагдал</i></div></div>
+<div class="rw">Шалгуулбал: 20% × 10 + 3 = <b>5 сая ₮</b><div><i style="width:25%">2</i><i style="width:37.5%">3 шалгалт</i></div></div>
+<p>Шалгуулах нь дунджаар 3 сая ₮-⁠өөр хямд. Энэ бол <b>бууруулах</b> стратеги: магадлал хэвээр, хохирол нь багассан. 40 сая ₮-⁠ийн алдагдлыг 10 сая ₮-⁠ийн нөөц дийлэхгүй байсан.</p>
+<p style="margin-top:14px">Харин хүний аюулгүй байдлыг ингэж мөнгөөр тооцож болохгүй. Өндөрт ажиллах хүнийг заавал хамгаална.</p></div>
+</div></section>
+<section class="s dugnelt yel" id="dugnelt" data-g="6"><div class="in">
+<h2>Дүгнэлт</h2><p class="lead">Эрсдэлийн удирдлага нь ирээдүйг таах ажил биш. Юу болж магадгүйг эрт харж, хэр чухлыг нь тооцож, болсон үед яахаа бэлдсэн байх ажил юм.</p>
+<h3>Өнөөдөр юу ойлгов?</h3>
+<ol><li><b>Эрсдэл бол асуудал биш</b>Эрсдэл болоогүй байгаа тул төлөвлөж амжина. Асуудал болсон хойно сонголт цөөн, зардал их.</li><li><b>Эрсдэлд сайн тал ч бий</b>Тэтгэлгийн боломж манай кейсийн дундаж алдагдлыг 16-аас 10 сая ₮ болгож бууруулсан.</li><li><b>Шалтгааныг нь бичвэл шийдэл харагдана</b>Шалтгаан, эрсдэл, үр дагавар, эзэн дөрвөөр бичнэ.</li><li><b>Оноо эрэмбэлнэ, EMV төсөвлөнө</b>Оноо нь алийг түрүүлэхийг, EMV нь хэдэн төгрөг бэлдэхийг хэлнэ.</li><li><b>Дундаж тоонд бүү хууртаарай</b>Дээврийн дундаж алдагдал 8 сая ₮ ч үнэхээр болвол 40 сая ₮. Нөөц 10 сая ₮ л байсан.</li><li><b>Эрт зарцуулсан мөнгө өөрийгөө нөхдөг</b>3 сая ₮-⁠ийн шалгалт хүлээгдэж буй алдагдлыг 6 сая ₮-⁠өөр бууруулсан.</li></ol>
+</div></section>
+<section class="s dugnelt yel" id="aldaa" data-g="6"><div class="in">
+<h3>Түгээмэл алдаа ба зөв арга</h3>
+<div class="g"><div class="box"><b>Бүртгэл хийгээд мартах</b>Долоо хоног бүр шинэчилж, шинэ эрсдэл нэмнэ.</div><div class="box"><b>«Баг хариуцна» гэж бичих</b>Эрсдэл бүрд нэг хүн, нэг хугацаа тавина.</div><div class="box"><b>Бүх эрсдэлтэй адил тэмцэх</b>Өндөр оноотойгоос нь эхэлнэ.</div><div class="box"><b>Аюулгүй байдлыг мөнгөөр жинлэх</b>Хүний амь нас, эрүүл мэндийг зардлаас үл хамааран хамгаална.</div></div>
+</div></section>
+<section class="s dugnelt yel" id="tugsgul" data-g="6"><div class="in">
+<h3>Дараагийн төсөлдөө хэрэглэх 5 алхам</h3>
+<ul class="fl"><li>Багаараа 15 минут сууж, 6 төрлөөр эрсдэлээ бич.</li><li>Магадлал, хохирлын оноог өгч, эхний гурвыг сонго.</li><li>Тэр гурвынхаа дундаж алдагдлыг бодож, нөөцөө тогтоо.</li><li>Стратеги, эзэн, хугацааг нь бич.</li><li>Долоо хоног бүр 10 минут бүртгэлээ шалга.</li></ul>
+<p class="lead" style="margin-top:44px"><b>Эрсдэлийг бүрэн арилгаж чадахгүй. Гэхдээ эрт харвал сонголт үлддэг.</b></p>
+<p class="lead" style="margin-top:12px"><b>Анхаарал тавьсанд баярлалаа. Асуулт байна уу?</b></p>
+<footer>Эх сурвалж: <a href="https://www.iso.org/standard/65694.html">ISO 31000:2018, Risk management: Guidelines</a>. <a href="https://www.pmi.org/standards/pmbok">PMI (2025), PMBOK® Guide, 8 дахь хэвлэл</a>. Кейсийн тоо зохиомол.</footer>
+</div></section>
+</main>
+<div id="ft"><button id="pv" aria-label="Өмнөх слайд">← Өмнөх</button><div><p id="nw" aria-live="polite"></p><div id="pg" aria-hidden="true"><i></i></div></div><button id="nx" class="on" aria-label="Дараагийн слайд">Дараах →</button></div>
+<script>{
+const $=i=>document.getElementById(i);
+$('tb').innerHTML=[['Бараа хоцрох (жишээ)','40%, 10 сая ₮ алдана',3,2,4,1],['Дээвэр жинг даахгүй байх','20%, 40 сая ₮ алдана',2,5,8,0,'roof'],['Барааны үнэ өсөх','50%, 8 сая ₮ алдана',4,2,4,0,'price'],['Тэтгэлэг авах (боломж)','40%, 15 сая ₮ олно',3,3,6,0,'grant']].map(([n,d,p,i,e,x,k])=>{
+ const f=(s,a,l)=>x?`<b>${a}</b>`:`<input id="q-${k}-${s}" inputmode="decimal" data-a="${a}" aria-label="${n}: ${l}"><em></em>`;
+ return `<tr><td data-l=""><b>${n}</b></td><td data-l="Өгөгдөл">${d}</td><td data-l="Магадлалын оноо">${f('p',p,'магадлалын оноо')}</td><td data-l="Мөнгөний оноо">${f('i',i,'мөнгөний оноо')}</td><td data-l="Үржвэр">${f('s',p*i,'үржвэр')}</td><td data-l="Дундаж дүн, сая ₮">${f('e',e,'дундаж дүн')}</td></tr>`}).join('');
+const QZ=[['Аль нь эрсдэл вэ?',['Бараа өчигдөр хоцорсон','Ханш өсөж магадгүй','Төсөв хэтэрсэн'],1,1],
+['Нэг төслийг удирдах практикт зориулсан нь аль вэ?',['ISO 31000','Аль нь ч биш','PMBOK Guide'],2,3],
+['Аль нь эрсдэлийг хамгийн зөв бичсэн бэ?',['Бичиг баримт дутуугаас бараа хоцорч, угсралт хойшилж магадгүй','Бараа хоцрох','Бид цагтаа амжихгүй байх'],0,5],
+['Магадлал 4, хохирол 3 оноотой эрсдэл ямар түвшинд орох вэ?',['Бага','Дунд','Өндөр'],2,6],
+['25% магадлалтай, 20 сая ₮ алдах эрсдэлийн дундаж алдагдал хэд вэ?',['5 сая ₮','20 сая ₮','45 сая ₮'],0,7],
+['Зардлын суурьт аль нь багтдаггүй вэ?',['Ажлын зардал','Удирдлагын нөөц','Эрсдэлийн нөөц'],1,8],
+['Угсралтын ажлыг даатгуулах нь ямар стратеги вэ?',['Зайлсхийх','Хүлээн зөвшөөрөх','Шилжүүлэх'],2,9],
+['Арга хэмжээ авсны дараа үлдсэн эрсдэлийг юу гэдэг вэ?',['Хоёрдогч эрсдэл','Үлдэгдэл эрсдэл','Удирдлагын эрсдэл'],1,10]];
+const fs=QZ.map(([t,o],i)=>`<fieldset id="f${i}"><legend>${i+1}. ${t}</legend>${o.map((x,k)=>`<label for="z${i}-${k}"><input type="radio" name="z${i}" id="z${i}-${k}" value="${k}">${x}</label>`).join('')}<em></em></fieldset>`);document.querySelectorAll('.qz').forEach((e,i)=>e.innerHTML=fs.slice(i*4,i*4+4).join(''));
+const q=[...document.querySelectorAll('.dasgal input[data-a]')],rd=[...document.querySelectorAll('.qz input')],mk=(e,c,t)=>{e.className=c;const m=e.matches('fieldset')?e.querySelector('em'):e.closest('td,.box').querySelector('em');m.className=c;m.textContent=t};
+let done=false,ask=false,wipe=false;
+const pickd=i=>document.querySelector(`input[name=z${i}]:checked`),blank=()=>q.filter(e=>!e.value.trim()).length+QZ.filter((_,i)=>!pickd(i)).length;
+const lock=b=>{for(const e of[...q,...rd,$('q-team')])e.disabled=b;$('chk').disabled=b;$('shw').disabled=!b};
+const state=()=>({v:Object.fromEntries([...q,$('q-team')].map(e=>[e.id,e.value])),r:rd.filter(e=>e.checked).map(e=>e.id),done}),save=()=>{try{localStorage.setItem('risk-ex',JSON.stringify(state()))}catch{}self.claude?.hot?.snapshot?.(state)};
+const grade=()=>{let a=0,b=0;const weak=[];QZ.forEach(([,o,k,t],i)=>{const c=pickd(i),ok=c&&+c.value===k;if(ok)a+=5;else weak.push(t);mk($('f'+i),ok?'y':'n',ok?'Зөв, 5 оноо':'Зөв хариулт: '+o[k])});
+ for(const e of q){const v=e.value.trim().replace(',','.').replace('−','-'),ok=v!==''&&Math.abs(Number(v))===+e.dataset.a;if(ok)b+=/res|tot/.test(e.id)?6:4;mk(e,ok?'y':'n',ok?'Зөв':'Зөв нь '+e.dataset.a)}
+ const s=a+b,g=s>=90?'A':s>=80?'B':s>=70?'C':s>=60?'D':'F';done=true;lock(true);$('rt').textContent=$('q-team').value.trim()||'Танай баг';$('rs').textContent=s+' / 100';$('rl').textContent='Үнэлгээ: '+g;$('ra').textContent=`Онолын тест: ${a} / 40`;$('rb').textContent=`Кейсийн тооцоо: ${b} / 60`;
+ $('rw').innerHTML=weak.length?'Дахин унших сэдэв: '+weak.map(t=>`<a href="#onol-${t}">${$('onol-'+t).querySelector('h3').textContent}</a>`).join(', '):'Онолын бүх асуултад зөв хариуллаа.';$('res').hidden=false;$('msg').textContent='';save()};
+$('chk').onclick=()=>{const n=blank();if(n&&!ask){ask=true;const f=QZ.findIndex((_,i)=>!pickd(i));$('msg').innerHTML=`${n} хариулт хоосон байна. <a href="#${f<0?'tootsoo':f<4?'test-1':'test-2'}">Буцаж бөглөх</a> эсвэл «Дүн гаргах»-ыг дахин дарвал хоосныг буруу гэж тооцно.`;return}grade();$('res').scrollIntoView({block:'center',inline:'nearest'})};
+const touch=e=>{ask=wipe=false;$('msg').textContent='';$('clr').textContent='Дахин эхлэх';save()};for(const e of[...q,...rd,$('q-team')])e.addEventListener('input',touch);
+const hideSol=()=>{$('sol').hidden=true;$('shw').setAttribute('aria-expanded',false);$('shw').textContent='Бодолтыг харах'};
+$('shw').onclick=()=>{if(!$('sol').hidden)return hideSol();$('sol').hidden=false;$('shw').setAttribute('aria-expanded',true);$('shw').textContent='Бодолтыг нуух'};
+$('clr').onclick=()=>{if(!wipe){wipe=true;$('clr').textContent='Бүх хариултыг арилгах уу?';return}wipe=ask=done=false;for(const e of q){e.value='';mk(e,'','')}for(const e of rd)e.checked=false;QZ.forEach((_,i)=>mk($('f'+i),'',''));$('q-team').value='';$('res').hidden=true;$('msg').textContent='';$('clr').textContent='Дахин эхлэх';hideSol();lock(false);save()};
+const load=d=>{if(!d?.v)return;for(const k in d.v)if($(k))$(k).value=d.v[k];for(const k of d.r||[])if($(k))$(k).checked=true;if(d.done)grade()};
+lock(false);let old;try{old=JSON.parse(localStorage.getItem('risk-ex'))}catch{}load(old);
+self.claude?.hot?.ready?self.claude.hot.ready(load):load(self.claude?.hot?.data);
+const score=()=>{const p=+$('rp').value,i=+$('ri').value,s=p*i;$('vp').textContent=p;$('vi').textContent=i;$('sc').textContent=`${p} × ${i} = ${s}, ${s>9?'өндөр':s>4?'дунд':'бага'}`;
+ let h='';for(let a=5;a;a--)for(let b=1;b<6;b++){const v=a*b;h+=`<i class="${v>9?'c':v>4?'b':'a'}${a===p&&b===i?' now':''}">${v}</i>`}$('mx').innerHTML=h};
+const emv=()=>{const p=+$('ep').value,l=+$('el').value,n=p/10,r=p*l/100;$('wp').textContent=p;$('wl').textContent=l;$('em').textContent=`${p}% × ${l} = ${r} сая ₮`;
+ $('dots').innerHTML=Array.from({length:10},(_,i)=>`<i class="${i<n?'h':''}"></i>`).join('');$('et').textContent=`Ижил 10 төсөл хийвэл дунджаар ${n} нь ийм алдагдалтай байна. Нийт ${n*l} сая ₮ алдана, нэг төсөлд ${r} сая ₮ ногдоно.`};
+$('rp').oninput=$('ri').oninput=score;$('ep').oninput=$('el').oninput=emv;score();emv();
+const pick=y=>{$('yes').classList.toggle('on',y);$('no').classList.toggle('on',!y);$('ans').hidden=false;$('vt').textContent=y?'Зөв сонголт, тоо нь ч баталж байна.':'Тоогоор харвал шалгуулах нь дээр.'};
+$('yes').onclick=()=>pick(true);$('no').onclick=()=>pick(false);
+const D=$('deck'),SL=[...document.querySelectorAll('.s')],L=[...document.querySelectorAll('nav a')];let cur=-1,hold=0;
+const nm=e=>e.querySelector('h1,h2,h3').textContent;
+const show=n=>{if(n===cur)return;cur=n;const e=SL[n],g=+e.dataset.g;L.forEach((a,i)=>{a.classList.toggle('on',i===g);i===g?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')});const v=L[g].parentNode;v.scrollLeft=L[g].offsetLeft-v.clientWidth/2+L[g].offsetWidth/2;
+ $('nw').textContent=`${n+1} / ${SL.length}${innerWidth>600?' · '+nm(e):''}`;document.querySelector('#pg i').style.width=(n+1)/SL.length*100+'%';$('pv').disabled=!n;$('nx').disabled=n===SL.length-1;try{history.replaceState(null,'','#'+e.id)}catch{}};
+const go=(n,fast)=>{n=Math.max(0,Math.min(SL.length-1,n));fast=fast||Math.abs(n-cur)>1;if(n!==cur)SL[n].scrollTop=0;D.scrollTo({left:n*D.clientWidth,behavior:fast?'instant':undefined});show(n);hold=Date.now()+600};
+const at=h=>SL.findIndex(e=>'#'+e.id===h);
+D.addEventListener('scroll',()=>{if(Date.now()>hold)show(Math.round(D.scrollLeft/D.clientWidth))},{passive:true});
+$('pv').onclick=()=>go(cur-1);$('nx').onclick=()=>go(cur+1);
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const n=at(a.getAttribute('href'));if(n>-1){e.preventDefault();go(n)}});
+addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.target.matches('input'))return;const k=e.key;if(k==='ArrowRight'||k==='PageDown'){e.preventDefault();go(cur+1)}else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();go(cur-1)}else if(k==='Home'){e.preventDefault();go(0)}else if(k==='End'){e.preventDefault();go(SL.length-1)}});
+let lw=0,edge=false;D.addEventListener('wheel',e=>{if(e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;const t=Date.now(),s=SL[cur],dn=e.deltaY>0,end=dn?s.scrollTop+s.clientHeight>=s.scrollHeight-2:s.scrollTop<=1;if(t-lw>180)edge=end;lw=t;if(edge&&end&&t>hold){e.preventDefault();edge=false;go(cur+(dn?1:-1))}},{passive:false});
+addEventListener('hashchange',()=>{const n=at(location.hash);if(n>-1&&n!==cur)go(n)});
+let wd=0;new ResizeObserver(()=>{if(D.clientWidth!==wd){wd=D.clientWidth;if(cur>-1)go(cur,true)}}).observe(D);
+go(Math.max(0,at(location.hash)),true);
+}</script>
+</body></html>
