@@ -1,153 +1,78 @@
 <!DOCTYPE html>
 <html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Эрсдэлийн удирдлагын дасгал</title>
-<meta name="claude:search" content="Төслийн эрсдэлийн удирдлагын дасгал. 5 асуулттай тест, 5 богино тооцоотой бөгөөд 100 оноогоор дүн гаргана.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;800&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#10181f);--ink:light-dark(#14202b,#eef3f6);--soft:light-dark(#edf1f3,#1c2831);--line:light-dark(#c3ccd2,#3c4b56);--sky:light-dark(#86cdf3,#17415f);--blue:light-dark(#1b4a9c,#9cc2ff);--red:light-dark(#c5301a,#ff917a);--ok:light-dark(#1c7444,#7fd6a3);--sun:#ffcb2e;--deep:#153a7c}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 Onest,system-ui,sans-serif;overflow-x:clip}
-section{padding:clamp(40px,6vw,80px) max(5vw,16px,(100% - 1160px)/2)}
-h1,h2,h3,h4,p{margin:0;text-wrap:balance}h1{font-size:clamp(34px,5.4vw,56px);line-height:1.05;font-weight:800}h2{font-size:clamp(32px,4.4vw,46px);line-height:1.08;font-weight:800;margin-bottom:14px}h3{font-size:clamp(22px,2.6vw,28px);line-height:1.2;font-weight:800;margin-top:56px;margin-bottom:14px}
-p{max-width:64ch}b{font-weight:800}.lead{font-size:clamp(18px,2vw,22px)}small{font-size:14px}a{color:inherit}
-.g{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}.box{background:var(--soft);padding:20px;border-radius:10px}.box b{display:block;font-size:20px;margin-bottom:4px}
-button,input{font:inherit;min-height:46px;border-radius:8px}button{border:2px solid currentColor;background:none;color:inherit;padding:8px 20px;font-weight:600;cursor:pointer}button:hover{text-decoration:underline}button.on{background:var(--sun);color:#14202b;border-color:var(--sun)}
-:focus-visible{outline:3px solid var(--red);outline-offset:3px}
-.yel{background:var(--sun);color:#14202b}.dp{background:var(--deep);color:#fff}.yel :focus-visible,.dp :focus-visible{outline-color:currentColor}
-table{width:100%;border-collapse:collapse}th,td{text-align:start;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:middle}th{font-size:15px}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
-@media(max-width:700px){.stack thead{display:none}.stack tr{display:grid;padding-block:14px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:5px 0 5px 10em}.stack td::before{content:attr(data-l);float:left;width:9.5em;margin-left:-10em;font-size:15px}.stack td:first-child{padding-left:0;font-size:20px}.stack td:first-child::before{display:none}}
-
-nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:4px max(5vw - 12px,4px,(100% - 1184px)/2)}
-nav a{flex:none;padding:10px 12px;text-decoration:none;font-size:16px;font-weight:600;border-radius:8px}nav a.on{background:var(--sun);color:#14202b}
-.nuur{background:var(--sky);padding-bottom:0}.nuur .lead{margin-top:16px;max-width:46ch}
-.nuur{overflow:clip}.nuur svg{display:block;position:relative;left:50%;translate:-50% 0;width:auto;max-width:none;margin:18px 0 0;height:clamp(270px,54vh,600px);aspect-ratio:12/5;overflow:visible}
-
-
-.aguulga ol{list-style:none;padding:0;margin:20px 0 0}.aguulga li a{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) auto;gap:4px 20px;padding:15px 0;border-bottom:1px solid var(--line);text-decoration:none;align-items:baseline}.aguulga li a:hover b{text-decoration:underline}.aguulga b{font-size:22px}
-@media(max-width:600px){.aguulga li a{grid-template-columns:minmax(0,1fr) auto}.aguulga li span:nth-child(2){grid-row:2;grid-column:1/-1}}
-
-
-.onol h3{scroll-margin-top:70px}.st{list-style:none;padding:0;display:grid;gap:3px;grid-template-columns:repeat(6,minmax(0,1fr));counter-reset:s}.st li{background:var(--deep);color:#fff;padding:16px 14px;counter-increment:s;font-size:17px}.st li::before{content:counter(s);display:block;font-size:34px;font-weight:800;color:var(--sun);line-height:1.1}
-@media(max-width:860px){.st{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:480px){.st{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.ch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}.ch .box{position:relative}.ch .box+.box::before{content:"→";position:absolute;left:-26px;top:50%;translate:0 -50%;font-size:22px;font-weight:800}
-@media(max-width:700px){.ch{grid-template-columns:1fr}.ch .box+.box::before{content:"↓";left:20px;top:-15px}}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px 56px;align-items:center}
-label{display:block;font-weight:600;margin-bottom:14px}input[type=range]{width:100%;accent-color:var(--blue);display:block}
-.big{font-size:clamp(28px,4vw,40px);font-weight:800;line-height:1.15}
-#mx{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;max-width:430px}#mx i{font-style:normal;font-weight:600;display:grid;place-items:center;height:54px;color:#14202b}#mx .a{background:#b9e0c4}#mx .b{background:#ffdc74}#mx .c{background:#f6a08d}#mx .now{outline:5px solid var(--ink);outline-offset:-3px;font-weight:800;font-size:24px}
-#dots{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;margin:14px 0}#dots i{aspect-ratio:1;background:var(--soft);border:2px solid var(--line);border-radius:5px}#dots .h{background:var(--red);border-color:var(--red)}
-.onol ul{margin:0 0 14px;padding-left:22px}.onol p+p{margin-top:8px}.onol table{margin-top:14px}.onol .g{margin-top:14px}.tp{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}.tp a{background:var(--soft);padding:9px 14px;border-radius:8px;text-decoration:none;font-size:16px;font-weight:600}.tp a:hover{text-decoration:underline}
-.onol .nt{margin-top:18px;background:var(--sun);color:#14202b;padding:14px 18px;border-radius:8px;max-width:none}.tw{align-items:start}.tw .big{margin-bottom:8px}
-.bd{margin:18px 0}.bd div{display:flex;gap:2px;align-items:center;margin-bottom:26px;position:relative}.bd i{font-style:normal;background:var(--deep);color:#fff;height:46px;display:flex;align-items:center;padding-left:10px;font-weight:600;white-space:nowrap}.bd .r{background:#b63a1e;padding:0;justify-content:center}.bd .m{background:var(--sun);color:#14202b;padding:0;justify-content:center}.bd span{position:absolute;right:0;top:48px;font-size:14px}
-
-
-#bar{display:flex;gap:3px;margin:12px 0}#bar i{height:64px;background:#14202b}#bar i:nth-child(2){background:var(--deep)}#bar i:nth-child(3){background:#b63a1e}#bar i:nth-child(4){background:#fff}
-.keis ul{list-style:none;padding:0;margin:0 0;display:grid;gap:8px 28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}.keis ul li{padding:0}.keis ul b{white-space:nowrap}.keis ul span{display:inline-block;width:14px;height:14px;margin-right:8px}
-.keis .box{background:#fff;color:#14202b}.box strong{display:block;font-size:34px;font-weight:800;line-height:1.15}.ex{border-top:3px solid #14202b;padding-top:20px;margin-top:40px}
-
-
-.dasgal input{width:100%;max-width:110px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 10px;font-size:18px;display:block}.dasgal input.y{border-color:var(--ok)}.dasgal input.n{border-color:var(--red)}
-.dasgal em{font-style:normal;font-size:14px;font-weight:600;display:block}.dasgal em.y{color:var(--ok)}.dasgal em.n{color:var(--red)}
-.bt{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.sum{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:end}.sum label{margin:0}.sum .box{flex:1 1 200px;max-width:270px}
-.dasgal .nm{max-width:360px}h4{font-size:21px;font-weight:800;margin:36px 0 8px}.qz{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));margin-top:18px}fieldset{border:2px solid var(--line);border-radius:10px;padding:8px 18px 14px;margin:0}fieldset.y{border-color:var(--ok)}fieldset.n{border-color:var(--red)}legend{font-weight:600;padding:0 6px;float:left;width:100%;margin:6px 0 8px -6px}fieldset label{clear:both;display:flex;gap:12px;align-items:center;min-height:44px;font-weight:400;margin:0;cursor:pointer}.dasgal fieldset input{width:22px;height:22px;min-height:0;flex:none;margin:0;accent-color:var(--blue)}
-#res{background:var(--sun);color:#14202b;border-radius:10px;padding:24px;margin-top:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px;align-items:center}#res[hidden]{display:none}#res span{display:block;font-weight:600;font-size:20px;overflow-wrap:anywhere}#rs{font-size:72px;line-height:1.05;font-weight:800}button:disabled{opacity:.5;cursor:default}
-#sol{margin-top:24px}#sol[hidden]{display:none}.sc td,.sc th{padding:8px 10px}
-
-
-.ck{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));margin-top:28px}.ck button{text-align:start;padding:20px 24px;font-weight:400}.ck button:hover{text-decoration:none;outline:3px solid #fff}.ck b{display:block;font-size:24px}
-#ans{margin-top:36px}.rw{margin:18px 0}.rw div{display:flex;margin-top:6px}.rw i{height:52px;font-style:normal;color:#14202b;background:var(--sun);display:flex;align-items:center;padding-left:12px;font-weight:600;white-space:nowrap}.rw i+i{background:#fff;margin-left:3px}
-
-.dugnelt ol{padding:0;margin:0 0;list-style:none;display:grid;gap:28px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr))}.dugnelt ol li{border-top:4px solid #14202b;padding-top:14px}.dugnelt ol li b{display:block;font-size:23px;line-height:1.2;margin-bottom:8px}.dugnelt .box{background:#fff;color:#14202b}.fl{margin:0 0;padding-left:22px;font-size:20px}.fl li{padding:5px 0}.dugnelt footer{margin-top:56px;font-size:15px}
-html,body{height:100%}body{display:flex;flex-direction:column;overflow:hidden}nav{flex:none;position:static}
-#deck{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;overscroll-behavior-x:contain}#deck::-webkit-scrollbar{display:none}
-.s{flex:0 0 100%;height:100%;overflow:hidden auto;scroll-snap-align:start;scroll-snap-stop:always;padding:clamp(22px,4.5vh,52px) max(5vw,16px)}.in{max-width:1160px;margin-inline:auto}.in>h3:first-child{margin-top:0;font-size:clamp(26px,3.2vw,38px)}.in h3{margin-top:34px}
-.nuur{padding-bottom:0;overflow:hidden}.nuur .in{height:100%;display:flex;flex-direction:column}.nuur svg{margin-top:auto;flex:none;align-self:flex-start;height:clamp(250px,56vh,680px)}
-.aguulga li a{padding:13px 0}.st,.ch,.g{align-items:stretch}.sc th{font-size:15px}
-#ft{flex:none;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:7px max(5vw - 12px,8px);border-top:1px solid var(--line);background:var(--bg)}#ft button:disabled{opacity:.35}#ft p{max-width:none;text-align:center;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#pg{height:5px;background:var(--line);margin-top:5px;border-radius:3px;overflow:hidden}#pg i{display:block;height:100%;background:var(--blue)}
-@media(min-width:1600px) and (min-height:850px){.s:not(.nuur) .in{zoom:1.22}}
-@media(max-width:600px){.sc{font-size:13px}.sc td,.sc th{padding:6px 4px;font-size:13px}#ft button{padding:8px 14px}}
-@media(prefers-reduced-motion:reduce){#deck{scroll-behavior:auto}}
-
-.cov{display:flex}.cov .in{margin-block:auto;width:100%}.cv{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px 72px;align-items:center}.cov h1{font-size:clamp(36px,5.2vw,60px)}.cov ol{list-style:none;padding:0;margin:26px 0 0}.cov li a{display:grid;grid-template-columns:minmax(0,7.6em) minmax(0,1fr);gap:2px 18px;padding:13px 0;border-top:1px solid #ffffff55;text-decoration:none;align-items:baseline}.cov li b{font-size:21px}.cov li a:hover b{text-decoration:underline}
-.mt div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:8px 0}.mt i{aspect-ratio:1;border-radius:6px}.mt .a{background:#62b87f}.mt .b{background:#ffcb2e}.mt .c{background:#f0684a}.mt span{display:block;font-size:15px;font-weight:600}.mt span:last-child{text-align:right}.one{max-width:860px}.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px 24px;margin-top:32px}.who label{margin:0}.dp input.nm{width:100%;max-width:none;margin-top:6px}.dp input.nm{background:#fff!important;color:#14202b!important;border-color:#fff!important}
-.skb{background:var(--sky);padding-bottom:0}.skb .in{min-height:100%;display:flex;flex-direction:column}.skb #bar,.skb ul{width:100%}.skb svg{display:block;position:relative;left:50%;translate:-50% 0;align-self:flex-start;flex:none;margin-top:auto;padding-top:10px;max-width:none;width:auto;height:clamp(200px,36vh,330px);aspect-ratio:12/5;overflow:visible}
-.qrw{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:24px 56px;align-items:center;margin-top:22px}.qr svg{display:block;width:100%;border:2px solid var(--line);border-radius:10px}.btn{display:inline-block;background:var(--sun);color:#14202b;padding:12px 22px;border-radius:8px;font-weight:600;text-decoration:none}.btn:hover{text-decoration:underline}.qrw ul{padding-left:20px;margin:22px 0 0}
-@media(max-width:800px){.cv,.qrw{grid-template-columns:1fr}.mt{max-width:300px}.qr{max-width:240px}.cov li a{grid-template-columns:1fr}}
-.ops{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));margin-top:24px}.ops button{text-align:start;padding:16px 20px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;align-items:center;font-weight:400}.ops button:hover{text-decoration:none;outline:3px solid #ffffff88}.ops b{font-size:21px;line-height:1.25}.ops span{grid-row:2}.ops strong{grid-row:1/3;grid-column:2;font-size:24px;font-weight:800;white-space:nowrap}.lf{margin-top:26px}#lb{height:16px;background:#ffffff33;border-radius:8px;overflow:hidden;margin:10px 0}#lb i{display:block;height:100%;width:100%;background:var(--sun);transition:width .25s}#rev[hidden]{display:none}
-.qz{grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}.bc{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:14px;align-items:center;margin:20px 0}.bc div{background:var(--deep);color:#fff;border-radius:10px;padding:16px 18px;text-align:center}.bc .hi{background:var(--sun);color:#14202b}.bc b{display:block;font-size:34px;line-height:1.2}.bc span{font-size:16px}.bc i{font-style:normal;font-size:34px;font-weight:800;text-align:center}@media(max-width:700px){.bc{grid-template-columns:1fr;gap:6px}}.sb{display:block;font-size:17px;margin-top:2px}.fx{font-size:26px!important;font-weight:800;white-space:nowrap}.sum .fx{display:block;margin:4px 0 8px}.sum .box{display:flex;flex-direction:column}.sum .box label{flex:1;display:flex;flex-direction:column}.sum .box .fx{margin-top:auto}.sum .box>small{margin-top:10px}.sum{align-items:stretch}.dasgal input:focus-visible{outline-color:var(--blue)}@media(max-width:700px){.big3 tr{grid-template-columns:auto minmax(0,1fr);gap:8px 16px;align-items:center}.big3 td,.big3 td:first-child{padding:0}.big3 td:first-child{grid-column:1/-1}.big3 td::before{display:none!important}}.fin{font-size:clamp(34px,5vw,60px);line-height:1.1;font-weight:800;max-width:20ch;margin:44px 0}.nt2{margin:16px 0 6px;background:var(--sun);color:#14202b;padding:12px 18px;border-radius:8px;max-width:none}.big3 td{font-size:20px}.sum label small{display:block;font-weight:400;margin:4px 0 8px}.sum .box{max-width:none;flex:1 1 280px}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10181f);--ink:light-dark(#14202b,#eef3f6);--soft:light-dark(#edf1f3,#1c2831);--line:light-dark(#b9c4cb,#465662);--blue:light-dark(#1b4a9c,#9cc2ff);--red:light-dark(#c5301a,#ff917a);--ok:light-dark(#1c7444,#7fd6a3);--sun:#ffcb2e;--deep:#153a7c}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 Onest,system-ui,sans-serif;display:flex;flex-direction:column}
+h1,h2,p{margin:0;text-wrap:balance}h1{font-size:clamp(34px,6vw,56px);line-height:1.06;font-weight:800}h2{font-size:clamp(25px,4vw,38px);line-height:1.18;font-weight:800}a{color:inherit}small{font-size:15px}
+button,input{font:inherit;color:inherit;border-radius:10px}button{cursor:pointer;background:none;border:2px solid currentColor;padding:11px 22px;font-weight:600;min-height:48px}button.go{background:var(--sun);border-color:var(--sun);color:#14202b}button:disabled{opacity:.35;cursor:default}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}.dp :focus-visible{outline-color:#fff}[hidden]{display:none!important}
+#top{flex:none;padding:12px max(5vw,16px) 0;display:flex;gap:14px;align-items:center;max-width:860px;width:100%;margin-inline:auto}#top span{font-weight:600;white-space:nowrap}#bar{flex:1;height:8px;background:var(--soft);border-radius:5px;overflow:hidden}#bar i{display:block;height:100%;background:var(--blue);transition:width .25s}
+main{flex:1;overflow-y:auto}main.dp{background:var(--deep);color:#fff}.in{max-width:860px;width:100%;margin:0 auto;padding:clamp(22px,5vh,52px) max(5vw,16px) 30px}.dp .in{min-height:100%;display:flex;flex-direction:column;justify-content:center}
+.tag{font-size:16px;font-weight:600;color:var(--blue);margin-bottom:8px}.sub{margin-top:12px;font-size:19px}.fx{font-size:clamp(30px,6vw,44px);font-weight:800;margin-top:16px}
+#op{display:grid;gap:12px;margin-top:26px}#op.num{grid-template-columns:1fr 1fr}#op button{text-align:start;border-color:var(--line);padding:15px 20px;min-height:62px;font-size:19px}#op.num button{font-size:24px;font-weight:800;text-align:center}#op button[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#14202b}@media(hover:hover){#op button:hover{border-color:var(--blue)}}
+#ft{flex:none;border-top:1px solid var(--line)}#ft div{max-width:860px;margin:0 auto;padding:10px max(5vw,16px);display:flex;justify-content:space-between;gap:12px}
+.who{display:grid;gap:18px 22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin:28px 0 24px}label{font-weight:600}input{display:block;width:100%;margin-top:6px;min-height:52px;padding:8px 14px;border:0;background:#fff;color:#14202b}
+.bt{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}.msg{font-weight:600;margin-top:12px}
+.card{background:var(--sun);color:#14202b;border-radius:14px;padding:24px}.card strong{display:block;font-size:clamp(58px,14vw,84px);line-height:1.05;font-weight:800}.card b{font-size:22px}
+.rv{list-style:none;padding:0;margin:14px 0 0}.rv li{padding:13px 0;border-top:1px solid var(--line)}.rv b{display:block}.y{color:var(--ok);font-weight:600}.n{color:var(--red);font-weight:600}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
-<nav aria-label="Хэсгүүд"><a href="#ehlel">Эхлэл</a><a href="#keis">Кейс</a><a href="#test-1">Онолын тест</a><a href="#tootsoo">Тооцоо</a><a href="#dun">Дүн</a></nav>
-<main id="deck" tabindex="-1">
-<section class="s cov dp" id="ehlel" data-g="0"><div class="in">
-<div class="one"><h1>Эрсдэлийн удирдлагын дасгал</h1><p class="lead" style="margin-top:16px">5 асуулт, 5 богино тооцоо. Зөв хариулт бүр 10 оноо. Төгсгөлд нь «Дүн гаргах» товчийг дарна.</p><div class="who"><label for="q-name">Магистрантын овог, нэр<input id="q-name" class="nm" autocomplete="name" maxlength="60"></label><label for="q-code">Оюутны код<input id="q-code" class="nm" autocomplete="off" autocapitalize="characters" maxlength="20"></label></div><p style="margin-top:22px"><small>Нэр, код, хариулт, дүн семинарын багт илгээгдэж, хичээлийн багшид дамжина. Дүнд зөвхөн эхний оролдлого тооцогдоно.</small></p><p style="margin-top:12px">Онолоо эргэж харах бол: <a href="/risk-seminar#onol">семинарын онол</a></p></div>
-</div></section>
-<section class="s keis yel" id="keis" data-g="1"><div class="in">
-<h2>Кейс: дээвэр дээрх нарны станц</h2><p class="lead" style="margin-bottom:24px">Сургууль дээвэр дээрээ 50 кВт-ын нарны станц байгуулна. Ажлын зардал 200 сая ₮, хугацаа 6 сар. Гурван аюул, нэг боломж олсон. Хувь нь болох магадлал.</p>
-<div class="g"><div class="box"><b>Дээвэр жинг даахгүй байх</b><strong>20%</strong>болвол 40 сая ₮ алдана</div><div class="box"><b>Бараа хоцрох</b><strong>40%</strong>болвол 10 сая ₮ алдана</div><div class="box"><b>Барааны үнэ өсөх</b><strong>50%</strong>болвол 8 сая ₮ алдана</div><div class="box"><b>Тэтгэлэг авах (боломж)</b><strong>40%</strong>болвол 15 сая ₮ олно</div></div>
-
-</div></section>
-<section class="s dasgal" id="test-1" data-g="2"><div class="in">
-<h3>Онолын тест, 50 оноо</h3><p>5 асуулт, тус бүр 10 оноо. Нэг хариулт сонгоно.</p><div class="qz"></div>
-</div></section>
-<section class="s dasgal" id="tootsoo" data-g="3"><div class="in">
-<h3>Эрсдэл бүрд хэдэн төгрөг бэлдэх вэ?</h3><p>Магадлалыг мөнгөөр нь үржүүлээрэй. Гарсан тоо бол дундаж алдагдал (EMV). Зөв хариулт бүр 10 оноо.</p><table class="stack big3"><thead><tr><th>Юу болж магадгүй вэ?</th><th>Үржүүл</th><th>Хариу, сая ₮</th></tr></thead><tbody id="tb"></tbody></table>
-</div></section>
-<section class="s dasgal" id="dun" data-g="4"><div class="in">
-<h3>Төслийн төсвийг гаргаарай</h3><p>Өмнөх хуудсанд бодсон тоонууд тань энд орж ирсэн. Зөв хариулт бүр 10 оноо.</p><div class="sum" style="margin-top:18px"><div class="box"><label for="q-res">1. Эрсдэлд нийт хэдэн төгрөг нөөцлөх вэ?<small>Гурван алдагдлыг нэмээд, тэтгэлгийг хасна. Тэтгэлэг бол орж ирэх мөнгө.</small><span class="fx" id="mem"></span><input id="q-res" inputmode="decimal" data-a="10" placeholder="сая ₮"></label><em></em><small>Нэр нь: эрсдэлийн нөөц (contingency reserve)</small></div><div class="box"><label for="q-tot">2. Төслийн нийт төсөв хэд болох вэ?<small>Ажлын зардал 200, дээр бодсон нөөц, санаанд ороогүй зүйлд зориулсан 10 сая ₮.</small><span class="fx" id="mem2"></span><input id="q-tot" inputmode="decimal" data-a="220" placeholder="сая ₮"></label><em></em><small>Сүүлийн 10 сая ₮: удирдлагын нөөц (management reserve)</small></div></div><div class="bt"><button id="chk" class="on">Дүн гаргах</button><button id="shw" aria-expanded="false" aria-controls="sol">Бодолтыг харах</button><button id="clr">Дахин эхлэх</button></div>
-<p id="msg" role="status" style="margin-top:14px;font-weight:600"></p>
-<div id="res" hidden><div><span id="rt"></span><strong id="rs"></strong><span id="rl"></span></div><div><p id="rd"></p><p id="ra"></p><p id="rb"></p><p id="rw" style="margin-top:12px"></p><p id="rx" role="status" style="font-weight:600;margin-top:12px"></p><button id="rs2" hidden style="margin:14px 10px 0 0">Дахин илгээх</button><button id="cpy" style="margin-top:14px">Дүнг хуулах</button></div></div>
-<p style="margin-top:14px"><small>Оролцооны дүн: 90–100 оноо 5, 80–89 оноо 4, 70–79 оноо 3, 60–69 оноо 2, 60-аас доош 1. Зөвхөн эхний оролдлого тооцогдоно. </small></p>
-<div id="sol" class="box" hidden><b>Бодолт</b><p>Дээвэр: 0.2 × 40 = 8 сая ₮ алдана.</p><p>Үнэ өсөх: 0.5 × 8 = 4 сая ₮ алдана.</p><p>Тэтгэлэг: 0.4 × 15 = 6 сая ₮ олно.</p><p>Эрсдэлийн нөөц: 4 + 8 + 4 − 6 = 10 сая ₮</p><p>Нийт төсөв: 200 + 10 + 10 = 220 сая ₮</p></div><p style="margin-top:22px"><a href="/risk-seminar#dugnelt">Семинар руу буцах</a></p>
-</div></section>
-</main>
-<div id="ft"><button id="pv" aria-label="Өмнөх слайд">← Өмнөх</button><div><p id="nw" aria-live="polite"></p><div id="pg" aria-hidden="true"><i></i></div></div><button id="nx" class="on" aria-label="Дараагийн слайд">Дараах →</button></div>
+<div id="top" hidden><span id="ct"></span><div id="bar"><i></i></div></div>
+<main id="m"><div class="in" id="v" aria-live="polite"></div></main>
+<div id="ft" hidden><div><button id="pv">← Өмнөх</button><button id="nx" class="go">Дараах →</button></div></div>
 <script>{
-const $=i=>document.getElementById(i);
-const T=["1. Эрсдэл гэж юу вэ?", "2. Эрсдэлийн төрөл", "3. ISO 31000 ба PMBOK 8 юугаараа ялгаатай вэ?", "4. Эрсдэлийг 6 процессоор удирдана", "5. Эрсдэлийг олж, зөв бичих", "6. Чанарын үнэлгээ: оноо өгч эрэмбэлэх", "7. Тоон үнэлгээ: дундаж алдагдал (EMV)", "8. Нөөц төсөв: хоёр төрлийн нөөц", "9. Хариу арга хэмжээ: аюул", "10. Хариу авсны дараа: хянах"];
-$('tb').innerHTML=[['Бараа хоцрох (жишээ)','Магадлал нь <b>40%</b>. Болвол <b>10 сая ₮</b> алдана.','0.4 × 10 =',4],['Дээвэр жинг даахгүй байх','Магадлал нь <b>20%</b>. Болвол <b>40 сая ₮</b> алдана.','0.2 × 40 =','roof'],['Барааны үнэ өсөх','Магадлал нь <b>50%</b>. Болвол <b>8 сая ₮</b> алдана.','0.5 × 8 =','price'],['Тэтгэлэг авах (боломж)','Магадлал нь <b>40%</b>. Авбал <b>15 сая ₮</b> орж ирнэ.','0.4 × 15 =','grant']].map(([n,t,d,k])=>`<tr><td data-l=""><b>${n}</b><span class="sb">${t}</span></td><td data-l="Үржүүл" class="fx">${d}</td><td data-l="Хариу, сая ₮">${k===4?'<b>4</b>':`<input id="q-${k}-e" inputmode="decimal" data-a="${{roof:8,price:4,grant:6}[k]}" aria-label="${n}, хариу сая төгрөгөөр"><em></em>`}</td></tr>`).join('');
-const mem=()=>{const g=k=>$('q-'+k).value.trim()||'…';$('mem').textContent=`4 + ${g('roof-e')} + ${g('price-e')} − ${g('grant-e')} = ?`;$('mem2').textContent=`200 + ${g('res')} + 10 = ?`};document.addEventListener('input',mem);
-const QZ=[['Аль нь эрсдэл вэ?',['Бараа өчигдөр хоцорсон','Ханш өсөж магадгүй','Төсөв хэтэрсэн'],1,1],
-['Аль нь сайн боломж вэ?',['Тэтгэлэг авч магадгүй','Бараа хоцорч магадгүй','Дээвэр ус алдаж магадгүй'],0,1],
-['Эрсдэлийн магадлал 3 оноо, хохирол 2 оноотой. Нийт оноо нь хэд вэ?',['5','6','32'],1,6],
-['Угсралтын ажлыг даатгуулах нь ямар арга вэ?',['Зайлсхийх','Хүлээн зөвшөөрөх','Шилжүүлэх'],2,9],
-['Эрсдэлийн эзэн хэн байх вэ?',['Нэг тодорхой хүн','Бүгд хамт','Хэн ч биш'],0,5]];
-const fs=QZ.map(([t,o],i)=>`<fieldset id="f${i}"><legend>${i+1}. ${t}</legend>${o.map((x,k)=>`<label for="z${i}-${k}"><input type="radio" name="z${i}" id="z${i}-${k}" value="${k}">${x}</label>`).join('')}<em></em></fieldset>`);document.querySelectorAll('.qz').forEach((e,i)=>e.innerHTML=fs.join(''));
-const q=[...document.querySelectorAll('.dasgal input[data-a]')],rd=[...document.querySelectorAll('.qz input')],mk=(e,c,t)=>{e.className=c;const m=e.matches('fieldset')?e.querySelector('em'):e.closest('td,.box').querySelector('em');m.className=c;m.textContent=t};
-let sent='',when='',done=false,ask=false,wipe=false;
-const pickd=i=>document.querySelector(`input[name=z${i}]:checked`),blank=()=>q.filter(e=>!e.value.trim()).length+QZ.filter((_,i)=>!pickd(i)).length;
-const lock=b=>{for(const e of[...q,...rd,$('q-name'),$('q-code')])e.disabled=b;$('chk').disabled=b;$('shw').disabled=!b};
-const state=()=>({v:Object.fromEntries([...q,$('q-name'),$('q-code')].map(e=>[e.id,e.value])),r:rd.filter(e=>e.checked).map(e=>e.id),done,when,sent}),save=()=>{try{localStorage.setItem('risk-ex2',JSON.stringify(state()))}catch{}self.claude?.hot?.snapshot?.(state)};
-const grade=()=>{let a=0,b=0;const weak=[];QZ.forEach(([,o,k,t],i)=>{const c=pickd(i),ok=c&&+c.value===k;if(ok)a+=10;else weak.push(t);mk($('f'+i),ok?'y':'n',ok?'Зөв, 10 оноо':'Зөв хариулт: '+o[k])});
- for(const e of q){const v=e.value.trim().replace(',','.').replace('−','-'),ok=v!==''&&Math.abs(Number(v))===+e.dataset.a;if(ok)b+=10;mk(e,ok?'y':'n',ok?'Зөв':'Зөв нь '+e.dataset.a)}
- const s=a+b,g=s>=90?5:s>=80?4:s>=70?3:s>=60?2:1;done=true;lock(true);when=when||new Date().toLocaleString('sv-SE').slice(0,16);$('rt').textContent=$('q-name').value.trim()+', '+$('q-code').value.trim().toUpperCase();$('rd').textContent='Дүн гарсан: '+when;$('rs').textContent=s+' / 100';$('rl').textContent='Оролцооны дүн: '+g+' / 5';$('ra').textContent=`Онолын тест: ${a} / 50`;$('rb').textContent=`Кейсийн тооцоо: ${b} / 50`;
- $('rw').innerHTML=weak.length?'Дахин унших сэдэв: '+weak.map(t=>`<a href="/risk-seminar#onol-${t}">${T[t-1]}</a>`).join(', '):'Онолын бүх асуултад зөв хариуллаа.';$('res').hidden=false;$('msg').textContent='';save();send()};
-const SM={ok:'Дүн бүртгэгдлээ.',again:'Таны эхний дүн бүртгэгдсэн байгаа. Энэ оролдлого дүнд тооцогдохгүй.'},told=t=>$('rx').textContent=t;
-let busy=false;const send=async()=>{$('rs2').hidden=true;if(sent)return told(SM[sent]);if(busy)return;busy=true;told('Дүнг илгээж байна…');try{const r=await fetch('/api/risk-result',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name:$('q-name').value,code:$('q-code').value,quiz:QZ.map((_,i)=>pickd(i)?+pickd(i).value:null),vals:Object.fromEntries(q.map(e=>[e.id,e.value]))}),signal:AbortSignal.timeout(30000)}),j=await r.json();if(!j.ok)throw 0;sent=j.first?'ok':'again';save();told(SM[sent])}catch{told('Дүн илгээгдсэнгүй. Интернэтээ шалгаад дахин илгээнэ үү.');$('rs2').hidden=false}busy=false};$('rs2').onclick=send;
-$('chk').onclick=()=>{if(!$('q-name').value.trim()||!$('q-code').value.trim()){$('msg').innerHTML='Эхлээд <a href="#ehlel">овог нэр, оюутны кодоо</a> бөглөнө үү.';return}const n=blank();if(n&&!ask){ask=true;const f=QZ.findIndex((_,i)=>!pickd(i));$('msg').innerHTML=`${n} хариулт хоосон байна. <a href="#${f<0?'tootsoo':'test-1'}">Буцаж бөглөх</a> эсвэл «Дүн гаргах»-ыг дахин дарвал хоосныг буруу гэж тооцно.`;return}grade();$('res').scrollIntoView({block:'center',inline:'nearest'})};
-const touch=e=>{ask=wipe=false;$('msg').textContent='';$('clr').textContent='Дахин эхлэх';save()};for(const e of[...q,...rd,$('q-name'),$('q-code')])e.addEventListener('input',touch);
-const hideSol=()=>{$('sol').hidden=true;$('shw').setAttribute('aria-expanded',false);$('shw').textContent='Бодолтыг харах'};
-$('shw').onclick=()=>{if(!$('sol').hidden)return hideSol();$('sol').hidden=false;$('shw').setAttribute('aria-expanded',true);$('shw').textContent='Бодолтыг нуух'};
-$('cpy').onclick=async()=>{const t=['Эрсдэлийн удирдлагын дасгал',$('rt').textContent,$('rs').textContent+', '+$('rl').textContent,$('ra').textContent,$('rb').textContent,$('rd').textContent].join('\n');try{await navigator.clipboard.writeText(t);$('cpy').textContent='Хуулсан'}catch{$('cpy').textContent='Хуулж чадсангүй, дэлгэцийн зураг аваарай'}setTimeout(()=>$('cpy').textContent='Дүнг хуулах',2500)};
-$('clr').onclick=()=>{if(!wipe){wipe=true;$('clr').textContent='Бүх хариултыг арилгах уу?';return}wipe=ask=done=false;for(const e of q){e.value='';mk(e,'','')}for(const e of rd)e.checked=false;QZ.forEach((_,i)=>mk($('f'+i),'',''));$('q-name').value=$('q-code').value=when=sent='';$('res').hidden=true;$('msg').textContent='';$('clr').textContent='Дахин эхлэх';hideSol();lock(false);save()};
-const load=d=>{if(!d?.v)return;for(const k in d.v)if($(k))$(k).value=d.v[k];for(const k of d.r||[])if($(k))$(k).checked=true;when=d.when||'';sent=d.sent||'';if(d.done&&$('q-name').value&&$('q-code').value)grade()};
-lock(false);let old;try{old=JSON.parse(localStorage.getItem('risk-ex2'))}catch{}load(old);
-self.claude?.hot?.ready?self.claude.hot.ready(load):load(self.claude?.hot?.data);
-mem();$("clr").addEventListener("click",mem);
-const D=$('deck'),SL=[...document.querySelectorAll('.s')],L=[...document.querySelectorAll('nav a')];let cur=-1,hold=0;
-const nm=e=>e.querySelector('h1,h2,h3').textContent;
-const show=n=>{if(n===cur)return;cur=n;const e=SL[n],g=+e.dataset.g;L.forEach((a,i)=>{a.classList.toggle('on',i===g);i===g?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')});const v=L[g].parentNode;v.scrollLeft=L[g].offsetLeft-v.clientWidth/2+L[g].offsetWidth/2;
- $('nw').textContent=`${n+1} / ${SL.length}${innerWidth>600?' · '+nm(e):''}`;document.querySelector('#pg i').style.width=(n+1)/SL.length*100+'%';$('pv').disabled=!n;$('nx').disabled=n===SL.length-1;try{history.replaceState(null,'','#'+e.id)}catch{}};
-const go=(n,fast)=>{n=Math.max(0,Math.min(SL.length-1,n));fast=fast||Math.abs(n-cur)>1;if(n!==cur)SL[n].scrollTop=0;D.scrollTo({left:n*D.clientWidth,behavior:fast?'instant':undefined});show(n);hold=Date.now()+600};
-const at=h=>SL.findIndex(e=>'#'+e.id===h);
-D.addEventListener('scroll',()=>{if(Date.now()>hold)show(Math.round(D.scrollLeft/D.clientWidth))},{passive:true});
-$('pv').onclick=()=>go(cur-1);$('nx').onclick=()=>go(cur+1);
-document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const n=at(a.getAttribute('href'));if(n>-1){e.preventDefault();go(n)}});
-addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.target.matches('input'))return;const k=e.key;if(k==='ArrowRight'||k==='PageDown'){e.preventDefault();go(cur+1)}else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();go(cur-1)}else if(k==='Home'){e.preventDefault();go(0)}else if(k==='End'){e.preventDefault();go(SL.length-1)}});
-let lw=0,edge=false;D.addEventListener('wheel',e=>{if(e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;const t=Date.now(),s=SL[cur],dn=e.deltaY>0,end=dn?s.scrollTop+s.clientHeight>=s.scrollHeight-2:s.scrollTop<=1;if(t-lw>180)edge=end;lw=t;if(edge&&end&&t>hold){e.preventDefault();edge=false;go(cur+(dn?1:-1))}},{passive:false});
-addEventListener('hashchange',()=>{const n=at(location.hash);if(n>-1&&n!==cur)go(n)});
-let wd=0;new ResizeObserver(()=>{if(D.clientWidth!==wd){wd=D.clientWidth;if(cur>-1)go(cur,true)}}).observe(D);
-go(Math.max(0,at(location.hash)),true);
-}</script>
-</body></html>
+const $=i=>document.getElementById(i),A='Онолын тест',B='Нарны станцын кейс. Ажлын зардал 200 сая ₮';
+// t: асуулт, s: тайлбар, f: томьёо, o: сонголт, k: зөв сонголтын дугаар, id: хүснэгтэд илгээх нэр, r: унших сэдэв, w: бодолт
+const Q=[
+{g:A,t:'Аль нь эрсдэл вэ?',o:['Бараа өчигдөр хоцорсон','Ханш өсөж магадгүй','Төсөв хэтэрсэн','Нийлүүлэгч гэрээгээ цуцалсан'],k:1,r:1,w:'Эрсдэл бол болоогүй, гэхдээ болж магадгүй зүйл.'},
+{g:A,t:'Аль нь сайн боломж вэ?',o:['Тэтгэлэг авч магадгүй','Бараа хоцорч магадгүй','Дээвэр ус алдаж магадгүй','Үнэ өсөж магадгүй'],k:0,r:1,w:'Болвол төсөлд ашигтай зүйл нь боломж.'},
+{g:A,t:'Эрсдэлийн магадлал 3 оноо, хохирол 2 оноотой. Нийт оноо нь хэд вэ?',o:['5','6','9','32'],num:1,k:1,r:6,w:'3 × 2 = 6'},
+{g:A,t:'Угсралтын ажлыг даатгуулах нь ямар арга вэ?',o:['Зайлсхийх','Хүлээн зөвшөөрөх','Шилжүүлэх','Бууруулах'],k:2,r:9,w:'Мөнгөн хохирлыг даатгал үүрнэ.'},
+{g:A,t:'Эрсдэлийн эзэн хэн байх вэ?',o:['Нэг тодорхой хүн','Бүгд хамт','Хэн ч биш','Хамгийн түрүүнд анзаарсан хүн'],k:0,r:5,w:'Бүгд хариуцна гэвэл хэн ч хариуцахгүй.'},
+{g:B,t:'Дээвэр даахгүй байх эрсдэлд хэдэн төгрөг бэлдэх вэ?',s:'Магадлал нь <b>20%</b>. Болвол <b>40 сая ₮</b> алдана.',f:'0.2 × 40 = ?',o:[8,20,40,80],num:1,u:1,k:0,id:'q-roof-e',r:7,w:'0.2 × 40 = 8 сая ₮'},
+{g:B,t:'Барааны үнэ өсөх эрсдэлд хэдэн төгрөг бэлдэх вэ?',s:'Магадлал нь <b>50%</b>. Болвол <b>8 сая ₮</b> алдана.',f:'0.5 × 8 = ?',o:[0.4,4,8.5,40],num:1,u:1,k:1,id:'q-price-e',r:7,w:'0.5 × 8 = 4 сая ₮'},
+{g:B,t:'Тэтгэлгийн боломжоос дунджаар хэдэн төгрөг орж ирэх вэ?',s:'Магадлал нь <b>40%</b>. Авбал <b>15 сая ₮</b> орж ирнэ.',f:'0.4 × 15 = ?',o:[0.6,1.5,6,60],num:1,u:1,k:2,id:'q-grant-e',r:7,w:'0.4 × 15 = 6 сая ₮'},
+{g:B,t:'Эрсдэлд нийт хэдэн төгрөг нөөцлөх вэ?',s:'Бараа хоцрох <b>4</b>, дээвэр <b>8</b>, үнэ өсөх <b>4</b> сая ₮ алдана. Тэтгэлгээс <b>6</b> сая ₮ орж ирнэ. Алдагдлуудаа нэмээд, орж ирэх мөнгөө хасна.',o:[6,10,16,22],num:1,u:1,k:1,id:'q-res',r:8,w:'4 + 8 + 4 − 6 = 10 сая ₮'},
+{g:B,t:'Төслийн нийт төсөв хэд болох вэ?',s:'Ажлын зардал <b>200</b>, эрсдэлийн нөөц <b>10</b>, санаанд ороогүй зүйлд зориулсан удирдлагын нөөц <b>10</b> сая ₮.',o:[200,210,220,240],num:1,u:1,k:2,id:'q-tot',r:8,w:'200 + 10 + 10 = 220 сая ₮'}];
+const T={1:'Эрсдэл гэж юу вэ?',5:'Эрсдэлийг олж, зөв бичих',6:'Оноогоор үнэлэх',7:'Дундаж алдагдал (EMV)',8:'Нөөц төсөв',9:'Хариу арга хэмжээ'};
+// алхмууд: s эхлэл, 0–7 асуулт, c баталгаажуулах, 8–9 асуулт, e төгсгөл, r дүн
+const ST=['s',0,1,2,3,4,5,6,7,'c',8,9,'e','r'],KEY='risk-ex3';
+let S={name:'',code:'',a:Array(10).fill(null),p:0,sent:'',when:''};
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&Array.isArray(o.a)&&o.a.length===10&&ST[o.p]!==undefined)S=o}catch{}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const to=p=>{S.p=p;save();draw();$('m').scrollTop=0};
+const lab=(q,i)=>q.u?`${q.o[i]} сая ₮`:q.o[i];
+// 9-р алхам (баталгаажуулах)-аас хойш эхний 8 хариулт руу, 10-р асуултаас 9 рүү буцахгүй
+const canBack=()=>{const x=ST[S.p];return typeof x==='number'?x>0&&x<8:x==='c'||x==='e'};
+let tm=0;
+const draw=()=>{clearTimeout(tm);const x=ST[S.p],v=$('v'),isQ=typeof x==='number';
+ $('m').className=x==='s'?'dp':'';$('top').hidden=x==='s'||x==='r';$('ft').hidden=!(isQ||x==='c'||x==='e');
+ const n=S.a.filter(y=>y!==null).length;$('ct').textContent=isQ?`${x+1} / 10`:`${n} / 10`;document.querySelector('#bar i').style.width=n*10+'%';
+ $('pv').disabled=!canBack();$('nx').hidden=!isQ;$('nx').disabled=isQ&&S.a[x]===null;
+ if(x==='s'){v.innerHTML=`<h1>Эрсдэлийн удирдлагын дасгал</h1><p class="sub">10 асуулт. Хариултаа дармагц дараагийн асуулт гарна. Нэг зөв хариулт 10 оноо.</p><div class="who"><label for="nm">Магистрантын овог, нэр<input id="nm" autocomplete="name" maxlength="60"></label><label for="cd">Оюутны код<input id="cd" autocomplete="off" autocapitalize="characters" maxlength="20"></label></div><div><button class="go" id="st">Эхлэх</button></div><p class="msg" id="ms" role="alert"></p><p style="margin-top:14px"><small>Нэр, код, хариулт, дүн семинарын багт илгээгдэж, хичээлийн багшид дамжина. Дүнд зөвхөн эхний оролдлого тооцогдоно.</small></p>`;
+  $('nm').value=S.name;$('cd').value=S.code;$('nm').oninput=$('cd').oninput=()=>{S.name=$('nm').value;S.code=$('cd').value;$('ms').textContent='';save()};
+  const go=()=>{if(!S.name.trim()||!S.code.trim()){$('ms').textContent='Овог нэр, оюутны кодоо бичнэ үү.';(S.name.trim()?$('cd'):$('nm')).focus();return}to(1)};$('st').onclick=go;$('nm').onkeydown=e=>{if(e.key==='Enter')$('cd').focus()};$('cd').onkeydown=e=>{if(e.key==='Enter')go()}}
+ else if(isQ){const q=Q[x];v.innerHTML=`<p class="tag">${q.g}</p><h2>${q.t}</h2>${q.s?`<p class="sub">${q.s}</p>`:''}${q.f?`<p class="fx">${q.f}</p>`:''}<div id="op" class="${q.num?'num':''}">${q.o.map((_,i)=>`<button aria-pressed="${S.a[x]===i}">${lab(q,i)}</button>`).join('')}</div>${x===8?'<p style="margin-top:16px"><small>Энэ асуултын хариуг дарсны дараа засах боломжгүй.</small></p>':''}`;
+  [...$('op').children].forEach((b,i,all)=>b.onclick=()=>{S.a[x]=i;save();all.forEach(y=>y.setAttribute('aria-pressed',y===b));clearTimeout(tm);$('nx').disabled=false;tm=setTimeout(()=>to(S.p+1),320)})}
+ else if(x==='c'){v.innerHTML='<h2>8 асуултад хариуллаа. 2 асуулт үлдлээ.</h2><p class="sub">Цааш үргэлжлүүлбэл эхний 8 хариултаа засах боломжгүй болно.</p><div class="bt"><button class="go" id="ok">Үргэлжлүүлэх</button></div>';$('ok').onclick=()=>to(S.p+1)}
+ else if(x==='e'){v.innerHTML='<h2>Бүх асуултад хариуллаа.</h2><p class="sub">Товчийг дармагц дүн гарч, шууд бүртгэгдэнэ.</p><div class="bt"><button class="go" id="ok">Дүн гаргах</button></div>';$('ok').onclick=()=>{S.when=new Date().toLocaleString('sv-SE').slice(0,16);to(S.p+1)}}
+ else result(v)};
+const result=v=>{const ok=Q.map((q,i)=>S.a[i]===q.k),a=ok.slice(0,5).filter(Boolean).length*10,b=ok.slice(5).filter(Boolean).length*10,s=a+b,g=s>=90?5:s>=80?4:s>=70?3:s>=60?2:1,who=`${S.name.trim()}, ${S.code.trim().toUpperCase()}`,weak=[...new Set(Q.filter((_,i)=>!ok[i]).map(q=>q.r))];
+ v.innerHTML=`<div class="card"><b>${esc(who)}</b><strong>${s} / 100</strong><b>Оролцооны дүн: ${g} / 5</b><p>Онолын тест ${a} / 50, тооцоо ${b} / 50. ${S.when}</p><p class="msg" id="rx" role="status"></p><div class="bt" style="margin-top:12px"><button id="re" hidden>Дахин илгээх</button><button id="cp">Дүнг хуулах</button></div></div>
+ ${weak.length?`<p class="sub">Дахин унших сэдэв: ${weak.map(t=>`<a href="/risk-seminar#onol-${t}" target="_blank" rel="noopener">${T[t]}</a>`).join(', ')}</p>`:'<p class="sub"><b>Бүх асуултад зөв хариуллаа. Сайн байна!</b></p>'}
+ <h2 style="margin-top:34px">Хариу, бодолт</h2><ul class="rv">${Q.map((q,i)=>`<li><b>${i+1}. ${q.t}</b>${ok[i]?`<span class="y">Зөв: ${lab(q,q.k)}</span>`:`<span class="n">Таных: ${lab(q,S.a[i])}. Зөв нь: ${lab(q,q.k)}</span>`}<br><small>${q.w}</small></li>`).join('')}</ul>
+ <p style="margin-top:16px"><small>Оролцооны дүн: 90–100 оноо 5, 80–89 оноо 4, 70–79 оноо 3, 60–69 оноо 2, 60-аас доош 1. Зөвхөн эхний оролдлого тооцогдоно.</small></p><div class="bt"><button id="cl">Дахин эхлэх</button></div>`;
+ $('cp').onclick=async()=>{try{await navigator.clipboard.writeText(`Эрсдэлийн удирдлагын дасгал\n${who}\n${s} / 100, оролцооны дүн ${g} / 5\n${S.when}`);$('cp').textContent='Хуулсан'}catch{$('cp').textContent='Дэлгэцийн зураг аваарай'}setTimeout(()=>{if($('cp'))$('cp').textContent='Дүнг хуулах'},2500)};
+ let w=false;$('cl').onclick=()=>{if(!w){w=true;$('cl').textContent='Бүх хариултыг арилгах уу?';return}S={name:S.name,code:S.code,a:Array(10).fill(null),p:0,sent:'',when:''};to(0)};
+ $('re').onclick=send;send()};
+const M={ok:'Дүн бүртгэгдлээ.',again:'Таны эхний дүн бүртгэгдсэн байгаа. Энэ оролдлого дүнд тооцогдохгүй.'};let busy=false;
+const send=async()=>{const say=t=>{if($('rx'))$('rx').textContent=t},re=h=>{if($('re'))$('re').hidden=h};re(true);if(S.sent)return say(M[S.sent]);say('Дүнг илгээж байна…');if(busy)return;busy=true;
+ try{const r=await fetch('/api/risk-result',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name:S.name,code:S.code,quiz:S.a.slice(0,5),vals:Object.fromEntries(Q.map((q,i)=>[q,i]).filter(([q])=>q.id).map(([q,i])=>[q.id,String(q.o[S.a[i]])]))}),signal:AbortSignal.timeout(30000)}),j=await r.json();if(!j.ok)throw 0;S.sent=j.first?'ok':'again';save();say(M[S.sent])}
+ catch{say('Дүн илгээгдсэнгүй. Интернэтээ шалгаад дахин илгээнэ үү.');re(false)}busy=false};
+$('pv').onclick=()=>{if(canBack())to(S.p-1)};$('nx').onclick=()=>{if(S.a[ST[S.p]]!==null)to(S.p+1)};
+draw();
+}</script></body></html>
