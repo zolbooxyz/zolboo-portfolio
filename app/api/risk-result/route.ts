@@ -1,5 +1,7 @@
 // Forwards seminar exercise answers to the Google Sheets collector (Apps Script web app).
-const SHEET_URL = process.env.RISK_SHEET_URL ?? "";
+const SHEET_URL =
+  process.env.RISK_SHEET_URL ??
+  "https://script.google.com/macros/s/AKfycbzBqJggl2N9tuCvRiOuK4MO8yMh1Fv7DayTZgFMfRRizJ0HFIcn26OWw-GqcuxERcax/exec";
 
 export async function POST(req: Request) {
   if (!SHEET_URL) return Response.json({ ok: false, error: "not_configured" }, { status: 503 });
