@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Risk Lab: дасгал ажил</title>
+<script>/* /risk-lab гэж нээгдсэн ч файлуудаа зөв олно */if(/\/risk-lab$/.test(location.pathname))document.write('<base href="/risk-lab/">')</script>
+<link rel="stylesheet" href="lab.css">
+<style>
+header{background:var(--navy);color:#fff;padding:1.1rem 1rem .9rem}
+.in{max-width:60rem;margin:auto}
+h1{font-size:1.35rem;margin:0;letter-spacing:-.02em}header p{margin:.25rem 0 0;color:#b5d0d9;font-size:.95rem;line-height:1.45}
+nav{background:var(--navy);position:sticky;top:0;z-index:5;padding:0 1rem .7rem}
+nav .in{display:flex;gap:.4rem;overflow-x:auto;scrollbar-width:none;padding:3px}
+nav button{flex:none;border:0;border-radius:.4rem;background:var(--navy2);color:#dbe7ec;padding:.5rem .8rem;min-height:2.75rem;font-weight:600;font-size:.92rem}
+nav button[aria-current=true]{background:var(--mint);color:var(--navy)}
+main{padding:1.3rem 1rem 3rem}h2{font-size:1.5rem;letter-spacing:-.02em;margin:0 0 .8rem;text-wrap:balance}
+.ft{display:flex;gap:.6rem;margin-top:1.8rem;flex-wrap:wrap}.ft .x{margin-left:auto}
+.foot{color:var(--mut);font-size:.88rem;line-height:1.5;margin-top:2rem;border-top:1px solid var(--line);padding-top:1rem}
+.foot button{background:none;border:0;padding:.5rem 0;color:var(--teal);text-decoration:underline}
+</style></head><body>
+<header><div class="in"><h1>Risk Lab: дасгал ажил</h1><p>Кейс: сургуулийн дээвэр дээр 50 кВт-ын нарны станц барих төсөл. Бүх тоо зохиомол.</p></div></header>
+<nav aria-label="Дасгалууд"><div class="in" id="n"></div></nav>
+<main class="in"><h2 id="h" tabindex="-1"></h2><div id="x" class="w"></div><div class="ft w"><button type="button" class="btn alt" id="pv">Өмнөх</button><button type="button" class="btn x" id="nx">Дараагийн дасгал</button></div>
+<div class="foot">Хариулт зөвхөн энэ төхөөрөмж дээр хадгалагдана. Хаашаа ч илгээгдэхгүй.<br><button type="button" id="rs">Бүх хариултаа арилгах</button></div></main>
+<script src="lab.js"></script><script>
+const E=[['vote','Эхний шийдвэр'],['sort','Эрсдэл үү, асуудал уу?'],['matrix','5 × 5 матриц'],['emv','3 саяар шалгуулах уу?'],['sprint','Эрсдэлийн бүртгэл'],['news','Шинэ мэдээ'],['pitch','Илтгэх хуудас'],['quiz','Шуурхай сорил'],['exit','Exit ticket']];
+const $=i=>document.getElementById(i);let c=0;
+$('n').innerHTML=E.map((e,i)=>`<button type="button" data-i="${i}">${i+1}. ${e[1]}</button>`).join('');
+function go(){const i=E.findIndex(e=>'#'+e[0]===location.hash);c=i<0?0:i;$('h').textContent=E[c][1];$('x').innerHTML='';RL.W[E[c][0]]($('x'),'s-');
+ document.querySelectorAll('nav button').forEach((b,j)=>{b.setAttribute('aria-current',j===c);if(j===c){const p=b.parentElement;p.scrollLeft=b.offsetLeft-p.offsetLeft-12}});$('pv').hidden=!c;$('nx').hidden=c===E.length-1;scrollTo(0,0)}
+const to=i=>{location.hash=E[i][0]};
+$('n').onclick=e=>{const b=e.target.closest('button');if(b)to(+b.dataset.i)};$('pv').onclick=()=>to(c-1);$('nx').onclick=()=>{to(c+1);$('h').focus({preventScroll:true})};
+$('rs').onclick=()=>{if(confirm('Бүх хариултаа арилгах уу?')){RL.store.clear('s-');go()}};
+onhashchange=go;go();
+</script></body></html>
