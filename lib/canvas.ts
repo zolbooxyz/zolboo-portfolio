@@ -29,12 +29,11 @@ export const NODES = {
   sys: { x: 1620, y: 820, w: 380, h: 340 },
   stack: { x: 2080, y: 820, w: 400, h: 340 },
   gateway: { x: 260, y: 1620, w: 80, h: 80 },
-  survey: { x: 460, y: 1300, w: 560, h: 220 },
   clinic: { x: 460, y: 1420, w: 560, h: 220 },
   uae: { x: 460, y: 1680, w: 560, h: 220 },
   merge: { x: 1100, y: 1620, w: 80, h: 80 },
-  insight: { x: 1300, y: 1300, w: 420, h: 460 },
-  journey: { x: 1600, y: 1470, w: 600, h: 380 },
+  study: { x: 1280, y: 1470, w: 500, h: 380 },
+  journey: { x: 1860, y: 1470, w: 600, h: 380 },
   contact: { x: 930, y: 2140, w: 420, h: 400 },
   end: { x: 1452, y: 2312, w: 56, h: 56 },
 } satisfies Record<string, Rect>;
@@ -51,10 +50,9 @@ export const NODE_LABEL: Partial<Record<NodeId, Bi>> = {
   mod: { mn: "Загвар", en: "Model" },
   sys: { mn: "Систем", en: "System" },
   stack: { mn: "Хэрэгслүүд", en: "Toolbox" },
-  survey: { mn: "Судалгаа", en: "Survey" },
   clinic: { mn: "Эмнэлгийн систем", en: "Clinic system" },
   uae: { mn: "UAE Motivation", en: "UAE Motivation" },
-  insight: { mn: "Судалгааны үр дүн", en: "Survey results" },
+  study: { mn: "Хичээлийн ажлууд", en: "Coursework" },
   journey: { mn: "Замнал", en: "Journey" },
   contact: { mn: "Холбоо барих", en: "Contact" },
 };
@@ -75,7 +73,7 @@ export const bounds = (ids: NodeId[]): Rect => {
 // where in-page anchors (#top, #work…) send the camera
 export const ANCHORS: Record<string, Rect> = {
   top: bounds(["intro", "intake", "portrait", "now"]),
-  work: bounds(["gateway", "clinic", "uae", "merge"]),
+  work: bounds(["gateway", "clinic", "uae", "merge", "study"]),
   journey: NODES.journey,
   contact: bounds(["merge", "contact", "end"]),
 };
@@ -100,6 +98,7 @@ export const ASSOCIATIONS: string[] = [
   "M1480 210 H1540",
   "M1480 530 H1540",
   "M2000 990 H2080",
+  "M1180 1660 H1280",
 ];
 
 // the token's loop: through the middle of each task on the main path
@@ -182,7 +181,7 @@ export const INTAKE = {
   },
 } as const;
 
-const PROJECT: Record<Want, NodeId> = { data: "ana", systems: "clinic", web: "uae" };
+const PROJECT: Record<Want, NodeId> = { data: "study", systems: "clinic", web: "uae" };
 const STEP: Record<Want, NodeId> = { data: "ana", systems: "mod", web: "req" };
 const EVIDENCE: Record<Want, NodeId> = { data: "stack", systems: "sys", web: "journey" };
 

@@ -27,7 +27,9 @@ export default function Button({ href, children, variant = "filled", className =
       )}
     </>
   );
-  if (href.startsWith("/")) return <Link href={href} className={cls}>{body}</Link>;
+  // static decks in public/ aren't app routes, so they need a full page load
+  const isStatic = href.startsWith("/risk-seminar") || href.endsWith(".html");
+  if (href.startsWith("/") && !isStatic) return <Link href={href} className={cls}>{body}</Link>;
   const external = /^https?:/.test(href);
   return (
     <a href={href} className={cls} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>

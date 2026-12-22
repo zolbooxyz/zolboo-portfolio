@@ -16,6 +16,7 @@ export const site = {
   nav: [
     { id: "top", label: { mn: "Нүүр", en: "Home" } },
     { id: "work", label: { mn: "Ажлууд", en: "Work" } },
+    { id: "study", href: "/study", label: { mn: "Хичээл", en: "Study" } },
     { id: "journey", label: { mn: "Замнал", en: "Journey" } },
     { id: "contact", label: { mn: "Холбоо", en: "Contact" } },
   ],
@@ -73,6 +74,7 @@ export const site = {
         id: "ana",
         name: { mn: "Шинжилгээ", en: "Analysis" },
         desc: { mn: "Өгөгдөл цуглуулж, статистикаар баталгаажуулна.", en: "Collect data, test it with statistics." },
+        example: { mn: "Судалгаа — 100 хариулагч, SPSS", en: "Survey — 100 respondents, SPSS" },
       },
       {
         id: "mod",
@@ -92,12 +94,6 @@ export const site = {
   projects: {
     title: { mn: "Сонгосон ажлууд", en: "Selected work" },
     items: [
-      {
-        slug: "survey",
-        name: { mn: "Витамин хэрэглээний судалгаа", en: "Supplement use survey" },
-        kind: { mn: "Өгөгдлийн шинжилгээ", en: "Data analysis" },
-        tags: ["SPSS", "Factor analysis", "Regression"],
-      },
       {
         slug: "clinic",
         name: { mn: "Гоо сайхны эмнэлгийн систем", en: "Beauty clinic system" },
@@ -142,6 +138,7 @@ export const site = {
       { date: "2026-05", month: { mn: "5-р сар", en: "May" }, title: { mn: "UAE Motivation", en: "UAE Motivation" }, sub: { mn: "Зөвлөх компанийн вэб", en: "Advisory firm website" } },
       { date: "2026-06", month: { mn: "6-р сар", en: "Jun" }, title: { mn: "zolboo.xyz v1", en: "zolboo.xyz v1" }, sub: { mn: "3D WebGL портфолио", en: "3D WebGL portfolio" } },
       { date: "2026-09", month: { mn: "9-р сар", en: "Sep" }, title: { mn: "Эмнэлгийн систем", en: "Clinic system" }, sub: { mn: "Захиалга, төлбөр, тайлан", en: "Bookings, payments, reports" } },
+      { date: "2026-12", month: { mn: "12-р сар", en: "Dec" }, title: { mn: "Хичээлийн 2 хамгаалалт", en: "2 course defences" }, sub: { mn: "SPSS судалгаа, эрсдэл", en: "SPSS survey, project risk" } },
     ],
   },
 

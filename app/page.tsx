@@ -1,9 +1,7 @@
-import type { Metadata } from "next";
+import ProcessCanvas from "@/components/canvas/ProcessCanvas";
 
-// Temporarily blank at the owner's request. The real home page is
-// components/canvas/ProcessCanvas; revert this commit to bring it back.
-export const metadata: Metadata = { title: { absolute: "zolboo.xyz" } };
-
+// Home = a process model of me (see lib/canvas.ts): infinite BPMN canvas on
+// desktop, the same nodes as a vertical flow on smaller screens.
 export default function Home() {
-  return <main className="min-h-screen" />;
+  return <ProcessCanvas />;
 }

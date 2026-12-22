@@ -13,8 +13,9 @@ import { site } from "@/lib/site";
 export default function Nav() {
   const { t, lang, toggle } = useLang();
   const [light, setLight] = useState(false);
-  const home = usePathname() === "/";
-  const [active, setActive] = useState(home ? "top" : "work");
+  const path = usePathname();
+  const home = path === "/";
+  const [active, setActive] = useState(home ? "top" : path.startsWith("/study") ? "study" : "work");
 
   useEffect(() => setLight(document.documentElement.classList.contains("light")), []);
 
@@ -53,9 +54,9 @@ export default function Nav() {
             return (
               <a
                 key={n.id}
-                href={home ? `#${n.id}` : `/#${n.id}`}
+                href={"href" in n ? n.href : home ? `#${n.id}` : `/#${n.id}`}
                 onClick={() => setActive(n.id)}
-                className={`relative rounded-full px-3 py-1.5 text-footnote font-semibold transition-colors md:px-5 ${on ? "text-ink" : "text-ink-2 hover:text-ink"}`}
+                className={`relative rounded-full px-3 py-1.5 text-footnote font-semibold transition-colors max-sm:px-2.5 md:px-5 ${n.id === "journey" ? "max-sm:hidden" : ""} ${on ? "text-ink" : "text-ink-2 hover:text-ink"}`}
               >
                 {on && (
                   <motion.span

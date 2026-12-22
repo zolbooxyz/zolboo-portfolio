@@ -10,6 +10,7 @@ import Portrait from "@/components/widgets/Portrait";
 import Now from "@/components/widgets/Now";
 import Journey from "@/components/widgets/Journey";
 import Contact from "@/components/widgets/Contact";
+import Study from "@/components/widgets/Study";
 import Stack from "@/components/widgets/Stack";
 import Intake from "@/components/canvas/Intake";
 import { CanvasCtx } from "@/components/canvas/CanvasContext";
@@ -193,6 +194,9 @@ export default function ProcessCanvas() {
                 <ProjectNode slug={id} index={i} />
               </Node>
             ))}
+            <Node id="study" className="md:col-span-2">
+              <Study index={2} className="h-full" />
+            </Node>
             <Node id="journey" className="md:col-span-2">
               <Journey index={3} className="h-full" />
             </Node>

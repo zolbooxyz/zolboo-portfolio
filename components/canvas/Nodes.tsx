@@ -125,7 +125,7 @@ export function StepNode({ i, index }: { i: number; index: number }) {
 }
 
 // BPMN collapsed sub-process ([+] marker): a project you can open
-export function ProjectNode({ slug, index }: { slug: "survey" | "clinic" | "uae"; index: number }) {
+export function ProjectNode({ slug, index }: { slug: "clinic" | "uae"; index: number }) {
   const { t } = useLang();
   const w = getWork(slug)!;
   const p = site.projects.items.find((it) => it.slug === slug)!;

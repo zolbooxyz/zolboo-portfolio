@@ -12,12 +12,15 @@ import StatCard from "@/components/ui/StatCard";
 import Pipeline from "@/components/case/Pipeline";
 import Flow from "@/components/case/Flow";
 import Sitemap from "@/components/case/Sitemap";
+import RiskMatrix from "@/components/study/RiskMatrix";
+import Button from "@/components/ui/Button";
 import SurveyStory from "@/components/case/SurveyStory";
 import ClinicSim from "@/components/case/ClinicSim";
 import { useLang } from "@/lib/LanguageContext";
+import { study as coursework } from "@/lib/study";
 import { work, type CaseStudy, type DiagramKind } from "@/lib/work";
 
-const DIAGRAMS: Record<DiagramKind, () => JSX.Element> = { pipeline: Pipeline, flow: Flow, sitemap: Sitemap };
+const DIAGRAMS: Record<DiagramKind, () => JSX.Element> = { pipeline: Pipeline, flow: Flow, sitemap: Sitemap, matrix: RiskMatrix };
 
 // Health "Summary" card colours, cycled per KPI
 const KPI: { icon: LucideIcon; text: string }[] = [
@@ -29,6 +32,8 @@ const KPI: { icon: LucideIcon; text: string }[] = [
 
 const UI = {
   back: { mn: "Бүх ажил", en: "All work" },
+  backStudy: { mn: "Хичээлийн ажлууд", en: "Coursework" },
+  course: { mn: "Хичээл", en: "Course" },
   about: { mn: "Төслийн тухай", en: "About this project" },
   role: { mn: "Үүрэг", en: "Role" },
   year: { mn: "Он", en: "Year" },
@@ -45,9 +50,13 @@ const UI = {
 export default function CaseStudyView({ study }: { study: CaseStudy }) {
   const { t } = useLang();
   const Diagram = DIAGRAMS[study.diagram.kind];
-  const nextStudy = work[(work.findIndex((w) => w.slug === study.slug) + 1) % work.length];
+  // coursework lives under /study, client and personal projects under /work
+  const base = study.course ? "/study" : "/work";
+  const list: CaseStudy[] = study.course ? coursework : work;
+  const nextStudy = list[(list.findIndex((w) => w.slug === study.slug) + 1) % list.length];
 
   const rows: [{ mn: string; en: string }, string][] = [
+    ...(study.course ? ([[UI.course, `${t(study.course.name)} · ${study.course.code}`]] as [typeof UI.course, string][]) : []),
     [UI.role, t(study.role)],
     [UI.year, study.year],
     [UI.status, t(study.status)],
@@ -57,8 +66,8 @@ export default function CaseStudyView({ study }: { study: CaseStudy }) {
     <>
       <Nav />
       <main className="mx-auto max-w-[1100px] px-4 pb-12 md:px-6">
-        <Link href="/#work" className="-ml-1 flex w-fit items-center text-body text-tint">
-          <ChevronLeft size={24} strokeWidth={2.4} /> {t(UI.back)}
+        <Link href={study.course ? "/study" : "/#work"} className="-ml-1 flex w-fit items-center text-body text-tint">
+          <ChevronLeft size={24} strokeWidth={2.4} /> {t(study.course ? UI.backStudy : UI.back)}
         </Link>
 
         {/* large title */}
@@ -67,6 +76,15 @@ export default function CaseStudyView({ study }: { study: CaseStudy }) {
             <div className="text-subhead font-semibold text-tint">{t(study.kind)}</div>
             <h1 className="mt-2 text-hero font-bold">{t(study.title)}</h1>
             <p className="mt-5 text-title-3 leading-[1.45] text-ink-2">{t(study.summary)}</p>
+            {study.links && (
+              <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+                {study.links.map((l, i) => (
+                  <Button key={l.href} href={l.href} variant={i ? "plain" : "filled"}>
+                    {t(l.label)}
+                  </Button>
+                ))}
+              </div>
+            )}
           </div>
 
           {/* Settings-style grouped list */}
@@ -94,7 +112,7 @@ export default function CaseStudyView({ study }: { study: CaseStudy }) {
         </div>
 
         {/* scrollytelling data story (survey only) */}
-        {study.slug === "survey" && <SurveyStory />}
+        {study.slug === "bam700" && <SurveyStory />}
         {study.slug === "clinic" && <ClinicSim />}
 
         {/* interactive model */}
@@ -119,7 +137,7 @@ export default function CaseStudyView({ study }: { study: CaseStudy }) {
             </Widget>
           ))}
 
-          <Widget index={8} className="p-6 md:p-7">
+          <Widget index={8} className={`p-6 md:p-7 ${study.next.length ? "" : "md:col-span-2"}`}>
             <SectionHeading>{t(UI.outcome)}</SectionHeading>
             <ul className="mt-4 space-y-3">
               {study.outcome.map((o) => (
@@ -132,7 +150,7 @@ export default function CaseStudyView({ study }: { study: CaseStudy }) {
               ))}
             </ul>
           </Widget>
-          <Widget index={9} className="p-6 md:p-7">
+          {study.next.length > 0 && <Widget index={9} className="p-6 md:p-7">
             <SectionHeading>{t(UI.next)}</SectionHeading>
             <ul className="mt-4 space-y-3">
               {study.next.map((o) => (
@@ -142,12 +160,12 @@ export default function CaseStudyView({ study }: { study: CaseStudy }) {
                 </li>
               ))}
             </ul>
-          </Widget>
+          </Widget>}
         </div>
 
         {/* next project — grouped row with chevron */}
         <GroupedList className="mt-4">
-          <ListRow href={`/work/${nextStudy.slug}`}>
+          <ListRow href={`${base}/${nextStudy.slug}`}>
             <div className="label">{t(UI.nextCase)}</div>
             <div className="text-body font-semibold">{t(nextStudy.title)}</div>
           </ListRow>

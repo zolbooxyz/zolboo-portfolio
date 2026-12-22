@@ -18,8 +18,7 @@ const STEPS: { name: Bi; metric?: string; what: Bi; why: Bi; done: boolean }[] =
   { name: L("Найдвартай байдал", "Reliability"), metric: "α .779–.949", what: L("4 бүлэг асуултын Cronbach α-г шалгасан.", "Checked Cronbach's α for four question groups."), why: L("Хэмжүүр тогтвортой эсэхийг батлах.", "Prove each measure is consistent."), done: true },
   { name: L("Хамаарал", "Correlation"), metric: "ρ", what: L("Spearman корреляцаар хувьсагчдын холбоог шалгасан.", "Spearman correlation between variables."), why: L("Эрэмбэт өгөгдөлд тохирох арга.", "The right test for ordinal data."), done: true },
   { name: L("Регресс", "Regression"), metric: "R² .361", what: L("Загвар хэлбэлзлийн 36.1%-ийг тайлбарласан.", "The model explains 36.1% of the variance."), why: L("Юу нь хамгийн их нөлөөлдгийг тоогоор харуулах.", "Show in numbers what matters most."), done: true },
-  { name: L("χ² тест", "χ² test"), what: L("Бүлэг × тогтмол хэрэглээ.", "Group × regular use."), why: L("Бүлгүүдийн ялгааг шалгах.", "Test differences between groups."), done: false },
-  { name: L("Нээлттэй асуулт", "Open answers"), what: L("Чөлөөт хариултуудыг ангилж кодлох.", "Categorise and code free-text answers."), why: L("Тоонд баригдаагүй санааг олох.", "Catch what the numbers miss."), done: false },
+  { name: L("Тайлан", "Report"), what: L("Үр дүнг тайлан, дүгнэлт болгож бичсэн.", "Wrote the results up as a report with conclusions."), why: L("Тоог шийдвэрт ашиглах хэлбэрт оруулах.", "Turn numbers into something you can decide on."), done: true },
 ];
 
 export default function Pipeline() {

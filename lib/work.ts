@@ -3,7 +3,7 @@ import type { Bi } from "./site";
 
 export type Stat = { value: string; label: Bi };
 export type Section = { id: string; heading: Bi; body: Bi[] };
-export type DiagramKind = "pipeline" | "flow" | "sitemap";
+export type DiagramKind = "pipeline" | "flow" | "sitemap" | "matrix";
 
 export type CaseStudy = {
   slug: string;
@@ -19,81 +19,14 @@ export type CaseStudy = {
   sections: Section[];
   outcome: Bi[];
   next: Bi[];
+  // coursework only (lib/study.ts)
+  course?: { code: string; name: Bi };
+  links?: { label: Bi; href: string }[];
 };
 
 const L = (mn: string, en: string): Bi => ({ mn, en });
 
 export const work: CaseStudy[] = [
-  {
-    slug: "survey",
-    title: L("Витамин хэрэглээний судалгаа", "Supplement use survey"),
-    kind: L("Өгөгдлийн шинжилгээ", "Data analysis"),
-    year: "2026",
-    role: L("Багийн гишүүн · SPSS шинжилгээ", "Team member · SPSS analysis"),
-    status: L("Явцад · 6 шинжилгээ дууссан", "In progress · 6 analyses done"),
-    summary: L(
-      "Эрүүл мэндийн бүтээгдэхүүний компанийн захиалгаар жирэмсэн, хөхүүл эхчүүдийн витамин хэрэглээг судалж, юу нь худалдан авалтад нөлөөлдгийг статистикаар тайлбарласан.",
-      "For a health-products company, we surveyed pregnant and nursing mothers on supplement use and used statistics to explain what drives buying.",
-    ),
-    stats: [
-      { value: "100", label: L("хариулагч", "respondents") },
-      { value: ".917", label: L("KMO", "KMO") },
-      { value: "2", label: L("фактор", "factors") },
-      { value: ".361", label: L("регрессийн R²", "regression R²") },
-    ],
-    tools: ["SPSS 27", "Google Forms"],
-    diagram: {
-      kind: "pipeline",
-      title: L("Шинжилгээний дамжлага", "Analysis pipeline"),
-      hint: L("Алхам бүр дээр дарж юу, яагаад хийснийг үзээрэй", "Click a step to see what was done and why"),
-    },
-    sections: [
-      {
-        id: "problem",
-        heading: L("Асуудал", "Problem"),
-        body: [
-          L(
-            "Компани эхчүүдийн витамин хэрэглээний зуршил, тэдний шийдвэрт юу нөлөөлдгийг мэдэхийг хүссэн. Түүхий хариултууд Google Forms дээр 100 мөр болж ирсэн ч дүгнэлт гаргах боломжгүй байв.",
-            "The company wanted to know mothers' supplement habits and what shapes their decisions. The raw answers came in as 100 Google Forms rows — no conclusions yet.",
-          ),
-        ],
-      },
-      {
-        id: "approach",
-        heading: L("Арга", "Approach"),
-        body: [
-          L(
-            "Өгөгдлийг SPSS руу оруулж цэвэрлээд, эхлээд давтамж, олон хариулттай асуултуудаар ерөнхий зургийг гаргасан. Дараа нь олон асуултыг цөөн хүчин зүйл болгож бууруулах фактор шинжилгээ хийж, найдвартай байдлыг шалгаад, хамаарлыг корреляц ба регрессээр тайлбарласан.",
-            "We imported and cleaned the data in SPSS, built the big picture with frequencies and multiple-response sets, reduced many questions to a few factors, checked reliability, then explained relationships with correlation and regression.",
-          ),
-          L(
-            "\"Аль нь ч биш\" гэж хариулсан 26 хүнийг хасалгүй, жирэмслэхээр төлөвлөж буй гэж үзсэн. Асуулгыг зөвхөн зорилтот бүлэгт илгээсэн.",
-            "We kept the 26 \"none of these\" respondents and treated them as planning a pregnancy, since the survey only went to the target group.",
-          ),
-        ],
-      },
-      {
-        id: "insight",
-        heading: L("Гол олдвор", "Key findings"),
-        body: [
-          L(
-            "KMO .917 нь асуултууд фактор шинжилгээнд маш тохиромжтойг харуулсан бөгөөд хариултууд 2 үндсэн хүчин зүйлд бүлэглэгдсэн. Регрессийн загвар хамааран хувьсагчийн хэлбэлзлийн 36.1%-ийг тайлбарласан (N = 99). Худалдан авах, санал болгох сонирхолд зөвхөн мэдээлэл авах сонирхол статистикийн ач холбогдолтой нөлөөлсөн (β = .543).",
-            "A KMO of .917 showed the items were excellent for factor analysis; answers grouped into 2 underlying factors. The regression model explained 36.1% of the variance in the outcome (N = 99). Only interest in the brand's information had a significant effect on interest in buying and recommending (β = .543).",
-          ),
-        ],
-      },
-    ],
-    outcome: [
-      L("6 шинжилгээний хэсэг дууссан: давтамж, олон хариулт, фактор, Cronbach α, Spearman, регресс", "6 analysis sections done: frequencies, multiple response, factor, Cronbach α, Spearman, regression"),
-      L("Багт зориулсан хураангуй баримт бичиг", "A summary document for the team"),
-    ],
-    next: [
-      L("Бүлэг × тогтмол хэрэглээний χ² тест", "χ² test: group × regular use"),
-      L("Нээлттэй асуултын хариуг кодлох", "Code the open-ended answers"),
-      L("Эцсийн дүгнэлт, санал зөвлөмж", "Final conclusions and recommendations"),
-    ],
-  },
-
   {
     slug: "clinic",
     title: L("Гоо сайхны эмнэлгийн систем", "Beauty clinic management system"),
