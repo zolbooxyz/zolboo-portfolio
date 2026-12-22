@@ -125,12 +125,12 @@ export const site = {
       { value: ".917", label: { mn: "KMO", en: "KMO" } },
       { value: "2", label: { mn: "фактор", en: "factors" } },
     ],
-    r2: 0.443,
+    r2: 0.361,
     r2Label: { mn: "Регрессийн R²", en: "Regression R²" },
     // Activity-style rings — every value is a true 0–1 proportion
     rings: [
       { key: "kmo", value: 0.917, shown: ".917", label: { mn: "KMO", en: "KMO" } },
-      { key: "r2", value: 0.443, shown: ".443", label: { mn: "R²", en: "R²" } },
+      { key: "r2", value: 0.361, shown: ".361", label: { mn: "R²", en: "R²" } },
       { key: "progress", value: 7 / 9, shown: "7/9", label: { mn: "Явц", en: "Progress" } },
     ],
   },

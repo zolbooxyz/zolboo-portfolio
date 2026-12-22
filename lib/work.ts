@@ -39,7 +39,7 @@ export const work: CaseStudy[] = [
       { value: "100", label: L("хариулагч", "respondents") },
       { value: ".917", label: L("KMO", "KMO") },
       { value: "2", label: L("фактор", "factors") },
-      { value: ".443", label: L("регрессийн R²", "regression R²") },
+      { value: ".361", label: L("регрессийн R²", "regression R²") },
     ],
     tools: ["SPSS 27", "Google Forms"],
     diagram: {
@@ -67,8 +67,8 @@ export const work: CaseStudy[] = [
             "We imported and cleaned the data in SPSS, built the big picture with frequencies and multiple-response sets, reduced many questions to a few factors, checked reliability, then explained relationships with correlation and regression.",
           ),
           L(
-            "\"Аль нь ч биш\" гэж хариулсан 26 хүнийг хасалгүй үлдээсэн — витамин хэрэглэдэггүй хүмүүс бас хэрэгтэй мэдээлэл.",
-            "We kept the 26 \"none of these\" respondents — people who don't take supplements are data too.",
+            "\"Аль нь ч биш\" гэж хариулсан 26 хүнийг хасалгүй, жирэмслэхээр төлөвлөж буй гэж үзсэн. Асуулгыг зөвхөн зорилтот бүлэгт илгээсэн.",
+            "We kept the 26 \"none of these\" respondents and treated them as planning a pregnancy, since the survey only went to the target group.",
           ),
         ],
       },
@@ -77,8 +77,8 @@ export const work: CaseStudy[] = [
         heading: L("Гол олдвор", "Key findings"),
         body: [
           L(
-            "KMO .917 нь асуултууд фактор шинжилгээнд маш тохиромжтойг харуулсан бөгөөд хариултууд 2 үндсэн хүчин зүйлд бүлэглэгдсэн. Регрессийн загвар хамааран хувьсагчийн хэлбэлзлийн 44.3%-ийг тайлбарласан.",
-            "A KMO of .917 showed the items were excellent for factor analysis; answers grouped into 2 underlying factors. The regression model explained 44.3% of the variance in the outcome.",
+            "KMO .917 нь асуултууд фактор шинжилгээнд маш тохиромжтойг харуулсан бөгөөд хариултууд 2 үндсэн хүчин зүйлд бүлэглэгдсэн. Регрессийн загвар хамааран хувьсагчийн хэлбэлзлийн 36.1%-ийг тайлбарласан (N = 99). Худалдан авах, санал болгох сонирхолд зөвхөн мэдээлэл авах сонирхол статистикийн ач холбогдолтой нөлөөлсөн (β = .543).",
+            "A KMO of .917 showed the items were excellent for factor analysis; answers grouped into 2 underlying factors. The regression model explained 36.1% of the variance in the outcome (N = 99). Only interest in the brand's information had a significant effect on interest in buying and recommending (β = .543).",
           ),
         ],
       },

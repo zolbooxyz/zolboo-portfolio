@@ -15,16 +15,16 @@ const STEPS: { name: Bi; metric?: string; what: Bi; why: Bi; done: boolean }[] =
   { name: L("Цэвэрлэгээ", "Clean"), what: L("SPSS руу оруулж, хувьсагч бүрийг кодолж, шошголсон.", "Imported to SPSS, coded and labelled every variable."), why: L("Буруу кодлосон өгөгдөл буруу дүгнэлт өгнө.", "Badly coded data gives wrong conclusions."), done: true },
   { name: L("Тодорхойлох", "Describe"), what: L("Давтамж, олон хариулттай асуултын хүснэгтүүд.", "Frequencies and multiple-response tables."), why: L("Хэн хариулсан, юу хэрэглэдгийн ерөнхий зураг.", "The big picture: who answered, what they use."), done: true },
   { name: L("Фактор", "Factor"), metric: "KMO .917", what: L("Олон асуултыг 2 үндсэн хүчин зүйлд бүлэглэсэн.", "Grouped many items into 2 underlying factors."), why: L("Олон асуултыг цөөн, ойлгомжтой хэмжүүр болгох.", "Turn many questions into a few clear measures."), done: true },
-  { name: L("Найдвартай байдал", "Reliability"), metric: "α", what: L("Фактор бүрийн Cronbach α-г шалгасан.", "Checked Cronbach's α for each factor."), why: L("Хэмжүүр тогтвортой эсэхийг батлах.", "Prove each measure is consistent."), done: true },
+  { name: L("Найдвартай байдал", "Reliability"), metric: "α .779–.949", what: L("4 бүлэг асуултын Cronbach α-г шалгасан.", "Checked Cronbach's α for four question groups."), why: L("Хэмжүүр тогтвортой эсэхийг батлах.", "Prove each measure is consistent."), done: true },
   { name: L("Хамаарал", "Correlation"), metric: "ρ", what: L("Spearman корреляцаар хувьсагчдын холбоог шалгасан.", "Spearman correlation between variables."), why: L("Эрэмбэт өгөгдөлд тохирох арга.", "The right test for ordinal data."), done: true },
-  { name: L("Регресс", "Regression"), metric: "R² .443", what: L("Загвар хэлбэлзлийн 44.3%-ийг тайлбарласан.", "The model explains 44.3% of the variance."), why: L("Юу нь хамгийн их нөлөөлдгийг тоогоор харуулах.", "Show in numbers what matters most."), done: true },
+  { name: L("Регресс", "Regression"), metric: "R² .361", what: L("Загвар хэлбэлзлийн 36.1%-ийг тайлбарласан.", "The model explains 36.1% of the variance."), why: L("Юу нь хамгийн их нөлөөлдгийг тоогоор харуулах.", "Show in numbers what matters most."), done: true },
   { name: L("χ² тест", "χ² test"), what: L("Бүлэг × тогтмол хэрэглээ.", "Group × regular use."), why: L("Бүлгүүдийн ялгааг шалгах.", "Test differences between groups."), done: false },
   { name: L("Нээлттэй асуулт", "Open answers"), what: L("Чөлөөт хариултуудыг ангилж кодлох.", "Categorise and code free-text answers."), why: L("Тоонд баригдаагүй санааг олох.", "Catch what the numbers miss."), done: false },
 ];
 
 export default function Pipeline() {
   const { t } = useLang();
-  const [active, setActive] = useState(STEPS.findIndex((s) => s.metric === "R² .443"));
+  const [active, setActive] = useState(STEPS.findIndex((s) => s.metric === "R² .361"));
   const s = STEPS[active];
 
   return (

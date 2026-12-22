@@ -11,58 +11,56 @@ import type { Bi } from "@/lib/site";
 // Scrollytelling data story for the survey case study. 100 respondents as
 // dots: who answered → 13 questions collapse to 2 factors → who would buy →
 // where *you* would land, using the real SPSS regression.
-// FACTS: every number below is from the SPSS output (04_factor, 06_corr_regression).
+// FACTS: every number below is from the final report (SPSS output).
 
 const L = (mn: string, en: string): Bi => ({ mn, en });
 
-// Official SPSS coefficients (dependent: purchase interest if a doctor approves, 1–5)
-const B = { const: 0.92, quality: 0.362, convenience: -0.116, info: 0.481, income: 0.01 };
-const INCOME_MEAN = 3.51; // sample mean of valid income codes
-const predict = (q: number, c: number, info: number) =>
-  Math.min(5, Math.max(1, B.const + B.quality * q + B.convenience * c + B.info * info + B.income * INCOME_MEAN));
+// SPSS coefficients (dependent: mean of interest in buying and recommending, 1–5):
+// 1.971 + 0.068·FAC1 + 0.140·FAC2 + 0.435·info. FAC1/FAC2 are standardised factor
+// scores that can't be derived from a 1–5 slider, so both are held at their mean (0).
+const B = { const: 1.971, info: 0.435 };
+const predict = (info: number) => B.const + B.info * info;
 
 const COPY = {
   title: L("Өгөгдлийн түүх", "The data story"),
   hint: L("Доош гүйлгээрэй", "Scroll through"),
   axisX: L("Чанар ба итгэл →", "Quality & trust →"),
-  axisY: L("Тав тух ба үнэ →", "Convenience & price →"),
+  axisY: L("Үнэ ба хялбар байдал →", "Price & convenience →"),
   you: L("Та", "You"),
   steps: [
     {
-      h: L("100 эх хариулсан", "100 mothers answered"),
+      h: L("100 эмэгтэй хариулсан", "100 women answered"),
       p: L(
-        "Цэг бүр нэг хариулагч. Жирэмсэн 34, хөхүүл 40, бусад 26 эх витамин сонгохдоо юуг чухалчилдаг, юу нь худалдан авалтад нөлөөлдгийг асуусан.",
-        "Each dot is one respondent: 34 pregnant, 40 nursing, 26 other. We asked what matters when choosing supplements, and what drives buying.",
+        "Цэг бүр нэг хариулагч. Жирэмсэн 34, хөхүүл 40, жирэмслэхээр төлөвлөж буй 26 эмэгтэй витамин сонгохдоо юуг чухалчилдаг, юу нь худалдан авалтад нөлөөлдгийг асуусан.",
+        "Each dot is one respondent: 34 pregnant, 40 nursing, 26 planning a pregnancy. We asked what matters when choosing supplements, and what drives buying.",
       ),
     },
     {
       h: L("13 асуулт → 2 хүчин зүйл", "13 questions → 2 factors"),
       p: L(
-        "“Юу чухал вэ” гэсэн 13 асуултыг фактор шинжилгээгээр хоёр бүлэгт нэгтгэсэн: чанар ба итгэл (аюулгүй байдал, найрлага, эмчийн зөвлөмж…), тав тух ба үнэ (савлагаа, хүртээмж, амт, үнэ…). Хоёр фактор нийт хэлбэлзлийн 75.6%-ийг тайлбарлана.",
-        "Factor analysis folded 13 “what matters” questions into two: quality & trust (safety, ingredients, doctor's advice…) and convenience & price (packaging, access, taste, price…). Together they explain 75.6% of the variance.",
+        "“Юу чухал вэ” гэсэн 13 асуултыг фактор шинжилгээгээр хоёр бүлэгт нэгтгэсэн: чанар ба итгэл (аюулгүй байдал, найрлага, эмчийн зөвлөмж…), үнэ ба хэрэглээний хялбар байдал (савлагаа, хүртээмж, амт, үнэ…). Хоёр фактор нийт хэлбэлзлийн 75.6%-ийг тайлбарлана.",
+        "Factor analysis folded 13 “what matters” questions into two: quality & trust (safety, ingredients, doctor's advice…) and price & convenience (packaging, access, taste, price…). Together they explain 75.6% of the variance.",
       ),
     },
     {
       h: L("Хэн худалдаж авах вэ?", "Who would buy?"),
       p: L(
-        "Өнгө нь “эмч зөвшөөрвөл худалдаж авах” сонирхол. 99-өөс 61 нь сонирхолтой. Регрессээр хамгийн хүчтэй нөлөө нь брэндийн мэдээлэл авах сонирхол, дараа нь чанарт өгөх ач холбогдол. Тав тух, үнэ статистикийн хувьд нөлөөгүй гарсан.",
-        "Colour = interest in buying if a doctor approves. 61 of 99 are interested. In the regression the strongest driver is interest in the brand's information, then how much quality matters. Convenience and price had no significant effect.",
+        "Өнгө нь худалдан авах сонирхол, дундаж нь 5-аас 3.85. Регрессээр худалдан авах, санал болгох сонирхолд зөвхөн брэндийн мэдээлэл авах сонирхол ач холбогдолтой нөлөөлсөн. Чанар ба итгэл, үнэ ба хялбар байдлын нөлөө статистикийн ач холбогдолгүй гарсан.",
+        "Colour = interest in buying, 3.85 out of 5 on average. In the regression on interest in buying and recommending, only interest in the brand's information was significant. Quality & trust and price & convenience were not.",
       ),
     },
     {
       h: L("Таны цэг", "Your dot"),
       p: L(
-        "Гурван асуултад хариулбал жинхэнэ регрессийн загвараар таны сонирхлыг таамаглаад, өгөгдөл дотор хаана байрлахыг харуулна.",
-        "Answer three questions: the real regression model predicts your interest and places you among the respondents.",
+        "Эхний хоёр хариулт таны цэгийг байрлуулна. Гурав дахь нь регрессийн загвараар худалдан авах, санал болгох сонирхлыг тань таамаглана.",
+        "Your first two answers place your dot. The third one feeds the regression model, which predicts your interest in buying and recommending.",
       ),
     },
   ],
   betas: [
-    { k: L("Мэдээлэл авах сонирхол", "Interest in info"), b: 0.549, sig: true },
-    { k: L("Чанар ба итгэл", "Quality & trust"), b: 0.312, sig: true },
-    { k: L("Брэндийг сонссон", "Heard of brand"), b: 0.082, sig: false },
-    { k: L("Орлого", "Income"), b: 0.01, sig: false },
-    { k: L("Тав тух ба үнэ", "Convenience & price"), b: -0.092, sig: false },
+    { k: L("Мэдээлэл авах сонирхол", "Interest in info"), b: 0.543, sig: true },
+    { k: L("Үнэ ба хялбар байдал", "Price & convenience"), b: 0.133, sig: false },
+    { k: L("Чанар ба итгэл", "Quality & trust"), b: 0.065, sig: false },
   ],
   sliders: [
     { key: "q", l: L("Чанар, аюулгүй байдал танд хэр чухал вэ?", "How much do quality & safety matter to you?") },
@@ -71,8 +69,8 @@ const COPY = {
   ],
   predicted: L("Таамагласан сонирхол", "Predicted interest"),
   caveat: L(
-    "R² = .443: загвар сонирхлын 44%-ийг л тайлбарлана. Брэндийг сонсоогүй, орлого дундаж гэж үзсэн. Энэ бол чиг хандлага, шүүлт биш.",
-    "R² = .443: the model explains 44% of interest. Assumes you haven't heard of the brand and average income. A tendency, not a verdict.",
+    "R² = .361: загвар 36.1%-ийг л тайлбарлана. Таамаглалд зөвхөн мэдээлэл авах сонирхол орно. Чанар, үнийн хариулт ач холбогдолгүй тул дундаж гэж үзсэн, зөвхөн таны цэгийн байрлалыг заана. Энэ бол чиг хандлага, шүүлт биш.",
+    "R² = .361: the model explains only 36.1%. The prediction uses interest in information alone. Your quality and price answers were not significant, so they are held at average and only place your dot. A tendency, not a verdict.",
   ),
 };
 
@@ -105,7 +103,7 @@ export default function SurveyStory() {
   }, []);
 
   const scatter = step >= 1;
-  const score = predict(me.q, me.c, me.i);
+  const score = predict(me.i);
 
   return (
     <Widget index={3} className="mt-4 overflow-visible p-5 md:p-7">
@@ -186,7 +184,7 @@ export default function SurveyStory() {
                   {[
                     { c: "bg-pink", l: L("Жирэмсэн · 34", "Pregnant · 34") },
                     { c: "bg-purple", l: L("Хөхүүл · 40", "Nursing · 40") },
-                    { c: "bg-gray", l: L("Бусад · 26", "Other · 26") },
+                    { c: "bg-gray", l: L("Төлөвлөж буй · 26", "Planning · 26") },
                   ].map((x) => (
                     <span key={x.c} className="flex items-center gap-1.5">
                       <span className={`h-2.5 w-2.5 rounded-full ${x.c}`} /> {t(x.l)}
@@ -196,11 +194,13 @@ export default function SurveyStory() {
               )}
 
               {i === 1 && (
-                <div className="mt-4 flex gap-6">
+                <div className="mt-4 flex flex-wrap gap-x-6 gap-y-3">
                   {[
                     { v: ".917", l: "KMO" },
-                    { v: ".953", l: L("α · чанар", "α · quality") },
-                    { v: ".906", l: L("α · тав тух", "α · convenience") },
+                    { v: ".949", l: L("α · чанар", "α · quality") },
+                    { v: ".897", l: L("α · үнэ, хялбар", "α · price, ease") },
+                    { v: ".828", l: L("α · бусдын нөлөө", "α · others' influence") },
+                    { v: ".779", l: L("α · хариу үйлдэл", "α · response") },
                   ].map((x) => (
                     <div key={x.v}>
                       <div className="tabular text-title-2 font-bold leading-none">{x.v}</div>
@@ -230,7 +230,7 @@ export default function SurveyStory() {
                       <span className="h-2 overflow-hidden rounded-full bg-fill/20">
                         <span
                           className={`block h-full rounded-full ${x.sig ? "bg-green" : "bg-gray/60"}`}
-                          style={{ width: `${(Math.abs(x.b) / 0.549) * 100}%` }}
+                          style={{ width: `${(Math.abs(x.b) / 0.543) * 100}%` }}
                         />
                       </span>
                       <span className={`tabular text-right ${x.sig ? "font-semibold" : "text-muted"}`}>
@@ -238,7 +238,7 @@ export default function SurveyStory() {
                       </span>
                     </div>
                   ))}
-                  <div className="pt-1 text-caption-1 text-muted">β · R² = .443 · n = 94</div>
+                  <div className="pt-1 text-caption-1 text-muted">β · R² = .361 · N = 99</div>
                 </div>
               )}
 
